@@ -2,7 +2,7 @@ import { ApiError, handler, ok, parseJson, requireAdmin } from "@/lib/api";
 import { prisma } from "@/lib/db";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import { adminUserInputSchema } from "@/lib/validation";
-import { hashPassword, passwordProblems } from "@/lib/auth/crypto";
+import { ADMIN_MIN_PASSWORD, hashPassword, passwordProblems } from "@/lib/auth/crypto";
 import { audit } from "@/lib/audit";
 
 /** GET /api/admin/users — staff accounts (Super Admin only) */
@@ -22,7 +22,7 @@ export const POST = handler(async (req) => {
   const admin = await requireAdmin(PERMISSIONS.USERS_MANAGE);
   const data = await parseJson(req, adminUserInputSchema);
   if (!data.password) throw new ApiError(422, "PASSWORD_REQUIRED", "Set a temporary password", { password: "Required" });
-  const problem = passwordProblems(data.password);
+  const problem = passwordProblems(data.password, ADMIN_MIN_PASSWORD);
   if (problem) throw new ApiError(422, "WEAK_PASSWORD", problem, { password: problem });
   if (await prisma.user.findUnique({ where: { email: data.email } })) throw new ApiError(409, "EMAIL_TAKEN", "A user with this email already exists", { email: "Already exists" });
   const role = await prisma.role.findUniqueOrThrow({ where: { key: data.roleKey } });

@@ -42,7 +42,7 @@ Set these in hPanel → your Node.js app → **Environment variables** (the `.en
 | `DATABASE_URL` | see section 3 |
 | `AUTH_SECRET` | 64+ random characters: `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"` |
 | `ADMIN_INITIAL_EMAIL` | the first super-admin e-mail |
-| `ADMIN_INITIAL_PASSWORD` | a strong temporary password (≥ 10 characters) |
+| `ADMIN_INITIAL_PASSWORD` | a strong temporary password (≥ 8 characters) |
 | `RUN_SEED` | `true` for the **first deploy only**, then `false` (see below) |
 | `SMTP_*`, `EMAIL_FROM`, `ADMIN_NOTIFICATION_EMAIL` | see `.env.example` — e-mails are only logged until SMTP is set |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | optional — card payments are hidden until set |

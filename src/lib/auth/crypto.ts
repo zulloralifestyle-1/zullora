@@ -44,9 +44,13 @@ export function authSecret(): string {
   return s;
 }
 
+/** Minimum password length: customers (registration, reset, account) vs. staff / admin panel accounts. */
+export const CUSTOMER_MIN_PASSWORD = 10;
+export const ADMIN_MIN_PASSWORD = 8;
+
 /** Password policy shared by registration, reset and admin password change. */
-export function passwordProblems(pw: string): string | null {
-  if (pw.length < 10) return "Password must be at least 10 characters";
+export function passwordProblems(pw: string, minLength: number = CUSTOMER_MIN_PASSWORD): string | null {
+  if (pw.length < minLength) return `Password must be at least ${minLength} characters`;
   if (pw.length > 128) return "Password is too long";
   if (!/[a-z]/.test(pw) || !/[A-Z]/.test(pw) || !/[0-9]/.test(pw))
     return "Password must include upper-case, lower-case letters and a number";

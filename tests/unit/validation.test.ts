@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkoutSchema, productInputSchema, zPkPhone, couponInputSchema, contactSchema, registerSchema } from "@/lib/validation";
-import { passwordProblems } from "@/lib/auth/crypto";
+import { ADMIN_MIN_PASSWORD, passwordProblems } from "@/lib/auth/crypto";
 import { safeRedirectPath, slugify } from "@/lib/utils";
 
 describe("Pakistan phone validation", () => {
@@ -89,6 +89,11 @@ describe("password policy", () => {
     expect(passwordProblems("alllowercase1")).not.toBeNull();
     expect(passwordProblems("NoDigitsHere")).not.toBeNull();
     expect(passwordProblems("GoodPassword1")).toBeNull();
+    // staff accounts: 8 characters is enough, customers still need 10
+    expect(passwordProblems("Admin123", ADMIN_MIN_PASSWORD)).toBeNull();
+    expect(passwordProblems("Admin12", ADMIN_MIN_PASSWORD)).not.toBeNull();
+    expect(passwordProblems("Admin123")).not.toBeNull();
+    expect(passwordProblems("admin1234", ADMIN_MIN_PASSWORD)).not.toBeNull(); // still needs upper-case
   });
 });
 

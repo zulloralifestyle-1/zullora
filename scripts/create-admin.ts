@@ -22,7 +22,7 @@ async function main() {
     const name = process.argv[3] || "Store Administrator";
     const password = process.env.ADMIN_INITIAL_PASSWORD || "";
     if (!email) throw new Error("Provide an email (argument or ADMIN_INITIAL_EMAIL)");
-    if (password.length < 12) throw new Error("ADMIN_INITIAL_PASSWORD must be set and at least 12 characters");
+    if (password.length < 8) throw new Error("ADMIN_INITIAL_PASSWORD must be set and at least 8 characters");
     await seedRoles(prisma);
     const role = await prisma.role.findUniqueOrThrow({ where: { key: "super_admin" } });
     const passwordHash = await hash(password, { memoryCost: 19456, timeCost: 2, parallelism: 1 });

@@ -9,7 +9,7 @@ Copy `.env.example` to `.env` and fill in values. `.env` is git-ignored. In prod
 | `TEST_DATABASE_URL` | tests only | `mysql://…/zullora_test` | Must contain "test" in the database name. Tests never touch `DATABASE_URL`. |
 | `AUTH_SECRET` | yes (prod) | 64 random chars | Server refuses to start auth flows in production without it. |
 | `ADMIN_INITIAL_EMAIL` | seed | `zulloralifestyle@gmail.com` | |
-| `ADMIN_INITIAL_PASSWORD` | seed | ≥ 12 chars | Used only by `db:seed` / `admin:create`. Forced change on first login. Remove after setup. |
+| `ADMIN_INITIAL_PASSWORD` | seed | ≥ 8 chars | Used only by `db:seed` / `admin:create`. Forced change on first login. Remove after setup. |
 | `SMTP_HOST` `SMTP_PORT` `SMTP_SECURE` `SMTP_USER` `SMTP_PASSWORD` | for email | see `.env.example` | When empty, emails are logged (EmailLog table) instead of sent. |
 | `EMAIL_FROM` | for email | `ZULLORA <contact@zullora.com>` | Must be an address your SMTP account may send from. |
 | `ADMIN_NOTIFICATION_EMAIL` | for admin alerts | `contact@zullora.com` (no built-in default — must be set) | Receives one alert per new order (and contact-form messages). If empty, no new-order alert is sent. |

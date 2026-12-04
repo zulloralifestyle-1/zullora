@@ -65,6 +65,8 @@ export const loginSchema = z.object({ email: zEmail, password: z.string().min(1)
 export const forgotSchema = z.object({ email: zEmail });
 export const resetSchema = z.object({ token: z.string().min(20).max(200), password: zPassword });
 export const changePasswordSchema = z.object({ currentPassword: z.string().min(1).max(128), newPassword: zPassword });
+/** Staff accounts: the minimum length (8) is enforced by passwordProblems(pw, ADMIN_MIN_PASSWORD) in the route. */
+export const adminChangePasswordSchema = z.object({ currentPassword: z.string().min(1).max(128), newPassword: z.string().min(1).max(128) });
 
 // ── address / checkout ──
 export const addressSchema = z.object({
@@ -423,6 +425,6 @@ export const adminUserInputSchema = z.object({
   name: zName,
   email: zEmail,
   roleKey: z.enum(["super_admin", "manager", "order_manager", "product_manager"]),
-  password: zPassword.optional(),
+  password: z.string().max(128).optional(), // staff: min length checked in the route (ADMIN_MIN_PASSWORD)
   isActive: z.boolean().default(true),
 });

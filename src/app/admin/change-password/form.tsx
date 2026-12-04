@@ -40,7 +40,7 @@ export function ChangePasswordForm({ forced }: { forced: boolean }) {
       <PasswordInput id="c-cur" label="Current password" value={cur} onChange={setCur} autoComplete="current-password" error={errors.currentPassword} />
       <PasswordInput id="c-new" label="New password" value={next} onChange={setNext} autoComplete="new-password" error={errors.newPassword} />
       <PasswordInput id="c-conf" label="Confirm new password" value={confirm} onChange={setConfirm} autoComplete="new-password" error={errors.confirm} />
-      <p className="text-[12px] text-muted">At least 12 characters including upper- and lower-case letters and a number. Use a password manager.</p>
+      <p className="text-[12px] text-muted">At least 8 characters including upper- and lower-case letters and a number. Use a password manager.</p>
       <button type="submit" disabled={busy} className="btn-primary w-full">{busy ? "Saving…" : "Update password"}</button>
       {!forced && <Link href="/admin" className="block text-center text-[13px] underline">Back to dashboard</Link>}
     </form>

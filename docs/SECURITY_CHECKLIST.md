@@ -4,7 +4,7 @@
 
 ## Authentication & sessions
 - ✅ Passwords hashed with **Argon2id** (19 MiB, t=2, p=1) — never stored or logged in plain text.
-- ✅ Password policy: ≥ 10 chars with upper/lower/number (≥ 12 for staff).
+- ✅ Password policy: ≥ 10 chars with upper/lower/number (≥ 8 for staff, with upper/lower/number).
 - ✅ Opaque random session tokens (256-bit), stored **hashed (SHA-256)** in MySQL; cookies `httpOnly`, `Secure` (prod), `SameSite=Lax` (customer) / `Strict` (admin).
 - ✅ Separate customer and admin sessions; admin sessions expire after 12 h absolute / 2 h idle.
 - ✅ Account lockout after 5 failed logins (15 min) + per-IP rate limiting on login, registration, reset, checkout, contact, coupon, search.

@@ -34,8 +34,8 @@ async function main() {
   const superRole = await prisma.role.findUniqueOrThrow({ where: { key: "super_admin" } });
   const existingAdmin = await prisma.user.findUnique({ where: { email: adminEmail } });
   if (!existingAdmin) {
-    if (!adminPassword || adminPassword.length < 10) {
-      console.warn("⚠ ADMIN_INITIAL_PASSWORD not set (or < 10 chars) — skipping admin creation. Run `npm run admin:create` later.");
+    if (!adminPassword || adminPassword.length < 8) {
+      console.warn("⚠ ADMIN_INITIAL_PASSWORD not set (or < 8 chars) — skipping admin creation. Run `npm run admin:create` later.");
     } else {
       await prisma.user.create({
         data: {

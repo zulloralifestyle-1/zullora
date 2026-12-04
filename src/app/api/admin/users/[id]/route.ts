@@ -2,7 +2,7 @@ import { ApiError, handler, ok, parseJson, requireAdmin } from "@/lib/api";
 import { prisma } from "@/lib/db";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import { adminUserInputSchema } from "@/lib/validation";
-import { hashPassword, passwordProblems } from "@/lib/auth/crypto";
+import { ADMIN_MIN_PASSWORD, hashPassword, passwordProblems } from "@/lib/auth/crypto";
 import { revokeAllSessions } from "@/lib/auth/session";
 import { audit } from "@/lib/audit";
 
@@ -26,7 +26,7 @@ export const PATCH = handler<Ctx>(async (req, { params }) => {
   const role = await prisma.role.findUniqueOrThrow({ where: { key: data.roleKey } });
   let passwordHash: string | undefined;
   if (data.password) {
-    const problem = passwordProblems(data.password);
+    const problem = passwordProblems(data.password, ADMIN_MIN_PASSWORD);
     if (problem) throw new ApiError(422, "WEAK_PASSWORD", problem, { password: problem });
     passwordHash = await hashPassword(data.password);
   }
