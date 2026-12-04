@@ -4,7 +4,7 @@
 
 All files in `public/images/demo/` were downloaded from **Unsplash** (images.unsplash.com) under the [Unsplash License](https://unsplash.com/license): free for commercial use, no permission required, attribution appreciated but not required. Unsplash+ (paid) images were excluded. Images were resized and converted to WebP.
 
-The Unsplash License does **not** grant trademark or model/property releases. Items showing recognisable designer branding were rejected. Because these photos do not show MALAKAND THREADS' actual stock, every product using them is flagged `isDemo` and labelled "Demo product". **Replace them with your own product photography before launch.**
+The Unsplash License does **not** grant trademark or model/property releases. Items showing recognisable designer branding were rejected. Because these photos do not show ZULLORA' actual stock, every product using them is flagged `isDemo` and labelled "Demo product". **Replace them with your own product photography before launch.**
 
 | File | Unsplash photo ID |
 |---|---|
@@ -38,7 +38,7 @@ Replace them any time via Admin → Banners → Hero (*Background video*) and Ad
 
 ## Brand assets
 
-`public/brand/logo-original.png` — the official MALAKAND THREADS brush-script logo supplied by the store owner. Every other brand file (`logo-black.png`, `logo-white.png`, `mark-white.png`, icons, `src/app/icon.png`, `src/app/apple-icon.png`, `src/app/favicon.ico`, `og-image.jpg`, `logo-square.png`) is generated from it with `node scripts/generate-brand-assets.mjs`. Fonts: Cormorant Garamond and Jost (SIL Open Font License, self-hosted via `next/font`).
+`public/brand/logo-original.png` — the official ZULLORA brush-script logo supplied by the store owner. Every other brand file (`logo-black.png`, `logo-white.png`, `mark-white.png`, icons, `src/app/icon.png`, `src/app/apple-icon.png`, `src/app/favicon.ico`, `og-image.jpg`, `logo-square.png`) is generated from it with `node scripts/generate-brand-assets.mjs`. Fonts: Cormorant Garamond and Jost (SIL Open Font License, self-hosted via `next/font`).
 
 ### Brand card photos
 The homepage / Brands page cards use stand-in images from `public/images/demo/` (Unsplash License, above), set by migration `20261128120000_brand_images`. They are generic fashion photos, not official brand imagery. Replace each one with your own photo in **Admin → Brands → Brand photo**.

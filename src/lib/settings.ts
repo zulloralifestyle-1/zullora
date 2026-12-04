@@ -42,7 +42,7 @@ export type SiteSettings = {
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   brandName: BRAND_NAME,
-  tagline: "Luxury Lifestyle · Perfumes, Cosmetics, Gifts & Watches",
+  tagline: "Every moment deserves elegance",
   logoUrl: "/brand/logo-black.webp",
   siteDomain: PRODUCTION_URL,
   contactEmail: CONTACT_EMAIL,
@@ -62,9 +62,9 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   codFee: 0,
   codMaxOrder: 0,
   stripeEnabled: true,
-  announcement: "Delivery charges Rs. 250 across Pakistan (charges may vary according to your location) · Worldwide delivery available · Cash on Delivery available across Pakistan",
+  announcement: "Rs. 250 delivery across Pakistan · Cash on Delivery available",
   announcementEnabled: true,
-  social: { instagram: "https://www.instagram.com/zullora.pk", facebook: "https://www.facebook.com/share/1JXZEFZCpf/", tiktok: "https://www.tiktok.com/@zullora.pk", youtube: "", pinterest: "" },
+  social: { instagram: "", facebook: "", tiktok: "", youtube: "", pinterest: "" },
   seo: {
     defaultTitle: "ZULLORA | Luxury Perfumes, Cosmetics, Gifts & Watches in Pakistan",
     titleTemplate: "%s | ZULLORA",

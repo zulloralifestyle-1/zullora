@@ -1,6 +1,6 @@
 # SEO Implementation
 
-Production domain: **https://malakandthreadsuae.com** (non-www is canonical; `www.` 301-redirects to it).
+Production domain: **https://zullora.pk** (non-www is canonical; `www.` 301-redirects to it).
 
 ## A. Technical SEO
 
@@ -76,7 +76,7 @@ English (`en-PK`) only at launch; `lang="en-PK"`, `og:locale=en_AE`. The archite
 
 ## H. Blog & content SEO
 
-Admin blog with categories, tags, featured image + alt, SEO title/description, canonical override, draft/publish and **scheduled publishing** (future date). Six original, practical seed articles (shawl styling, bag buying guide, UAE seasonal dressing, dress styling, Eid preparation, online shopping tips) authored as "MALAKAND THREADS Team" — no invented experts or fake experiences.
+Admin blog with categories, tags, featured image + alt, SEO title/description, canonical override, draft/publish and **scheduled publishing** (future date). Six original, practical seed articles (shawl styling, bag buying guide, UAE seasonal dressing, dress styling, Eid preparation, online shopping tips) authored as "ZULLORA Team" — no invented experts or fake experiences.
 
 ## I. Google integrations
 
@@ -84,4 +84,4 @@ Admin → Settings → *Analytics & verification*: GA4 ID, GTM ID, Search Consol
 
 ## J. Audit
 
-`npm run seo:audit -- https://malakandthreadsuae.com` crawls the sitemap and checks status codes, titles (presence, length, duplicates), descriptions, single H1, canonicals, noindex conflicts, image alt, JSON-LD validity, robots.txt and broken internal links. Latest report: [SEO_AUDIT_REPORT.md](SEO_AUDIT_REPORT.md).
+`npm run seo:audit -- https://zullora.pk` crawls the sitemap and checks status codes, titles (presence, length, duplicates), descriptions, single H1, canonicals, noindex conflicts, image alt, JSON-LD validity, robots.txt and broken internal links. Latest report: [SEO_AUDIT_REPORT.md](SEO_AUDIT_REPORT.md).

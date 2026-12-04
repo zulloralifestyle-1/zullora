@@ -2,7 +2,7 @@
 
 ## Overview
 
-MALAKAND THREADS is a **single Node.js application** built with Next.js 16. One process serves:
+ZULLORA is a **single Node.js application** built with Next.js 16. One process serves:
 
 1. the server-rendered storefront (React Server Components + small client islands),
 2. the REST API (`/api/**` Route Handlers running on Node.js),

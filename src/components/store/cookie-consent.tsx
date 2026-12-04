@@ -71,21 +71,21 @@ export function CookieConsent({ ga4Id, gtmId }: { ga4Id: string; gtmId: string }
             transition={{ duration: 0.4 }}
             role="dialog"
             aria-label="Cookie preferences"
-            className="fixed inset-x-3 bottom-20 z-[80] lg:bottom-6 mx-auto max-w-3xl border border-line bg-white p-5 shadow-soft sm:inset-x-6 sm:bottom-6 sm:p-6"
+            className="fixed inset-x-3 bottom-20 z-[80] lg:bottom-6 mx-auto max-w-3xl border border-line bg-white p-4 shadow-soft sm:inset-x-6 sm:bottom-6 sm:p-6"
           >
-            <p className="font-serif text-lg">Your privacy</p>
-            <p className="mt-2 text-[14px] leading-relaxed text-muted">
+            <p className="font-serif text-base sm:text-lg">Your privacy</p>
+            <p className="mt-1.5 text-[12.5px] leading-snug text-muted sm:mt-2 sm:text-[14px] sm:leading-relaxed">
               We use essential cookies to run our store (your bag and sign-in). With your permission we also use analytics cookies to understand how our site is used. See our{" "}
               <Link href="/cookie-policy" className="underline">
                 Cookie Policy
               </Link>
               .
             </p>
-            <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end">
-              <button type="button" onClick={() => choose("essential")} className="btn-outline px-5 py-3">
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:flex sm:justify-end">
+              <button type="button" onClick={() => choose("essential")} className="btn-outline px-3 py-2.5 text-[11px] sm:px-5 sm:py-3">
                 Essential only
               </button>
-              <button type="button" onClick={() => choose("all")} className="btn-primary px-5 py-3">
+              <button type="button" onClick={() => choose("all")} className="btn-primary px-3 py-2.5 text-[11px] sm:px-5 sm:py-3">
                 Accept all
               </button>
             </div>

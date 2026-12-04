@@ -20,6 +20,9 @@ export type HeroData = {
   cta2Href: string | null;
 };
 
+/** Seconds cut from the end of the hero video each loop. */
+const TRIM_END = 2;
+
 const CATEGORIES = [
   { label: "Perfumes", href: "/category/perfumes" },
   { label: "Cosmetics", href: "/category/cosmetics" },
@@ -69,88 +72,80 @@ export function Hero({ hero }: { hero: HeroData }) {
   );
 
   return (
-    <section aria-label="Featured collection" className="relative isolate -mt-[73px] flex min-h-[92svh] flex-col overflow-hidden bg-ink text-ivory lg:-mt-[81px] lg:min-h-[calc(100svh-36px)]">
-      {/* Background video — whole hero; anchored right on desktop */}
-      <div className="absolute inset-y-0 right-0 -z-20 w-full overflow-hidden lg:w-[74%]">
-        <div className="absolute inset-0 animate-[hero-zoom_14s_var(--ease-luxe)_forwards]">
-          {hero.imageUrl && (
-            <>
-              <Image src={hero.mobileImageUrl || hero.imageUrl} alt={hero.imageAlt ?? ""} fill priority sizes="100vw" quality={75} className="object-cover object-[58%_center] lg:hidden" />
-              <Image src={hero.imageUrl} alt={hero.imageAlt ?? ""} fill priority sizes="74vw" quality={75} className="hidden object-cover object-center lg:block" />
-            </>
-          )}
+    <section aria-label="Featured collection" className="relative isolate -mt-[73px] flex min-h-[92svh] items-center overflow-hidden bg-ink text-ivory lg:-mt-[81px] lg:min-h-[calc(100svh-36px)]">
+      {/* Background video: fills the hero; its black studio backdrop melts into the page */}
+      <div className="absolute inset-0 -z-20 overflow-hidden">
+        <div className="absolute inset-y-0 right-0 w-full lg:w-full">
+          {hero.imageUrl && <Image src={hero.imageUrl} alt={hero.imageAlt ?? ""} fill priority sizes="(max-width: 1024px) 100vw, 100vw" quality={80} className="object-cover object-center" />}
           {showVideo && hero.videoUrl && (
             <video
-              className={`absolute inset-0 h-full w-full object-cover object-[58%_center] transition-opacity duration-[1600ms] lg:object-center ${videoReady ? "opacity-100" : "opacity-0"}`}
+              className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-[1600ms] ${videoReady ? "opacity-100" : "opacity-0"}`}
               autoPlay
               muted
-              loop
               playsInline
               preload="auto"
               poster={hero.imageUrl ?? undefined}
               onCanPlay={() => setVideoReady(true)}
+              onTimeUpdate={(e) => {
+                // Trim the last TRIM_END seconds: jump back to the start before they play.
+                const v = e.currentTarget;
+                if (v.duration > TRIM_END + 1 && v.currentTime >= v.duration - TRIM_END) { v.currentTime = 0; void v.play(); }
+              }}
+              onEnded={(e) => { e.currentTarget.currentTime = 0; void e.currentTarget.play(); }}
               aria-hidden="true"
               tabIndex={-1}
             >
               <source src={hero.videoUrl} type={hero.videoUrl.endsWith(".webm") ? "video/webm" : "video/mp4"} />
             </video>
           )}
+          <div className="absolute inset-y-0 left-0 hidden w-3/5 bg-gradient-to-r from-ink/90 via-ink/50 to-transparent lg:block" aria-hidden />
         </div>
-        <div className="absolute inset-y-0 left-0 hidden w-1/2 bg-gradient-to-r from-ink via-ink/60 to-transparent lg:block" aria-hidden />
       </div>
-
-      {/* Legibility */}
-      <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-ink/70 to-transparent" aria-hidden />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/55 to-ink/5 lg:bg-gradient-to-r lg:from-ink/70 lg:via-transparent lg:to-transparent" aria-hidden />
-      <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-48 bg-gradient-to-t from-ink/90 to-transparent lg:block" aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/30 lg:from-ink/60 lg:via-ink/20 lg:to-ink/25" aria-hidden />
+      <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-ink/80 to-transparent" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-ink to-transparent" aria-hidden />
 
       {/* Copy */}
-      <div className="container-luxe flex flex-1 items-end pb-12 pt-40 lg:items-center lg:pb-10 lg:pt-[110px]">
-        <div className="max-w-xl lg:border-l lg:border-gold/50 lg:pl-10">
+      <div className="container-luxe relative py-32 lg:py-24">
+        <div className="max-w-xl">
           {hero.eyebrow && (
-            <motion.p initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease }} className="mb-6 text-[11px] font-medium uppercase tracking-[0.36em] text-gold">
+            <motion.p initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease }} className="mb-5 inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-gold sm:mb-6 sm:gap-4 sm:text-[11px] sm:tracking-[0.4em]">
+              <span aria-hidden className="h-px w-8 bg-gold/70 sm:w-10" />
               {hero.eyebrow}
             </motion.p>
           )}
-          <h1 className="font-serif text-[38px] leading-[1.08] tracking-[-0.01em] sm:text-[52px] xl:text-[64px]">
+          <h1 className="font-serif text-[40px] leading-[1.06] tracking-[-0.01em] sm:text-[58px] xl:text-[72px]">
             {leadWords.map((w, i) => word(w, i, i === leadWords.length - 1 && !accentWords.length, false))}
             {accentWords.length > 0 && <br className="hidden sm:block" />}
             {accentWords.length > 0 && " "}
             {accentWords.map((w, i) => word(w, i, i === accentWords.length - 1, true))}
           </h1>
           {hero.subtitle && (
-            <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.75, ease }} className="mt-6 max-w-md text-[15px] leading-relaxed text-ivory/75 sm:text-[16px]">
+            <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.75, ease }} className="mt-6 max-w-md text-[15px] leading-relaxed text-ivory/80 sm:text-[17px]">
               {hero.subtitle}
             </motion.p>
           )}
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.95, ease }} className="mt-9 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.95, ease }} className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
             {hero.ctaLabel && hero.ctaHref && (
               <Link href={hero.ctaHref} className="btn-gold group">
                 {hero.ctaLabel} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
               </Link>
             )}
             {hero.cta2Label && hero.cta2Href && (
-              <Link href={hero.cta2Href} className="group inline-flex items-center justify-center gap-2 self-center text-[12px] font-medium uppercase tracking-[0.22em] text-ivory sm:self-auto">
+              <Link href={hero.cta2Href} className="group inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.22em] text-ivory">
                 <span className="border-b border-ivory/40 pb-1 transition-colors group-hover:border-gold group-hover:text-gold">{hero.cta2Label}</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:text-gold" aria-hidden />
               </Link>
             )}
           </motion.div>
         </div>
       </div>
 
-      {/* Numbered category bar (desktop) */}
-      <motion.nav aria-label="Shop by category" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 1.2, ease }} className="relative hidden border-t border-white/10 lg:block">
-        <ul className="container-luxe grid grid-cols-4">
-          {CATEGORIES.map((c, i) => (
-            <li key={c.href} className={i > 0 ? "border-l border-white/10" : ""}>
-              <Link href={c.href} className={`group flex items-center justify-between gap-4 py-6 pr-6 transition-colors ${i > 0 ? "pl-6" : ""}`}>
-                <span className="flex items-baseline gap-4">
-                  <span className="font-serif text-[15px] italic text-gold">0{i + 1}</span>
-                  <span className="text-[12px] font-medium uppercase tracking-[0.24em] text-ivory/80 transition-colors group-hover:text-ivory">{c.label}</span>
-                </span>
-                <ArrowRight className="h-4 w-4 -translate-x-2 text-gold opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" aria-hidden />
-              </Link>
+      {/* Category links, centred along the bottom */}
+      <motion.nav aria-label="Shop by category" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1.3, ease }} className="absolute inset-x-0 bottom-9 hidden lg:block">
+        <ul className="container-luxe flex items-center gap-10">
+          {CATEGORIES.map((c) => (
+            <li key={c.href}>
+              <Link href={c.href} className="text-[11px] font-medium uppercase tracking-[0.3em] text-ivory/70 transition-colors hover:text-gold">{c.label}</Link>
             </li>
           ))}
         </ul>

@@ -1,10 +1,10 @@
 # Admin Guide
 
-Dashboard: **https://malakandthreadsuae.com/admin** (locally `http://localhost:3000/admin`).
+Dashboard: **https://zullora.pk/admin** (locally `http://localhost:3000/admin`).
 
 ## First sign-in
 
-1. Email: `malakandthreadsuae@gmail.com`. Password: the value of `ADMIN_INITIAL_PASSWORD` in the server's environment (never stored in code).
+1. Email: `zulloralifestyle@gmail.com`. Password: the value of `ADMIN_INITIAL_PASSWORD` in the server's environment (never stored in code).
 2. You are immediately asked to set a new password (min 12 characters, upper/lower case and a number). Use a password manager.
 3. After changing it, the initial password no longer works. You may remove `ADMIN_INITIAL_PASSWORD` from the server environment.
 4. Lost access? On the server run `npm run admin:create` (resets the Super Admin to `ADMIN_INITIAL_PASSWORD` with a forced change), or use **Forgot password** on the login page once email is configured.
@@ -58,7 +58,7 @@ Types: percentage (with optional max discount), fixed PKR amount, free delivery.
 - **Homepage:** enable/disable and reorder sections, edit headings, product counts, featured categories and lookbook images. **Banners** control the hero (heading, text, buttons, desktop/mobile image, background video), promotional and seasonal banners, with optional start/end dates.
 - **Testimonials:** only add genuine customer quotes with their permission. The section stays hidden while empty.
 - **Pages:** About, Contact intro, Privacy, Terms, Shipping, Returns, Cancellation, Cookie policy, FAQ. Pages marked **needs review** contain `[placeholders]` to complete before launch.
-- **Blog:** Markdown articles with featured image, category, tags, SEO fields, canonical URL and scheduling (status *Published* + a future date = scheduled). Author must be a real person or "MALAKAND THREADS Team".
+- **Blog:** Markdown articles with featured image, category, tags, SEO fields, canonical URL and scheduling (status *Published* + a future date = scheduled). Author must be a real person or "ZULLORA Team".
 
 ## Reviews, messages & customers
 

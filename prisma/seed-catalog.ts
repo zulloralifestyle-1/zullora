@@ -12,8 +12,7 @@ export type SeedCategory = {
   children?: { name: string; slug: string; description: string; image?: string; showInMenu?: boolean }[];
 };
 
-/** Text-free illustration used as a category / banner tile (the tile carries its own label). */
-const img = (group: string, slug: string) => `/images/products/${group}/${slug}-art.webp`;
+const img = (group: string, slug: string) => `/images/products/${group}/${slug}.webp`;
 
 export const CATEGORIES: SeedCategory[] = [
   {
@@ -68,7 +67,7 @@ Gift sets, hampers and curated boxes. Read our [gift ideas for every occasion](/
   {
     name: "Watches",
     slug: "watches",
-    image: img("watches", "classic-gold-mens-watch"),
+    image: img("watches", "classic-leather-mens-watch"),
     description: "Timeless watches for men and women.",
     seoTitle: "Buy Watches Online in Pakistan",
     seoDescription: "Shop men's and women's watches online in Pakistan. Prices in PKR with Cash on Delivery.",
@@ -115,11 +114,19 @@ export const PRODUCTS: SeedProduct[] = [
   { name: "Attar & Oud Hamper", slug: "attar-oud-hamper", sku: "ZL-GF-002", group: "gifts", cat: "gift-hampers", price: 18500, short: "Oud, attars and incense in a premium hamper.", desc: "A premium hamper with oud perfume, two attars and incense — ideal for Eid and weddings.", material: "Gift hamper", flags: { trending: true } },
   { name: "Her Beauty Box", slug: "her-beauty-box", sku: "ZL-GF-003", group: "gifts", cat: "gift-sets", price: 7500, short: "Skincare and makeup favourites for her.", desc: "A curated box with a serum, face cream and lipstick.", material: "Gift box", flags: { isNew: true } },
   { name: "Him Grooming Set", slug: "him-grooming-set", sku: "ZL-GF-004", group: "gifts", cat: "gift-sets", price: 8800, short: "Fragrance and grooming essentials for him.", desc: "A gift set with a 50 ml eau de parfum, aftershave balm and travel pouch.", material: "Gift box" },
-  { name: "Classic Gold Men's Watch", slug: "classic-gold-mens-watch", sku: "ZL-WT-001", group: "watches", cat: "mens-watches", price: 24500, short: "Gold-tone case with a black dial.", desc: "A refined dress watch with a gold-tone stainless steel case and black dial.", material: "Stainless steel", flags: { featured: true, best: true } },
-  { name: "Rose Gold Ladies Watch", slug: "rose-gold-ladies-watch", sku: "ZL-WT-002", group: "watches", cat: "womens-watches", price: 19800, sale: 17500, short: "Slim rose-gold watch with mesh strap.", desc: "A slim, elegant ladies watch with a rose-gold case and mesh strap.", material: "Stainless steel", flags: { trending: true } },
-  { name: "Chronograph Black", slug: "chronograph-black", sku: "ZL-WT-003", group: "watches", cat: "mens-watches", price: 28900, short: "Black chronograph with leather strap.", desc: "A bold chronograph with three sub-dials and a genuine leather strap.", material: "Stainless steel / leather", flags: { isNew: true } },
-  { name: "Minimal Silver Watch", slug: "minimal-silver-watch", sku: "ZL-WT-004", group: "watches", cat: "womens-watches", price: 15500, short: "Minimalist silver case, white dial.", desc: "A clean, minimalist everyday watch with a white dial.", material: "Stainless steel" },
-  { name: "Couple Watch Set", slug: "couple-watch-set", sku: "ZL-WT-005", group: "watches", cat: "mens-watches", price: 32000, short: "His and hers matching watches.", desc: "A matching pair of watches in a presentation box — a memorable wedding or anniversary gift.", material: "Stainless steel", flags: { best: true } },
+  { name: "Classic Leather Men's Watch", slug: "classic-leather-mens-watch", sku: "ZL-WT-001", group: "watches", cat: "mens-watches", price: 24500, short: "Clean white dial on a black leather strap.", desc: "A refined dress watch with a clean white dial, slim case and black leather strap.", material: "Stainless steel", flags: { featured: true, best: true } },
+  { name: "Rose Gold Ladies Watch", slug: "rose-gold-ladies-watch", sku: "ZL-WT-002", group: "watches", cat: "womens-watches", price: 19800, sale: 17500, short: "Rose-gold case on a soft blush strap.", desc: "A slim, elegant ladies watch with a rose-gold case and soft blush leather strap.", material: "Stainless steel", flags: { trending: true } },
+  { name: "Chronograph Black", slug: "chronograph-black", sku: "ZL-WT-003", group: "watches", cat: "mens-watches", price: 28900, short: "Black chronograph with sub-dials.", desc: "A bold all-black chronograph with three sub-dials and a metal bracelet.", material: "Stainless steel / leather", flags: { isNew: true } },
+  { name: "Minimal Leather Watch", slug: "minimal-leather-watch", sku: "ZL-WT-004", group: "watches", cat: "womens-watches", price: 15500, short: "Slim minimalist watch on a dark leather strap.", desc: "A clean, minimalist everyday watch with a slim case and soft leather strap.", material: "Stainless steel" },
+  { name: "Steel Chronograph Watch", slug: "steel-chronograph-watch", sku: "ZL-WT-005", group: "watches", cat: "mens-watches", price: 32000, short: "Stainless steel chronograph with a blue dial.", desc: "A statement chronograph with a stainless steel bracelet and deep blue dial.", material: "Stainless steel", flags: { best: true } },
+  { name: "Gold Heritage Watch", slug: "gold-heritage-watch", sku: "ZL-WT-006", group: "watches", cat: "mens-watches", price: 36500, short: "Gold case, roman numerals, black leather strap.", desc: "A timeless dress watch with a polished gold case, roman numeral dial and black leather strap.", material: "Stainless steel", flags: { isNew: true, featured: true } },
+  { name: "Silver Chrono Classic", slug: "silver-chrono-classic", sku: "ZL-WT-007", group: "watches", cat: "mens-watches", price: 27500, sale: 24900, short: "Silver chronograph with a crisp white dial.", desc: "A precise silver chronograph with a white dial and three sub-dials on a leather strap.", material: "Stainless steel", flags: { isNew: true, trending: true } },
+  { name: "Noir Gold Strap Watch", slug: "noir-gold-strap-watch", sku: "ZL-WT-008", group: "watches", cat: "mens-watches", price: 31000, short: "Black dial with a champagne-gold strap.", desc: "A refined watch with a black dial, gold accents and a champagne-gold strap.", material: "Stainless steel", flags: { isNew: true, best: true } },
+  { name: "Blush Rose Watch", slug: "blush-rose-watch", sku: "ZL-WT-009", group: "watches", cat: "womens-watches", price: 17500, short: "Rose-gold case with a blush strap.", desc: "A delicate ladies watch with a rose-gold case and a soft blush leather strap.", material: "Stainless steel", flags: { isNew: true, trending: true } },
+  { name: "Parfum Noir Gold", slug: "parfum-noir-gold", sku: "ZL-PF-009", group: "perfumes", cat: "perfumes-for-men", price: 15800, short: "Dark amber, oud and a touch of gold.", desc: "A deep, luminous parfum of dark amber, oud and warm spice in a black and gold flacon.", material: "Eau de parfum", sizes: ML, flags: { isNew: true, featured: true } },
+  { name: "Golden Lip Collection", slug: "golden-lip-collection", sku: "ZL-CS-007", group: "cosmetics", cat: "makeup", price: 6400, short: "A set of satin lipsticks in golden cases.", desc: "A curated set of long-wear satin lipsticks in refined golden cases.", material: "Makeup", flags: { isNew: true, trending: true } },
+  { name: "Pro Brush & Powder Set", slug: "pro-brush-powder-set", sku: "ZL-CS-008", group: "cosmetics", cat: "makeup", price: 5900, short: "Soft brushes with a translucent finishing powder.", desc: "A professional set of soft brushes with a translucent powder for a flawless finish.", material: "Makeup", flags: { isNew: true } },
+  { name: "Gold Strap Dress Watch", slug: "roman-dial-gold-watch", sku: "ZL-WT-010", group: "watches", cat: "mens-watches", price: 33800, short: "Dark dial with a champagne-gold strap.", desc: "A refined dress watch with a dark dial and a champagne-gold strap.", material: "Stainless steel", flags: { isNew: true, featured: true } },
 ];
 
 export const HOMEPAGE_SECTIONS: { key: string; title: string; subtitle?: string; sortOrder: number; isEnabled?: boolean; config?: object }[] = [

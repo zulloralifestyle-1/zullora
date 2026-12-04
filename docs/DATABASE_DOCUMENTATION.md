@@ -62,10 +62,10 @@ Never run `prisma migrate reset` or `migrate dev` against production.
 ```bash
 # Backup (consistent, includes routines)
 mysqldump --single-transaction --routines --default-character-set=utf8mb4 \
-  -h HOST -u USER -p DATABASE | gzip > malakand-$(date +%F).sql.gz
+  -h HOST -u USER -p DATABASE | gzip > zullora-$(date +%F).sql.gz
 
 # Restore into an EMPTY database
-gunzip < malakand-YYYY-MM-DD.sql.gz | mysql -h HOST -u USER -p DATABASE
+gunzip < zullora-YYYY-MM-DD.sql.gz | mysql -h HOST -u USER -p DATABASE
 ```
 
 Recommended policy: daily automated backup kept 14 days + weekly kept 3 months, stored off-server (e.g. Google Drive). Also back up the uploads directory (`UPLOAD_DIR`). Test a restore into a staging database at least once a quarter. `*.sql` / `*.sql.gz` files are git-ignored — never commit backups (they contain customer data).

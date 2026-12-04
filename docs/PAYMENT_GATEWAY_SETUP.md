@@ -32,7 +32,7 @@ Merchant approval is **not assumed** — the owner must apply and be approved. T
 1. Create an account at dashboard.stripe.com (business country: **United Arab Emirates**), complete activation (trade licence, bank details).
 2. **Test mode first:** Developers → API keys → copy the **Secret key** `sk_test_…` → set `STRIPE_SECRET_KEY`.
 3. Developers → **Webhooks** → *Add endpoint*:
-   - URL: `https://malakandthreadsuae.com/api/payments/webhooks/stripe`
+   - URL: `https://zullora.pk/api/payments/webhooks/stripe`
    - Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`
    - Copy the **Signing secret** `whsec_…` → set `STRIPE_WEBHOOK_SECRET`.
 4. Redeploy/restart, then place a test order with card `4242 4242 4242 4242`, any future expiry, any CVC. Check: order becomes *Paid / Confirmed*, webhook shows **200** in Stripe.

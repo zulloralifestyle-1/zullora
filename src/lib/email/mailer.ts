@@ -76,7 +76,7 @@ async function deliver(t: Transporter, msg: EmailMessage): Promise<{ ok: true; a
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     try {
       await t.sendMail({
-        from: process.env.EMAIL_FROM || "ZULLORA <contact@zullora.pk>",
+        from: process.env.EMAIL_FROM || "ZULLORA <contact@zullora.com>",
         to: msg.to.trim(),
         subject: msg.subject,
         html: msg.html,

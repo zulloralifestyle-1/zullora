@@ -98,7 +98,7 @@ export function SectionEditor({ section, categories }: { section: Section; categ
           )}
           {s.key === "video_story" && (
             <>
-              <label className="text-[12px] sm:col-span-2">Video file (MP4 path or https URL)<input className={adminInput} value={cfg.video ?? ""} placeholder="/videos/hero-zullora.webm" onChange={(e) => setCfg({ video: e.target.value })} /></label>
+              <label className="text-[12px] sm:col-span-2">Video file (MP4 path or https URL)<input className={adminInput} value={cfg.video ?? ""} placeholder="/videos/hero-woman-perfume.mp4" onChange={(e) => setCfg({ video: e.target.value })} /></label>
               <div className="text-[12px] sm:col-span-2">Poster image (shown before the video plays)<MediaField id="vs-poster" value={cfg.poster ?? ""} onChange={(v) => setCfg({ poster: v })} /></div>
               <label className="text-[12px]">Button link<input className={adminInput} value={cfg.href ?? ""} placeholder="/category/womens-clothing" onChange={(e) => setCfg({ href: e.target.value })} /></label>
               <label className="text-[12px]">Button text<input className={adminInput} value={cfg.cta ?? ""} placeholder="Discover the edit" onChange={(e) => setCfg({ cta: e.target.value })} /></label>

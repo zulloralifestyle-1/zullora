@@ -173,7 +173,7 @@ export function NewsletterBand({ title, subtitle }: { title: string; subtitle?: 
 
 export function TrustBar({ freeThreshold, returnsDays }: { freeThreshold: number; returnsDays: number }) {
   const items = [
-    { Icon: Truck, title: "Nationwide & worldwide delivery", text: freeThreshold > 0 ? `Free on orders over ${formatAED(freeThreshold).replace(".00", "")}` : "Rs. 250 across Pakistan (charges may vary according to your location)" },
+    { Icon: Truck, title: "Nationwide & worldwide delivery", text: freeThreshold > 0 ? `Free on orders over ${formatAED(freeThreshold).replace(".00", "")}` : "Rs. 250 across Pakistan" },
     { Icon: CreditCard, title: "Cash on Delivery", text: "Or pay securely by card" },
     { Icon: RotateCcw, title: "Easy returns", text: `Within ${returnsDays} days of delivery` },
     { Icon: MessageCircle, title: "WhatsApp support", text: "Styling & sizing help" },

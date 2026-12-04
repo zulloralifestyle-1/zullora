@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// MALAKAND THREADS — MySQL / MariaDB schema (Prisma 7)
+// ZULLORA — MySQL / MariaDB schema (Prisma 7)
 //
 // MONEY CONVENTION: every monetary column is an INTEGER amount in FILS
 // (1 AED = 100 fils). This avoids floating point rounding in totals and VAT.
@@ -735,7 +735,7 @@ model BlogPost {
   categoryId     String?
   category       BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   tags           String?       @db.VarChar(500) // comma separated
-  authorName     String        @default("MALAKAND THREADS Team") @db.VarChar(120)
+  authorName     String        @default("ZULLORA Team") @db.VarChar(120)
   status         PublishStatus @default(DRAFT)
   publishedAt    DateTime? // future date = scheduled
   seoTitle       String?       @db.VarChar(160)

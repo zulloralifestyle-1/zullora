@@ -7,7 +7,7 @@ const aed = (fils: number) => {
 
 /** "Delivery charges Rs. 250 across Pakistan (charges may vary according to your location) · Worldwide delivery available" */
 export function deliveryNote(feeFils: number) {
-  return `Delivery charges Rs. ${aed(feeFils)} across Pakistan (charges may vary according to your location) · Worldwide delivery available`;
+  return `Delivery charges Rs. ${aed(feeFils)} across Pakistan · Cash on Delivery available`;
 }
 
 /** "Rs. 250 delivery across Pakistan · worldwide delivery" — for tight spaces. */

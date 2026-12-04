@@ -36,8 +36,6 @@ export function buildNav(categories: MenuCategory[]): NavItem[] {
     { key: "new", label: "New In", href: "/new-arrivals", kind: "link" },
     ...withChildren.map((c) => ({ key: c.id, label: c.name.replace(/^Women's /, ""), href: `/category/${c.slug}`, kind: "category" as const, category: c })),
     ...(flat.length ? [{ key: "collections", label: "Collections", href: "/collections", kind: "collections" as const, items: flat }] : []),
-    { key: "brands", label: "Brands", href: "/brands", kind: "brands" },
-    { key: "best", label: "Best Sellers", href: "/best-sellers", kind: "link" },
     { key: "sale", label: "Sale", href: "/sale", kind: "link", accent: true },
   ];
 }

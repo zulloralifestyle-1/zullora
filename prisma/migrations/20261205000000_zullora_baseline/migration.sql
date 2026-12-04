@@ -596,7 +596,7 @@ CREATE TABLE `BlogPost` (
     `coverAlt` VARCHAR(255) NULL,
     `categoryId` VARCHAR(191) NULL,
     `tags` VARCHAR(500) NULL,
-    `authorName` VARCHAR(120) NOT NULL DEFAULT 'MALAKAND THREADS Team',
+    `authorName` VARCHAR(120) NOT NULL DEFAULT 'ZULLORA Team',
     `status` ENUM('DRAFT', 'PUBLISHED') NOT NULL DEFAULT 'DRAFT',
     `publishedAt` DATETIME(3) NULL,
     `seoTitle` VARCHAR(160) NULL,

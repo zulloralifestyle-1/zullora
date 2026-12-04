@@ -3,7 +3,7 @@ import { ComingSoonPanel } from "./coming-soon";
 import Image from "next/image";
 import { ArrowRight, Banknote, MessageCircle, RotateCcw, Truck } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
-import { ProductCard } from "./product-card";
+import { ShowcaseCard } from "./home-extra";
 import type { BrandCardData, ProductCard as Card } from "@/lib/services/catalog";
 import { formatAED } from "@/lib/money";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,7 @@ import { BrandName } from "@/components/store/brand-name";
 /** Compact trust strip directly under the hero — answers "can I trust / how do I pay" instantly. */
 export function TrustStrip({ freeThreshold, returnsDays, cod }: { freeThreshold: number; returnsDays: number; cod: boolean }) {
   const items = [
-    { Icon: Truck, title: freeThreshold > 0 ? `Free delivery over ${formatAED(freeThreshold).replace(".00", "")}` : "Pakistan & worldwide delivery", text: "Rs. 250 across Pakistan · international fee confirmed after ordering. Charges may vary according to your location" },
+    { Icon: Truck, title: freeThreshold > 0 ? `Free delivery over ${formatAED(freeThreshold).replace(".00", "")}` : "Pakistan & worldwide delivery", text: "Rs. 250 flat rate across Pakistan" },
     { Icon: Banknote, title: cod ? "Cash on Delivery" : "Secure payment", text: "Or pay by card" },
     { Icon: RotateCcw, title: `${returnsDays}-day returns`, text: "Simple & hassle-free" },
     { Icon: MessageCircle, title: "WhatsApp styling help", text: "Real people, quick replies" },
@@ -34,33 +34,39 @@ export function TrustStrip({ freeThreshold, returnsDays, cod }: { freeThreshold:
   );
 }
 
-/** Editorial category spotlight: large lifestyle image + 4 products. Alternates sides. */
+/** Light editorial spotlight: wide photo banner with an overlapping text panel, then a row of product cards. Panel alternates sides. */
 export function CategorySpotlight({ title, subtitle, slug, image, products, reverse }: { title: string; subtitle?: string | null; slug: string; image: string | null; products: Card[]; reverse?: boolean }) {
   return (
-    <section className="container-luxe py-14 sm:py-16" aria-label={title}>
-      <div className={cn("grid gap-6 lg:grid-cols-[1fr_1.35fr] lg:gap-10", reverse && "lg:[&>*:first-child]:order-2")}>
+    <section className="relative isolate overflow-hidden bg-sand/60 py-16 text-charcoal sm:py-24" aria-label={title}>
+      <div aria-hidden className={cn("pointer-events-none absolute -z-10 h-[420px] w-[420px] rounded-full bg-gold/15 blur-[120px]", reverse ? "-left-32 bottom-10" : "-right-32 bottom-10")} />
+      <div className="container-luxe">
         <Reveal>
-          <Link href={`/category/${slug}`} className="group relative flex aspect-[4/5] items-end overflow-hidden rounded-sm bg-charcoal sm:aspect-[16/11] lg:aspect-auto lg:h-full lg:min-h-[620px]">
-            {image && <Image src={image} alt={`${title} collection`} fill sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover opacity-90 transition-transform duration-[1400ms] group-hover:scale-105" />}
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent" aria-hidden />
-            <div className="relative p-7 text-ivory sm:p-10">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold">The Edit</p>
-              <h2 className="mt-3 font-serif text-4xl sm:text-5xl">{title}</h2>
-              {subtitle && <p className="mt-3 max-w-sm text-[15px] text-ivory/80">{subtitle}</p>}
-              <span className="btn-gold mt-7">
-                Shop {title} <ArrowRight className="h-4 w-4" aria-hidden />
-              </span>
+          <div className="relative">
+            <Link href={`/category/${slug}`} aria-label={`Shop ${title}`} className="group relative block aspect-[4/3] overflow-hidden bg-sand sm:aspect-[16/8] lg:aspect-[21/8]">
+              {image && <Image src={image} alt={`${title} collection`} fill sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />}
+              <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-charcoal/25 to-transparent" />
+            </Link>
+            <div className={cn("relative z-10 -mt-14 mx-4 bg-white p-7 shadow-[0_30px_60px_-30px_rgba(60,45,15,0.45)] sm:mx-8 sm:-mt-20 sm:p-10 lg:absolute lg:bottom-10 lg:mx-0 lg:mt-0 lg:w-[440px]", reverse ? "lg:right-10" : "lg:left-10")}>
+              <p className="inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.38em] text-gold-dark">
+                <span aria-hidden className="h-px w-8 bg-gold-dark/60" /> The Edit
+              </p>
+              <h2 className="mt-4 text-[32px] leading-[1.08] sm:text-[42px]">{title}</h2>
+              {subtitle && <p className="mt-3 text-[15px] leading-relaxed text-charcoal/65">{subtitle}</p>}
+              <Link href={`/category/${slug}`} className="group mt-6 inline-flex items-center gap-3 bg-charcoal px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.22em] text-ivory transition-all duration-500 hover:bg-gold-dark">
+                Shop {title} <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+              </Link>
             </div>
-          </Link>
+          </div>
         </Reveal>
+
         {products.length ? (
-          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6">
-            {products.slice(0, 4).map((p) => (
-              <ProductCard key={p.id} product={p} sizes="(max-width: 1024px) 50vw, 28vw" />
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+            {products.slice(0, 4).map((p, i) => (
+              <ShowcaseCard key={p.id} product={p} index={i} light />
             ))}
           </div>
         ) : (
-          <ComingSoonPanel label={title} href={`/category/${slug}`} className="h-full bg-ivory" />
+          <ComingSoonPanel label={title} href={`/category/${slug}`} className="mt-10 bg-ivory" />
         )}
       </div>
     </section>

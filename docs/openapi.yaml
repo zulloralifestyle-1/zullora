@@ -1,14 +1,14 @@
 openapi: 3.1.0
 info:
-  title: MALAKAND THREADS API
+  title: ZULLORA API
   version: 1.0.0
   description: |
-    REST API of the MALAKAND THREADS store (Next.js route handlers).
+    REST API of the ZULLORA store (Next.js route handlers).
     Responses use `{ ok: true, data }` or `{ ok: false, error: { code, message, fields? } }`.
     Money values are integer **fils** (AED × 100). Cookie authentication:
     `mt_session` (customers) and `mt_admin` (staff). Same-origin requests only (CSRF protection).
 servers:
-  - url: https://malakandthreadsuae.com
+  - url: https://zullora.pk
   - url: http://localhost:3000
 tags:
   - name: Catalogue

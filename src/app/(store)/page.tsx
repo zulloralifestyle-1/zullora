@@ -32,13 +32,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const FALLBACK_HERO: HeroData = {
-  eyebrow: "Luxury Lifestyle · Pakistan",
+  eyebrow: "Every moment deserves elegance",
   title: "Scent of Luxury, Crafted for Pakistan",
   subtitle: "Signature perfumes, radiant cosmetics, thoughtful gifts and timeless watches — delivered across Pakistan with Cash on Delivery.",
-  imageUrl: "/images/hero-zullora.jpg",
+  imageUrl: "/images/hero-woman-perfume.jpg",
   mobileImageUrl: null,
-  videoUrl: "/videos/hero-zullora.webm",
-  imageAlt: "ZULLORA lotus emblem in gold and black",
+  videoUrl: "/videos/hero-woman-perfume.mp4",
+  imageAlt: "A woman spraying perfume on her wrist",
   ctaLabel: "Shop Now",
   ctaHref: "/shop",
   cta2Label: "Explore Collections",
