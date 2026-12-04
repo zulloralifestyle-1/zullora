@@ -1,5 +1,5 @@
 export const BRAND_NAME = "ZULLORA";
-export const PRODUCTION_URL = "https://zullora.pk";
+export const PRODUCTION_URL = "https://zullora.com";
 export const CONTACT_EMAIL = "contact@zullora.com";
 export const CONTACT_PHONE = "+92 341 5219549";
 export const WHATSAPP_NUMBER = "923415219549";

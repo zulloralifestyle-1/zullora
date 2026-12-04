@@ -91,7 +91,7 @@ export function SettingsForm({ initial, integrations, rates }: { initial: SiteSe
         <div className="grid gap-4 sm:grid-cols-2">
           {text("brandName", "Brand name")}
           {text("tagline", "Tagline")}
-          {text("siteDomain", "Website domain", "Production: https://zullora.pk")}
+          {text("siteDomain", "Website domain", "Production: https://zullora.com")}
           {text("contactEmail", "Contact email", undefined, "email")}
           {text("contactPhone", "Contact phone")}
           {text("businessHours", "Business hours (optional)")}

@@ -8,7 +8,7 @@ info:
     Money values are integer **fils** (AED × 100). Cookie authentication:
     `mt_session` (customers) and `mt_admin` (staff). Same-origin requests only (CSRF protection).
 servers:
-  - url: https://zullora.pk
+  - url: https://zullora.com
   - url: http://localhost:3000
 tags:
   - name: Catalogue

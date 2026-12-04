@@ -43,7 +43,7 @@ export type SiteSettings = {
 export const DEFAULT_SETTINGS: SiteSettings = {
   brandName: BRAND_NAME,
   tagline: "Every moment deserves elegance",
-  logoUrl: "/brand/logo-black.webp",
+  logoUrl: "/brand/logo-dark.webp",
   siteDomain: PRODUCTION_URL,
   contactEmail: CONTACT_EMAIL,
   contactPhone: CONTACT_PHONE,

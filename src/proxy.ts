@@ -3,7 +3,7 @@ import { lookupRedirect } from "@/lib/redirects";
 
 /**
  * Next.js 16 proxy (formerly "middleware"), Node.js runtime.
- *  1. Canonical host: www.zullora.pk → zullora.pk (301), HTTP → HTTPS
+ *  1. Canonical host: www.zullora.com → zullora.com (301), HTTP → HTTPS
  *  2. Admin-managed 301 / 410 rules (Redirect table, cached in memory)
  *  3. CSRF defence for state-changing API calls (Origin must match Host)
  *  4. Optimistic auth gate for /admin and /account (real checks happen server-side)

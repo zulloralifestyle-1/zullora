@@ -8,7 +8,7 @@ import { prisma } from "@/lib/db";
 import { TRANSITIONS } from "@/lib/services/orders";
 import { formatAED } from "@/lib/money";
 import { formatDateTime } from "@/lib/utils";
-import { isHomeCountry, countryName, deliveryCityLine, emirateLabel, ADMIN_ORDER_STATUS_LABELS, PAYMENT_METHOD_LABELS, type OrderStatusValue } from "@/lib/constants";
+import { isHomeCountry, countryName, deliveryCityLine, ADMIN_ORDER_STATUS_LABELS, PAYMENT_METHOD_LABELS, type OrderStatusValue } from "@/lib/constants";
 import { whatsappLink } from "@/lib/whatsapp";
 import { adminBtnOutline, Card, NoAccess, PageHeader, StatusBadge } from "@/components/admin/ui";
 import { CodPaymentButtons, ConfirmOrderPanel, IntlShippingFeeForm, OrderNoteForm, OrderStatusForm } from "@/components/admin/order-actions";

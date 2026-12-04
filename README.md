@@ -1,6 +1,6 @@
-# ZULLORA — Premium UAE Fashion E-commerce
+# ZULLORA — Luxury Lifestyle E-commerce
 
-Production-ready online store for **ZULLORA** (domain: `https://zullora.pk`) — women's dresses, abayas, premium shawls and fashion bags for the UAE, priced in AED with Cash on Delivery and online card payment.
+Production-ready online store for **ZULLORA** (domain: `https://zullora.com`) — perfumes, cosmetics, gifts and watches for Pakistan, priced in PKR with Cash on Delivery and online card payment.
 
 | Layer | Technology |
 |---|---|
@@ -14,7 +14,7 @@ Production-ready online store for **ZULLORA** (domain: `https://zullora.pk`) —
 
 ## Quick start (local)
 
-Requirements: Node.js ≥ 20.9 (22 LTS recommended), MySQL 8 or MariaDB ≥ 10.4.
+Requirements: Node.js ≥ 20.19 (22 LTS recommended), MySQL 8 or MariaDB ≥ 10.4.
 
 ```bash
 npm install                      # also runs `prisma generate`
@@ -57,11 +57,9 @@ All guides are in [`docs/`](docs):
 [GitHub setup](docs/GITHUB_SETUP.md) ·
 [Environment](docs/ENVIRONMENT_SETUP.md) ·
 [Payments](docs/PAYMENT_GATEWAY_SETUP.md) ·
-[Email](docs/EMAIL_SETUP.md) ·
 [Security checklist](docs/SECURITY_CHECKLIST.md) ·
 [Testing report](docs/TESTING_REPORT.md) ·
-[Media credits](docs/MEDIA_CREDITS.md) ·
-[Progress log](PROGRESS.md)
+[Media credits](docs/MEDIA_CREDITS.md)
 
 ## Important notes before launch
 

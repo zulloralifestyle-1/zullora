@@ -8,6 +8,7 @@ import { execSync } from "node:child_process";
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 import { hash } from "@node-rs/argon2";
 import { PrismaClient } from "../../src/generated/prisma/client";
+import { toDriverConfig } from "../../src/lib/db-url";
 
 const url = process.env.TEST_DATABASE_URL!;
 if (!url || !/test/i.test(new URL(url).pathname)) throw new Error("TEST_DATABASE_URL must point to a *test* database");
@@ -15,9 +16,7 @@ const env = { ...process.env, DATABASE_URL: url };
 execSync("npx prisma migrate deploy", { stdio: "inherit", env });
 execSync("npx tsx prisma/seed.ts", { stdio: "inherit", env: { ...env, SEED_DEMO_PRODUCTS: "true" } }); // e2e flows need products to buy
 
-const u = new URL(url.replace(/^mysql:/, "mariadb:"));
-u.searchParams.set("allowPublicKeyRetrieval", "true");
-const prisma = new PrismaClient({ adapter: new PrismaMariaDb(u.toString()) });
+const prisma = new PrismaClient({ adapter: new PrismaMariaDb(toDriverConfig(url)) });
 const email = "e2e-admin@example.test";
 const password = process.env.E2E_ADMIN_PASSWORD!;
 (async () => {

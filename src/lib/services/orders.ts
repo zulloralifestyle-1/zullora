@@ -1,6 +1,6 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { prisma, type Tx } from "@/lib/db";
+import { prisma } from "@/lib/db";
 import { ApiError } from "@/lib/api";
 import { randomToken } from "@/lib/auth/crypto";
 import { buildQuote } from "./commerce";

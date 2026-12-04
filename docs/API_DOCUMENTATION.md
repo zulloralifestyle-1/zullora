@@ -1,6 +1,6 @@
 # API Documentation
 
-Base URL: `https://zullora.pk` · Machine-readable spec: [`openapi.yaml`](openapi.yaml) (OpenAPI 3.1 — open in [Swagger Editor](https://editor.swagger.io) or import into Postman).
+Base URL: `https://zullora.com` · Machine-readable spec: [`openapi.yaml`](openapi.yaml) (OpenAPI 3.1 — open in [Swagger Editor](https://editor.swagger.io) or import into Postman).
 
 ## Conventions
 

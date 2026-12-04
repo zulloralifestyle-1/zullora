@@ -59,7 +59,7 @@ export function renderInvoicePdf(o: InvoiceOrder, s: SiteSettings): Promise<Buff
     // Header band
     doc.rect(0, 0, doc.page.width, 110).fill(CHARCOAL);
     // Official logo (white version); falls back to text if the file is not deployed alongside the server.
-    const logoPath = path.join(process.cwd(), "public/brand/logo-white.png");
+    const logoPath = path.join(process.cwd(), "public/brand/logo-gold.png");
     if (fs.existsSync(logoPath)) {
       doc.image(logoPath, left, 12, { fit: [150, 86] });
     } else {

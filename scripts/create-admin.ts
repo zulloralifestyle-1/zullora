@@ -11,13 +11,12 @@ import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 import { hash } from "@node-rs/argon2";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { seedRoles } from "../prisma/seed-lib";
+import { toDriverConfig } from "../src/lib/db-url";
 
 async function main() {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL is not set");
-  const u = new URL(url.replace(/^mysql:/, "mariadb:"));
-  u.searchParams.set("allowPublicKeyRetrieval", "true");
-  const prisma = new PrismaClient({ adapter: new PrismaMariaDb(u.toString()) });
+  const prisma = new PrismaClient({ adapter: new PrismaMariaDb(toDriverConfig(url)) });
   try {
     const email = (process.argv[2] || process.env.ADMIN_INITIAL_EMAIL || "").toLowerCase().trim();
     const name = process.argv[3] || "Store Administrator";

@@ -24,7 +24,7 @@ test("homepage renders hero, sections and structured data without errors", async
 
 test("canonical URLs always use the production domain", async ({ page }) => {
   await page.goto("/category/shawls");
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://zullora.pk/category/shawls");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://zullora.com/category/shawls");
   await page.goto("/category/shawls?sort=price_asc");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 });
@@ -120,9 +120,9 @@ test("unknown pages return a real 404", async ({ request }) => {
 test("robots.txt and sitemap.xml are served with production URLs", async ({ request }) => {
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Disallow: /admin");
-  expect(robots).toContain("Sitemap: https://zullora.pk/sitemap.xml");
+  expect(robots).toContain("Sitemap: https://zullora.com/sitemap.xml");
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).toContain("<loc>https://zullora.pk/product/");
+  expect(sitemap).toContain("<loc>https://zullora.com/product/");
   expect(sitemap).not.toContain("localhost");
 });
 

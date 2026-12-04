@@ -10,30 +10,30 @@ Status legend: ✅ done in code & verified locally · ⏳ requires the owner's a
 - ✅ Unique titles/descriptions, one H1 per page, breadcrumbs, internal links, alt text (audit: 0 errors, 0 warnings).
 
 ## Technical (verify on the live domain)
-- ✅ `https://zullora.pk/robots.txt` references the production sitemap; private areas disallowed.
-- ✅ `https://zullora.pk/sitemap.xml` lists only canonical production URLs.
-- ✅ Canonicals point to `https://zullora.pk/…` (never localhost/staging).
+- ✅ `https://zullora.com/robots.txt` references the production sitemap; private areas disallowed.
+- ✅ `https://zullora.com/sitemap.xml` lists only canonical production URLs.
+- ✅ Canonicals point to `https://zullora.com/…` (never localhost/staging).
 - ✅ Real 404s, 301 on slug change, 410 on deletion; filtered listings `noindex`.
-- ⏳ In hPanel enable SSL and **Force HTTPS**; confirm `http://` and `www.` both 301 to `https://zullora.pk`.
-- ⏳ Run `npm run seo:audit -- https://zullora.pk` on the live site and fix anything reported.
+- ⏳ In hPanel enable SSL and **Force HTTPS**; confirm `http://` and `www.` both 301 to `https://zullora.com`.
+- ⏳ Run `npm run seo:audit -- https://zullora.com` on the live site and fix anything reported.
 - ⏳ Test 3 product URLs in the [Rich Results Test](https://search.google.com/test/rich-results) (Product, Breadcrumb) and the homepage (Organization).
 - ⏳ Run [PageSpeed Insights](https://pagespeed.web.dev) for `/`, a category and a product (mobile + desktop).
 
 ## Google Search Console
-1. ⏳ Go to search.google.com/search-console → **Add property**. Prefer **Domain property** `zullora.pk` (verify with a DNS TXT record in Hostinger DNS zone editor), or **URL-prefix** `https://zullora.pk/` using the **HTML tag** method: copy only the `content="…"` value into Admin → Settings → *Google Search Console verification*, save, then click Verify.
+1. ⏳ Go to search.google.com/search-console → **Add property**. Prefer **Domain property** `zullora.com` (verify with a DNS TXT record in Hostinger DNS zone editor), or **URL-prefix** `https://zullora.com/` using the **HTML tag** method: copy only the `content="…"` value into Admin → Settings → *Google Search Console verification*, save, then click Verify.
 2. ⏳ **Sitemaps** → submit `sitemap.xml`.
 3. ⏳ **URL Inspection** → request indexing for `/`, `/shop`, the main categories and a few products.
 4. ⏳ Check *Pages* (indexing) and *Enhancements* (Products, Breadcrumbs, Merchant listings) after a few days. Indexing is decided by Google and is not guaranteed or immediate.
 
 ## Google Analytics 4 / Tag Manager
-- ⏳ Create a GA4 property (Reporting time zone: Dubai, currency PKR) → Web data stream for `https://zullora.pk` → copy the Measurement ID `G-…` into Admin → Settings. (Or create a GTM container `GTM-…` and configure GA4 inside it; GTM takes priority if both are set.)
+- ⏳ Create a GA4 property (Reporting time zone: Dubai, currency PKR) → Web data stream for `https://zullora.com` → copy the Measurement ID `G-…` into Admin → Settings. (Or create a GTM container `GTM-…` and configure GA4 inside it; GTM takes priority if both are set.)
 - ⏳ Verify in GA4 *Realtime* after accepting cookies on the site (analytics loads only after consent).
 - ⏳ Link GA4 ↔ Search Console.
 
 ## Google Merchant Center (free listings / Shopping)
-1. ⏳ merchants.google.com → create account (country UAE, currency PKR) → verify & claim `https://zullora.pk` (via Search Console or the HTML tag field in Settings).
+1. ⏳ merchants.google.com → create account (country UAE, currency PKR) → verify & claim `https://zullora.com` (via Search Console or the HTML tag field in Settings).
 2. ⏳ Configure shipping (per emirate fees as in Settings) and return policy in Merchant Center.
-3. ⏳ Products → Add products → **Scheduled fetch**: `https://zullora.pk/feeds/google-merchant.xml` (daily). Only real (non-demo) products are included.
+3. ⏳ Products → Add products → **Scheduled fetch**: `https://zullora.com/feeds/google-merchant.xml` (daily). Only real (non-demo) products are included.
 4. ⏳ Fix any diagnostics (e.g. GTIN — set "identifier_exists: no" is already included for unbranded/independent items).
 
 ## Google Business Profile (only if eligible)

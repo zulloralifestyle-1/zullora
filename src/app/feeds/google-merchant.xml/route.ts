@@ -15,7 +15,7 @@ const x = (s: string | null | undefined) =>
 
 /**
  * Google Merchant Center product feed (RSS 2.0, g: namespace).
- * Register in Merchant Center as a scheduled fetch: https://zullora.pk/feeds/google-merchant.xml
+ * Register in Merchant Center as a scheduled fetch: https://zullora.com/feeds/google-merchant.xml
  * Only REAL inventory is included: demo products (isDemo) are excluded.
  */
 export async function GET() {

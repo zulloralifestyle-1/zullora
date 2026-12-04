@@ -16,8 +16,6 @@ const PLUS_HIDDEN = "pointer-events-none translate-y-3 scale-75 opacity-0";
 const PLUS_SHOWN =
   "group-hover/img:pointer-events-auto group-hover/img:translate-y-0 group-hover/img:scale-100 group-hover/img:opacity-100 group-data-[open=true]/img:pointer-events-auto group-data-[open=true]/img:translate-y-0 group-data-[open=true]/img:scale-100 group-data-[open=true]/img:opacity-100 focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:scale-100 focus-visible:opacity-100";
 
-const DELIVERY_LINE = "Rs. 250 delivery across Pakistan · Cash on Delivery";
-
 /**
  * Storefront product card: square-ish photo (second photo shows on hover), Sale / Sold-out badge,
  * small category tag, name, price (regular price struck through on sale) and two buttons.

@@ -10,15 +10,14 @@ import "dotenv/config";
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 import { hash } from "@node-rs/argon2";
 import { PrismaClient } from "../src/generated/prisma/client";
+import { toDriverConfig } from "../src/lib/db-url";
 import { seedRoles, seedShipping } from "./seed-lib";
 import { BLOG_CATEGORIES, BLOG_POSTS, PAGES } from "./seed-content";
 import { CATEGORIES as SEED_CATEGORIES, PRODUCTS as SEED_PRODUCTS, HOMEPAGE_SECTIONS, PROMO_BANNERS } from "./seed-catalog";
 
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error("DATABASE_URL is not set");
-const driverUrl = new URL(url.replace(/^mysql:/, "mariadb:"));
-driverUrl.searchParams.set("allowPublicKeyRetrieval", "true");
-const prisma = new PrismaClient({ adapter: new PrismaMariaDb(driverUrl.toString()) });
+const prisma = new PrismaClient({ adapter: new PrismaMariaDb(toDriverConfig(url)) });
 
 const PKR = (n: number) => Math.round(n * 100);
 
@@ -30,7 +29,7 @@ async function main() {
   await seedRoles(prisma);
 
   // ── Super admin (password from env, never hardcoded) ──
-  const adminEmail = (process.env.ADMIN_INITIAL_EMAIL || "zullora.pk@gmail.com").toLowerCase();
+  const adminEmail = (process.env.ADMIN_INITIAL_EMAIL || "zulloralifestyle@gmail.com").toLowerCase();
   const adminPassword = process.env.ADMIN_INITIAL_PASSWORD;
   const superRole = await prisma.role.findUniqueOrThrow({ where: { key: "super_admin" } });
   const existingAdmin = await prisma.user.findUnique({ where: { email: adminEmail } });

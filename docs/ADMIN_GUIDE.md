@@ -1,6 +1,6 @@
 # Admin Guide
 
-Dashboard: **https://zullora.pk/admin** (locally `http://localhost:3000/admin`).
+Dashboard: **https://zullora.com/admin** (locally `http://localhost:3000/admin`).
 
 ## First sign-in
 

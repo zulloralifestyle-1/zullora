@@ -10,7 +10,7 @@ import { saveProduct, deleteProduct } from "@/lib/services/admin-products";
 
 beforeAll(async () => {
   await baseSeed();
-  vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://zullora.pk");
+  vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://zullora.com");
 });
 
 describe("sitemap.xml", () => {
@@ -19,9 +19,9 @@ describe("sitemap.xml", () => {
     const draft = await makeProduct({ status: "DRAFT" });
     const entries = await sitemap();
     const urls = entries.map((e) => e.url);
-    expect(urls).toContain(`https://zullora.pk/product/${live.slug}`);
-    expect(urls).not.toContain(`https://zullora.pk/product/${draft.slug}`);
-    expect(urls.every((u) => u.startsWith("https://zullora.pk"))).toBe(true);
+    expect(urls).toContain(`https://zullora.com/product/${live.slug}`);
+    expect(urls).not.toContain(`https://zullora.com/product/${draft.slug}`);
+    expect(urls.every((u) => u.startsWith("https://zullora.com"))).toBe(true);
     expect(urls.some((u) => u.includes("/admin") || u.includes("/checkout") || u.includes("?"))).toBe(false);
   });
 });

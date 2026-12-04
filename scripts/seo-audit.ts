@@ -2,7 +2,7 @@
  * Technical SEO audit — crawls the sitemap of a running site and checks every page.
  *
  *   npm run seo:audit                          → audits http://localhost:3000
- *   npm run seo:audit -- https://zullora.pk
+ *   npm run seo:audit -- https://zullora.com
  *
  * Checks: HTTP status, <title> (presence, length, duplicates), meta description (presence,
  * length, duplicates), exactly one <h1>, canonical (present, absolute, production domain),
@@ -13,7 +13,7 @@
 import fs from "node:fs";
 
 const base = (process.argv[2] || "http://localhost:3000").replace(/\/$/, "");
-const PROD = "https://zullora.pk";
+const PROD = "https://zullora.com";
 
 type Issue = { url: string; level: "error" | "warning"; message: string };
 const issues: Issue[] = [];
@@ -100,7 +100,7 @@ async function main() {
   const robots = await fetch(`${base}/robots.txt`);
   const robotsTxt = await robots.text();
   if (robots.status !== 200) issues.push({ url: "/robots.txt", level: "error", message: `robots.txt HTTP ${robots.status}` });
-  if (!/Sitemap: https:\/\/zullora.pk\.com\/sitemap\.xml/.test(robotsTxt)) issues.push({ url: "/robots.txt", level: "error", message: "robots.txt does not reference the production sitemap" });
+  if (!/Sitemap: https:\/\/zullora.com\/sitemap\.xml/.test(robotsTxt)) issues.push({ url: "/robots.txt", level: "error", message: "robots.txt does not reference the production sitemap" });
   const sm = await fetch(`${base}/sitemap.xml`);
   const xml = await sm.text();
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);

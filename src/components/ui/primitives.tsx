@@ -7,14 +7,14 @@ import { BackButton } from "./back-button";
 import { cn } from "@/lib/utils";
 
 /**
- * The official ZULLORA lotus logo (public/brand/logo-black.webp / logo-white.webp,
- * made transparent from public/brand/logo-original.png). White version on dark backgrounds.
+ * The official ZULLORA lotus logo (public/brand/logo-dark.webp / logo-gold.webp,
+ * made transparent from public/brand/logo-original.png). Gold version on dark backgrounds, dark-gold on light ones.
  */
 export function Logo({ light = false, className, priority = false }: { light?: boolean; className?: string; priority?: boolean }) {
   return (
-    <span className={cn("relative inline-block h-12 w-[107px] select-none sm:h-14 sm:w-[124px]", className)}>
-      <Image src="/brand/logo-black.webp" alt="ZULLORA" fill priority={priority} sizes="130px" className={cn("object-contain transition-opacity duration-500", light ? "opacity-0" : "opacity-100")} />
-      <Image src="/brand/logo-white.webp" alt="" aria-hidden fill priority={priority} sizes="130px" className={cn("object-contain transition-opacity duration-500", light ? "opacity-100" : "opacity-0")} />
+    <span className={cn("relative inline-block h-[52px] w-[98px] select-none sm:h-[58px] sm:w-[109px]", className)}>
+      <Image src="/brand/logo-dark.webp" alt="ZULLORA" fill priority={priority} sizes="130px" className={cn("object-contain transition-opacity duration-500", light ? "opacity-0" : "opacity-100")} />
+      <Image src="/brand/logo-gold.webp" alt="" aria-hidden fill priority={priority} sizes="130px" className={cn("object-contain transition-opacity duration-500", light ? "opacity-100" : "opacity-0")} />
     </span>
   );
 }

@@ -2,9 +2,7 @@ import "server-only";
 import nodemailer, { type Transporter } from "nodemailer";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
-import { AUTH_LINK_TEMPLATES, isAuthLinkEmail } from "@/lib/email/labels";
-
-const AUTH_LINK_TEMPLATE_LIST = [...AUTH_LINK_TEMPLATES];
+import { isAuthLinkEmail } from "@/lib/email/labels";
 
 let transporter: Transporter | null | undefined;
 

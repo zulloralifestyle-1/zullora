@@ -1,6 +1,6 @@
 # SEO Implementation
 
-Production domain: **https://zullora.pk** (non-www is canonical; `www.` 301-redirects to it).
+Production domain: **https://zullora.com** (non-www is canonical; `www.` 301-redirects to it).
 
 ## A. Technical SEO
 
@@ -84,4 +84,4 @@ Admin → Settings → *Analytics & verification*: GA4 ID, GTM ID, Search Consol
 
 ## J. Audit
 
-`npm run seo:audit -- https://zullora.pk` crawls the sitemap and checks status codes, titles (presence, length, duplicates), descriptions, single H1, canonicals, noindex conflicts, image alt, JSON-LD validity, robots.txt and broken internal links. Latest report: [SEO_AUDIT_REPORT.md](SEO_AUDIT_REPORT.md).
+`npm run seo:audit -- https://zullora.com` crawls the sitemap and checks status codes, titles (presence, length, duplicates), descriptions, single H1, canonicals, noindex conflicts, image alt, JSON-LD validity, robots.txt and broken internal links. Latest report: [SEO_AUDIT_REPORT.md](SEO_AUDIT_REPORT.md).
