@@ -48,7 +48,7 @@ export function CheckoutClient({ user, addresses, settings }: { user: { name: st
   });
   const [paymentMethod, setPaymentMethod] = useState<"COD" | "STRIPE" | "INVOICE">(settings.codEnabled ? "COD" : "STRIPE");
   const international = form.country !== HOME_COUNTRY;
-  // International orders are always "pay after confirmation"; switching back to the UAE restores the usual default.
+  // International orders are always "pay after confirmation"; switching back to Pakistan restores the usual default.
   const effectivePayment: "COD" | "STRIPE" | "INVOICE" = international ? "INVOICE" : paymentMethod === "INVOICE" ? (settings.codEnabled ? "COD" : "STRIPE") : paymentMethod;
   const [saveAddress, setSaveAddress] = useState(Boolean(user && !addresses.length));
   const [acceptTerms, setAcceptTerms] = useState(false);
@@ -119,7 +119,7 @@ export function CheckoutClient({ user, addresses, settings }: { user: { name: st
           <div>
             <h1 className="text-4xl">Checkout</h1>
             <p className="mt-2 flex items-center gap-2 text-[13px] text-muted">
-              <Lock className="h-3.5 w-3.5" aria-hidden /> Secure checkout · prices in AED
+              <Lock className="h-3.5 w-3.5" aria-hidden /> Secure checkout · prices in PKR
             </p>
           </div>
           {formError && (
@@ -147,7 +147,7 @@ export function CheckoutClient({ user, addresses, settings }: { user: { name: st
             <h2 id="co-contact" className="mb-5 text-2xl">Your details</h2>
             <div className="grid gap-5 sm:grid-cols-2">
               <Field id="fullName" label="Full name" autoComplete="name" required value={form.fullName} onChange={set("fullName")} error={errors.fullName} maxLength={120} half />
-              <Field id="phone" label={international ? "Phone (with country code)" : "UAE mobile number"} type="tel" inputMode="tel" autoComplete="tel" placeholder={international ? "+44 7700 900123" : "05X XXX XXXX"} required value={form.phone} onChange={set("phone")} error={errors.phone} maxLength={20} half />
+              <Field id="phone" label={international ? "Phone (with country code)" : "Pakistan mobile number"} type="tel" inputMode="tel" autoComplete="tel" placeholder={international ? "+44 7700 900123" : "05X XXX XXXX"} required value={form.phone} onChange={set("phone")} error={errors.phone} maxLength={20} half />
               <div className="sm:col-span-2">
                 <Field id="email" label="Email" type="email" inputMode="email" autoComplete="email" required value={form.email} onChange={set("email")} error={errors.email} placeholder="you@example.com" />
                 <p className="mt-1.5 text-[12.5px] text-muted">We email your order confirmation and every update (confirmed, shipped, delivered).</p>
@@ -206,11 +206,11 @@ export function CheckoutClient({ user, addresses, settings }: { user: { name: st
               ) : (
               <div className="sm:col-span-2">
                 <label htmlFor="co-emirate" className="label">
-                  Emirate <span aria-hidden className="text-danger">*</span>
+                  Province <span aria-hidden className="text-danger">*</span>
                 </label>
                 <select id="co-emirate" required value={form.emirate} onChange={(e) => set("emirate")(e.target.value)} className="input" aria-invalid={Boolean(errors.emirate)} autoComplete="address-level1">
                   <option value="" disabled>
-                    Select emirate
+                    Select province
                   </option>
                   {EMIRATES.map((em) => (
                     <option key={em.value} value={em.value}>
@@ -218,13 +218,13 @@ export function CheckoutClient({ user, addresses, settings }: { user: { name: st
                     </option>
                   ))}
                 </select>
-                {errors.emirate && <p className="field-error">{errors.emirate.includes("Invalid") ? "Please select your emirate" : errors.emirate}</p>}
+                {errors.emirate && <p className="field-error">{errors.emirate.includes("Invalid") ? "Please select your province" : errors.emirate}</p>}
               </div>
               )}
               <Field id="city" label="City" autoComplete="address-level2" required value={form.city} onChange={set("city")} error={errors.city} maxLength={100} half />
               <Field id="area" label={international ? "Area / district" : "Area / community"} required={!international} value={form.area} onChange={set("area")} error={errors.area} maxLength={120} half />
               <Field id="street" label="Street" autoComplete="address-line1" required value={form.street} onChange={set("street")} error={errors.street} half />
-              <Field id="building" label={international ? "Building / house number" : "Building / villa"} autoComplete="address-line2" required value={form.building} onChange={set("building")} error={errors.building} half />
+              <Field id="building" label={international ? "Building / house number" : "House / building"} autoComplete="address-line2" required value={form.building} onChange={set("building")} error={errors.building} half />
               <Field id="apartment" label="Apartment / floor" value={form.apartment} onChange={set("apartment")} error={errors.apartment} maxLength={60} half />
               <Field id="landmark" label="Nearest landmark" value={form.landmark} onChange={set("landmark")} error={errors.landmark} half />
               <div className="sm:col-span-2">
@@ -336,7 +336,7 @@ export function CheckoutClient({ user, addresses, settings }: { user: { name: st
                 <CouponBox />
               </div>
               <TotalsTable cart={cart} />
-              {!international && !form.emirate && <p className="mt-2 text-[12px] text-muted">Select your emirate to see the exact delivery fee.</p>}
+              {!international && !form.emirate && <p className="mt-2 text-[12px] text-muted">Select your province to see the exact delivery fee.</p>}
               {international && <p className="mt-2 text-[12px] text-muted">International delivery fee is confirmed with you after ordering, before payment.</p>}
               {cart.shippingEstimate && <p className="mt-2 text-[12px] text-muted">Estimated delivery: {cart.shippingEstimate}</p>}
               <button type="submit" disabled={submitting || cart.hasProblems || (!international && !settings.codEnabled && !settings.stripeEnabled)} className="btn-primary mt-6 w-full">

@@ -18,7 +18,7 @@ Merchant approval is **not assumed** — the owner must apply and be approved. T
 
 ## How the Stripe flow works (security)
 
-1. Customer chooses card → server creates the order (stock reserved) with payment status **PENDING** and a Stripe Checkout Session for the **server-computed total in AED**.
+1. Customer chooses card → server creates the order (stock reserved) with payment status **PENDING** and a Stripe Checkout Session for the **server-computed total in PKR**.
 2. Customer pays on Stripe's hosted page (card data never touches our server — PCI SAQ-A scope).
 3. Order is marked **PAID only** when:
    - a **signature-verified** webhook (`checkout.session.completed` / `async_payment_succeeded`) arrives, **or**

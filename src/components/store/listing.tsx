@@ -28,7 +28,7 @@ export function parseListingParams(sp: Record<string, string | string[] | undefi
 }
 
 /** Used only when a page has fewer than three product photos of its own. */
-const HERO_FALLBACK = ["/images/demo/editorial-04.webp", "/images/demo/editorial-02.webp", "/images/demo/editorial-05.webp"];
+const HERO_FALLBACK = ["/images/hero-zullora.jpg"];
 
 const FILTER_KEYS =["q", "brand", "size", "color", "minPrice", "maxPrice", "inStock", "sale", "sort"];
 /** Filtered/sorted variations are noindex,follow; only the clean URL (and ?page=N) is indexable. */
@@ -157,7 +157,7 @@ export async function ProductListing({
                   <span className="rounded-full border border-gold/60 bg-ivory px-3 py-1.5 text-gold-dark">Coming soon</span>
                 )}
                 <span className="hidden h-px w-8 bg-charcoal/20 sm:block" aria-hidden />
-                <span>UAE delivery</span>
+                <span>Pakistan delivery</span>
                 <span className="hidden h-px w-8 bg-charcoal/20 sm:block" aria-hidden />
                 <span>Cash on delivery</span>
               </div>
@@ -184,7 +184,7 @@ export async function ProductListing({
             <nav aria-label="Categories" className="-mx-4 mt-8 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
               <ul className="flex w-max gap-5 sm:gap-7 lg:w-full lg:justify-center">
                 {[
-                  { name: "All", href: "/shop", image: "/images/story-embroidered.webp" as string | null, icon: null as string | null },
+                  { name: "All", href: "/shop", image: "/images/hero-zullora.jpg" as string | null, icon: null as string | null },
                   { name: "New In", href: "/new-arrivals", image: null, icon: "New" },
                   ...menu.map((c) => ({ name: c.name, href: `/category/${c.slug}`, image: c.image, icon: null })),
                   { name: "Sale", href: "/sale", image: null, icon: "%" },

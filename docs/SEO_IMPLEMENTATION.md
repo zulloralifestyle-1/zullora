@@ -46,9 +46,9 @@ Rules: one primary intent per URL, natural language, no keyword stuffing, no doo
 
 | Type | Where | Notes |
 |---|---|---|
-| `OnlineStore` (Organization) + `WebSite` with `SearchAction` | Homepage | email, phone, area served UAE, currency AED, social profiles when set |
+| `OnlineStore` (Organization) + `WebSite` with `SearchAction` | Homepage | email, phone, area served UAE, currency PKR, social profiles when set |
 | `BreadcrumbList` | All deep pages | absolute URLs |
-| `Product` + `Offer` / `AggregateOffer` | Product pages | real price (AED), availability from stock, SKU, brand, images, `shippingDetails` (AE), `hasMerchantReturnPolicy` (window from settings) |
+| `Product` + `Offer` / `AggregateOffer` | Product pages | real price (PKR), availability from stock, SKU, brand, images, `shippingDetails` (AE), `hasMerchantReturnPolicy` (window from settings) |
 | `AggregateRating` + `Review` | Product pages **only when approved genuine reviews exist** | never fabricated |
 | `CollectionPage` + `ItemList` | Listings | |
 | `BlogPosting` | Articles | author = real team/organisation, dates, image |
@@ -59,12 +59,12 @@ Rules: one primary intent per URL, natural language, no keyword stuffing, no doo
 ## E. E-commerce SEO
 
 - Product URLs, product structured data, availability and price always reflect the database.
-- **Google Merchant Center feed:** `/feeds/google-merchant.xml` (RSS 2.0 + `g:` namespace): one item per variant with `item_group_id`, price/sale price in AED, availability, images, brand, colour, size, product type, shipping. **Demo products are excluded** — only real inventory is listed.
+- **Google Merchant Center feed:** `/feeds/google-merchant.xml` (RSS 2.0 + `g:` namespace): one item per variant with `item_group_id`, price/sale price in PKR, availability, images, brand, colour, size, product type, shipping. **Demo products are excluded** — only real inventory is listed.
 - Out-of-stock products stay online (with `OutOfStock` availability) instead of 404ing.
 
 ## F. International SEO
 
-English (`en-AE`) only at launch; `lang="en-AE"`, `og:locale=en_AE`. The architecture supports adding Arabic later (`[locale]` segment + RTL `dir`). **No `hreflang` tags are emitted until real Arabic translations exist.** AED is used consistently in UI, schema and feed.
+English (`en-PK`) only at launch; `lang="en-PK"`, `og:locale=en_AE`. The architecture supports adding Arabic later (`[locale]` segment + RTL `dir`). **No `hreflang` tags are emitted until real Arabic translations exist.** PKR is used consistently in UI, schema and feed.
 
 ## G. Performance SEO (Core Web Vitals)
 

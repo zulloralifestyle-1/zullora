@@ -6,8 +6,8 @@ import { Breadcrumbs } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/reveal";
 
 export const metadata = buildMetadata({
-  title: "All Collections – Dresses, Shawls, Bags & Seasonal Edits",
-  description: "Browse every MALAKAND THREADS collection: women's dresses, abayas, shawls, fashion bags, random surprise collections and seasonal edits for the UAE.",
+  title: "All Collections – Perfumes, Cosmetics, Gifts & Watches",
+  description: "Browse every ZULLORA collection: perfumes, cosmetics, gift sets, watches and seasonal gifting edits for Pakistan.",
   path: "/collections",
 });
 

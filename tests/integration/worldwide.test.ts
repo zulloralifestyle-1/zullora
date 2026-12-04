@@ -4,7 +4,6 @@ import { prisma } from "@/lib/db";
 import { checkoutSchema } from "@/lib/validation";
 import { createOrder, setInternationalShippingFee } from "@/lib/services/orders";
 import { buildQuote } from "@/lib/services/commerce";
-import { bookCenturyShipment } from "@/lib/services/courier";
 import { deliveryCityLine } from "@/lib/constants";
 import { baseSeed, checkoutInput, makeProduct } from "../helpers/fixtures";
 
@@ -23,17 +22,17 @@ describe("worldwide checkout validation", () => {
     expect(checkoutSchema.parse(intl({ phone: "0044 7700 900123" })).phone).toBe("+447700900123");
   });
 
-  it("requires pay-after-confirmation abroad and COD/card in the UAE", () => {
+  it("requires pay-after-confirmation abroad and COD/card in Pakistan", () => {
     expect(checkoutSchema.safeParse(intl({ paymentMethod: "COD" })).success).toBe(false);
     expect(checkoutSchema.safeParse(intl({ paymentMethod: "STRIPE" })).success).toBe(false);
     expect(checkoutSchema.safeParse(checkoutInput({ paymentMethod: "INVOICE" })).success).toBe(false);
   });
 
-  it("keeps UAE rules: emirate, area and a UAE phone are required", () => {
+  it("keeps Pakistan rules: emirate, area and a Pakistan phone are required", () => {
     expect(checkoutSchema.safeParse(checkoutInput({ emirate: null })).success).toBe(false);
     expect(checkoutSchema.safeParse(checkoutInput({ area: "" })).success).toBe(false);
     expect(checkoutSchema.safeParse(checkoutInput({ phone: "+447700900123" })).success).toBe(false);
-    expect(checkoutSchema.parse(checkoutInput()).country).toBe("AE"); // default
+    expect(checkoutSchema.parse(checkoutInput()).country).toBe("PK"); // default
   });
 
   it("rejects unknown countries and bad international phones", () => {
@@ -42,8 +41,8 @@ describe("worldwide checkout validation", () => {
   });
 
   it("formats address lines for any country", () => {
-    expect(deliveryCityLine({ city: "Dubai", country: "AE", emirate: "DUBAI" })).toBe("Dubai, United Arab Emirates");
-    expect(deliveryCityLine({ city: "Al Barsha", country: "AE", emirate: "DUBAI" })).toBe("Al Barsha, Dubai, United Arab Emirates");
+    expect(deliveryCityLine({ city: "Punjab", country: "PK", emirate: "PUNJAB" })).toBe("Punjab, Pakistan");
+    expect(deliveryCityLine({ city: "Lahore", country: "PK", emirate: "PUNJAB" })).toBe("Lahore, Punjab, Pakistan");
     expect(deliveryCityLine({ city: "Manchester", country: "GB", region: "Greater Manchester", postalCode: "M1 1AA" })).toBe("Manchester, Greater Manchester M1 1AA, United Kingdom");
   });
 });
@@ -54,9 +53,9 @@ describe("international orders", () => {
     const q = await buildQuote({ items: [{ variantId: p.variants[0].id, quantity: 1 }], country: "GB", paymentMethod: "COD" });
     expect(q.shippingPending).toBe(true);
     expect(q.totals).toMatchObject({ shippingFee: 0, codFee: 0, total: 20000 });
-    const uae = await buildQuote({ items: [{ variantId: p.variants[0].id, quantity: 1 }], country: "AE", emirate: "DUBAI" });
+    const uae = await buildQuote({ items: [{ variantId: p.variants[0].id, quantity: 1 }], country: "PK", emirate: "PUNJAB" });
     expect(uae.shippingPending).toBe(false);
-    expect(uae.totals.shippingFee).toBe(1700);
+    expect(uae.totals.shippingFee).toBe(25000);
   });
 
   it("places an international order with the fee pending and an unpaid pay-after-confirmation payment", async () => {
@@ -72,7 +71,7 @@ describe("international orders", () => {
     const p = await makeProduct({ price: 20000, stock: 5 });
     const o = await createOrder({ input: checkoutSchema.parse(intl()), items: [{ variantId: p.variants[0].id, quantity: 1 }], userId: null, ip: null });
     const u = await setInternationalShippingFee(o.id, 8500, { id: null, name: "Test" });
-    expect(u).toMatchObject({ shippingFee: 8500, shippingPending: false, total: 28500, vatAmount: Math.round(28500 - 28500 / 1.05) });
+    expect(u).toMatchObject({ shippingFee: 8500, shippingPending: false, total: 28500, vatAmount: 0 });
     expect((await prisma.payment.findFirstOrThrow({ where: { orderId: o.id } })).amount).toBe(28500);
     // can be corrected while unpaid
     expect((await setInternationalShippingFee(o.id, 6000, { id: null })).total).toBe(26000);
@@ -81,19 +80,10 @@ describe("international orders", () => {
     await expect(setInternationalShippingFee(o.id, 1000, { id: null })).rejects.toMatchObject({ code: "ALREADY_PAID" });
   });
 
-  it("refuses the international fee action on UAE orders", async () => {
+  it("refuses the international fee action on Pakistan orders", async () => {
     const p = await makeProduct({ stock: 5 });
     const o = await createOrder({ input: checkoutSchema.parse(checkoutInput()), items: [{ variantId: p.variants[0].id, quantity: 1 }], userId: null, ip: null });
     await expect(setInternationalShippingFee(o.id, 1000, { id: null })).rejects.toMatchObject({ code: "NOT_INTERNATIONAL" });
   });
 
-  it("does not book international orders with the UAE courier", async () => {
-    const p = await makeProduct({ stock: 5 });
-    const o = await createOrder({ input: checkoutSchema.parse(intl()), items: [{ variantId: p.variants[0].id, quantity: 1 }], userId: null, ip: null });
-    await prisma.order.update({ where: { id: o.id }, data: { status: "CONFIRMED" } });
-    const fetchSpy = vi.fn();
-    vi.stubGlobal("fetch", fetchSpy);
-    await expect(bookCenturyShipment(o.id, { weightKg: 1, pieces: 1, materialCost: 0, isDomestic: true, city: "Manchester" }, { id: null })).rejects.toMatchObject({ code: "NOT_ELIGIBLE" });
-    expect(fetchSpy).not.toHaveBeenCalled();
-  });
 });

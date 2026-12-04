@@ -3,8 +3,8 @@ import { listingMetadata } from "@/lib/listing-meta";
 
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }) {
   return listingMetadata({
-    title: "Shop Women's Fashion Online in the UAE",
-    description: "Shop the full MALAKAND THREADS collection: women's dresses, abayas, premium shawls and fashion bags. Prices in AED, Cash on Delivery in the UAE and worldwide delivery.",
+    title: "Shop Perfumes, Cosmetics, Gifts & Watches Online in Pakistan",
+    description: "Shop the full ZULLORA collection: perfumes, cosmetics, gifts and watches. Prices in PKR, Cash on Delivery in Pakistan and worldwide delivery.",
     path: "/shop",
     sp: await searchParams,
   });
@@ -18,7 +18,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
       sp={sp}
       eyebrow="The Collection"
       title="Shop All"
-      description="Dresses, abayas, shawls and bags — curated for life in the Emirates."
+      description="Perfumes, cosmetics, gifts and watches — a luxury lifestyle edit for Pakistan."
       breadcrumbs={[{ name: "Shop", path: "/shop" }]}
     />
   );

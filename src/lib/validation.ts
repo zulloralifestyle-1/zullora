@@ -4,16 +4,16 @@ import { COUNTRY_CODES, EMIRATE_VALUES, HOME_COUNTRY, ORDER_STATUSES } from "./c
 // ── primitives ──
 export const zEmail = z.string().trim().toLowerCase().max(191).email("Enter a valid email address");
 export const zName = z.string().trim().min(2, "Please enter your name").max(120);
-/** UAE mobile/landline. Accepts +971 5X XXX XXXX, 05X XXX XXXX, 9715XXXXXXXX; normalises to +9715XXXXXXXX */
-export const zUaePhone = z
+/** Pakistan mobile/landline. Accepts 03XX XXXXXXX, +92 3XX XXXXXXX, 923XXXXXXXXX; normalises to +923XXXXXXXXX */
+export const zPkPhone = z
   .string()
   .trim()
   .transform((v) => v.replace(/[\s()-]/g, ""))
-  .refine((v) => /^(?:\+?971|00971|0)?(?:5[0-9]{8}|[2-9][0-9]{7})$/.test(v), "Enter a valid UAE phone number")
-  .transform((v) => "+971" + v.replace(/^(?:\+?971|00971|0)/, ""));
+  .refine((v) => /^(?:\+?92|0092|0)?(?:3[0-9]{9}|[2-9][0-9]{8,9})$/.test(v), "Enter a valid Pakistan phone number")
+  .transform((v) => "+92" + v.replace(/^(?:\+?92|0092|0)/, ""));
 /** International phone: 7-15 digits, optional leading + or 00; normalised to +<digits>. */
 export const INTL_PHONE_RE = /^(?:\+|00)?[1-9][0-9]{6,14}$/;
-const UAE_PHONE_RE = /^(?:\+?971|00971|0)?(?:5[0-9]{8}|[2-9][0-9]{7})$/;
+const PK_PHONE_RE = /^(?:\+?92|0092|0)?(?:3[0-9]{9}|[2-9][0-9]{8,9})$/;
 export const zCountry = z
   .string()
   .trim()
@@ -46,7 +46,7 @@ export const zUrlOrPath = z
   .optional()
   .nullable()
   .transform((v) => (v ? v : null));
-/** Money input in AED (e.g. 199.5) → integer fils */
+/** Money input in PKR (e.g. 199.5) → integer fils */
 export const zAedToFils = z.coerce
   .number()
   .min(0, "Must be zero or more")
@@ -57,7 +57,7 @@ export const zAedToFils = z.coerce
 export const registerSchema = z.object({
   name: zName,
   email: zEmail,
-  phone: zUaePhone.optional().or(z.literal("").transform(() => undefined)),
+  phone: zPkPhone.optional().or(z.literal("").transform(() => undefined)),
   password: zPassword,
   marketingOptIn: z.boolean().optional().default(false),
 });
@@ -70,7 +70,7 @@ export const changePasswordSchema = z.object({ currentPassword: z.string().min(1
 export const addressSchema = z.object({
   label: optStr(50),
   fullName: zName,
-  phone: zUaePhone,
+  phone: zPkPhone,
   emirate: zEmirate,
   city: z.string().trim().min(2, "City is required").max(100),
   area: z.string().trim().min(2, "Area is required").max(120),
@@ -91,7 +91,7 @@ export const checkoutSchema = z
       .trim()
       .max(30)
       .transform((v) => v.replace(/[\s().-]/g, "")),
-    // Worldwide delivery: the UAE (default) uses emirate + area; other countries use region / postal code.
+    // Worldwide delivery: Pakistan (default) uses emirate + area; other countries use region / postal code.
     country: zCountry.optional().default(HOME_COUNTRY),
     emirate: zEmirate.optional().nullable(),
     region: optStr(120),
@@ -113,7 +113,7 @@ export const checkoutSchema = z
     if (v.country === HOME_COUNTRY) {
       if (!v.emirate) issue("emirate", "Please select your emirate");
       if (!v.area || v.area.length < 2) issue("area", "Area is required");
-      if (!UAE_PHONE_RE.test(v.phone)) issue("phone", "Enter a valid UAE phone number");
+      if (!PK_PHONE_RE.test(v.phone)) issue("phone", "Enter a valid Pakistan phone number");
       if (v.paymentMethod === "INVOICE") issue("paymentMethod", "Please choose Cash on Delivery or card payment");
     } else {
       if (!INTL_PHONE_RE.test(v.phone)) issue("phone", "Enter a valid phone number with country code, e.g. +44 7700 900123");
@@ -128,7 +128,7 @@ export const checkoutSchema = z
       region: home ? null : v.region,
       postalCode: home ? null : v.postalCode,
       area: v.area ?? "",
-      phone: home ? "+971" + v.phone.replace(/^(?:\+?971|00971|0)/, "") : "+" + v.phone.replace(/^(?:\+|00)/, ""),
+      phone: home ? "+92" + v.phone.replace(/^(?:\+?92|0092|0)/, "") : "+" + v.phone.replace(/^(?:\+|00)/, ""),
       saveAddress: home ? v.saveAddress : false,
     };
   });
@@ -353,6 +353,16 @@ export const orderStatusUpdateSchema = z.object({
       estimatedDelivery: optStr(120),
     })
     .optional(),
+  /** What the admin's page showed when it was opened (optional; lets the server refuse stale edits instead of overwriting). */
+  expectedStatus: z.enum(ORDER_STATUSES).optional(),
+  shipmentBase: z
+    .object({
+      courier: optStr(100),
+      trackingNumber: optStr(120),
+      trackingUrl: z.string().max(500).optional().nullable(),
+      estimatedDelivery: optStr(120),
+    })
+    .optional(),
 });
 
 export const stockAdjustSchema = z.object({
@@ -382,7 +392,7 @@ export const blogInputSchema = z.object({
   coverAlt: optStr(255),
   categoryId: z.string().max(40).optional().nullable().transform((v) => v || null),
   tags: optStr(500),
-  authorName: z.string().trim().max(120).default("MALAKAND THREADS Team"),
+  authorName: z.string().trim().max(120).default("ZULLORA Team"),
   status: z.enum(["DRAFT", "PUBLISHED"]),
   publishedAt: z.coerce.date().optional().nullable(),
   seoTitle: optStr(160),

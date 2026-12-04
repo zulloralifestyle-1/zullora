@@ -44,7 +44,7 @@ export default async function BlogEdit({ params }: { params: Promise<{ id: strin
           deleteEndpoint={isNew ? undefined : `/api/admin/blog/${id}`}
           initial={{
             title: p?.title ?? "", slug: p?.slug ?? "", categoryId: p?.categoryId ?? "", excerpt: p?.excerpt ?? "", coverImage: p?.coverImage ?? "", coverAlt: p?.coverAlt ?? "",
-            content: p?.content ?? "", tags: p?.tags ?? "", authorName: p?.authorName ?? "MALAKAND THREADS Team", status: p?.status ?? "DRAFT", publishedAt: dt(p?.publishedAt),
+            content: p?.content ?? "", tags: p?.tags ?? "", authorName: p?.authorName ?? "ZULLORA Team", status: p?.status ?? "DRAFT", publishedAt: dt(p?.publishedAt),
             seoTitle: p?.seoTitle ?? "", seoDescription: p?.seoDescription ?? "", canonicalUrl: p?.canonicalUrl ?? "",
           }}
         />

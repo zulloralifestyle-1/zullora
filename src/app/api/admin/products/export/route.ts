@@ -5,7 +5,7 @@ import { csvResponse, toCsv } from "@/lib/csv";
 import { filsToDecimalString } from "@/lib/money";
 
 const PRODUCT_CSV_HEADERS = [
-  "product_sku", "name", "slug", "status", "brand_slug", "category_slug", "regular_price_aed", "sale_price_aed", "cost_price_aed",
+  "product_sku", "name", "slug", "status", "brand_slug", "category_slug", "regular_price_pkr", "sale_price_pkr", "cost_price_pkr",
   "short_description", "description", "material", "is_featured", "is_best_seller", "is_new_arrival", "is_demo",
   "image_urls", "variant_sku", "size", "color", "color_hex", "stock", "seo_title", "seo_description",
 ];

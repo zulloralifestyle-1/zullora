@@ -5,9 +5,9 @@ import { BRAND_NAME } from "./constants";
 
 const TITLE_SUFFIX = ` | ${BRAND_NAME}`;
 
-/** Default product title: adds a UAE shopping phrase only when it still fits ~65 chars with the brand suffix. */
+/** Default product title: adds a Pakistan shopping phrase only when it still fits ~65 chars with the brand suffix. */
 export function productTitle(name: string, brand?: string | null) {
-  const candidates = [`${name} – Buy Online in the UAE`, `${name} | UAE`, name];
+  const candidates = [`${name} – Buy Online in Pakistan`, `${name} | Pakistan`, name];
   void brand;
   return candidates.find((c) => c.length + TITLE_SUFFIX.length <= 65) ?? name;
 }
@@ -22,7 +22,7 @@ export type MetaInput = {
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
-  /** Use the title exactly as given (skip the "| MALAKAND THREADS" template). */
+  /** Use the title exactly as given (skip the "| ZULLORA" template). */
   absoluteTitle?: boolean;
   keywords?: string | null;
 };
@@ -33,7 +33,7 @@ export function buildMetadata(m: MetaInput): Metadata {
   const description = truncate(m.description.replace(/\s+/g, " ").trim(), 160);
   const image = absoluteUrl(m.image || "/brand/og-image.jpg");
   return {
-    // Keep titles within ~65 characters: drop the " | MALAKAND THREADS" suffix when it would overflow.
+    // Keep titles within ~65 characters: drop the " | ZULLORA" suffix when it would overflow.
     title: m.absoluteTitle || m.title.length + TITLE_SUFFIX.length > 65 ? { absolute: m.title } : m.title,
     description,
     ...(m.keywords ? { keywords: m.keywords } : {}),
@@ -70,8 +70,8 @@ export function organizationLd(s: { brandName: string; contactEmail: string; con
     image: absoluteUrl("/brand/og-image.jpg"),
     email: s.contactEmail,
     telephone: s.contactPhone,
-    areaServed: { "@type": "Country", name: "United Arab Emirates" },
-    currenciesAccepted: "AED",
+    areaServed: { "@type": "Country", name: "Pakistan" },
+    currenciesAccepted: "PKR",
     paymentAccepted: "Cash, Credit Card",
     contactPoint: [
       {
@@ -79,7 +79,7 @@ export function organizationLd(s: { brandName: string; contactEmail: string; con
         telephone: s.contactPhone,
         email: s.contactEmail,
         contactType: "customer service",
-        areaServed: "AE",
+        areaServed: "PK",
         availableLanguage: ["English"],
       },
     ],
@@ -94,7 +94,7 @@ export function websiteLd(brandName: string) {
     "@id": absoluteUrl("/#website"),
     name: brandName,
     url: absoluteUrl("/"),
-    inLanguage: "en-AE",
+    inLanguage: "en-PK",
     publisher: { "@id": absoluteUrl("/#organization") },
     potentialAction: {
       "@type": "SearchAction",
@@ -112,7 +112,7 @@ export function webPageLd(name: string, path: string, description: string) {
     url: absoluteUrl(path),
     description,
     isPartOf: { "@id": absoluteUrl("/#website") },
-    inLanguage: "en-AE",
+    inLanguage: "en-PK",
   };
 }
 
@@ -161,12 +161,12 @@ export function productLd(p: ProductLdInput) {
   const priceValidUntil = new Date(Date.now() + 1000 * 60 * 60 * 24 * 90).toISOString().slice(0, 10);
   const shippingDetails = {
     "@type": "OfferShippingDetails",
-    shippingRate: { "@type": "MonetaryAmount", value: filsToDecimalString(p.shippingFee), currency: "AED" },
-    shippingDestination: { "@type": "DefinedRegion", addressCountry: "AE" },
+    shippingRate: { "@type": "MonetaryAmount", value: filsToDecimalString(p.shippingFee), currency: "PKR" },
+    shippingDestination: { "@type": "DefinedRegion", addressCountry: "PK" },
   };
   const returnPolicy = {
     "@type": "MerchantReturnPolicy",
-    applicableCountry: "AE",
+    applicableCountry: "PK",
     returnPolicyCategory: p.returnsWindowDays > 0 ? "https://schema.org/MerchantReturnFiniteReturnWindow" : "https://schema.org/MerchantReturnNotPermitted",
     ...(p.returnsWindowDays > 0 ? { merchantReturnDays: p.returnsWindowDays, returnMethod: "https://schema.org/ReturnByMail" } : {}),
   };
@@ -174,7 +174,7 @@ export function productLd(p: ProductLdInput) {
     "@type": "Offer",
     url,
     sku,
-    priceCurrency: "AED",
+    priceCurrency: "PKR",
     price: filsToDecimalString(price),
     priceValidUntil,
     availability: inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
@@ -205,7 +205,7 @@ export function productLd(p: ProductLdInput) {
   } else if (priced.length > 1 && low !== high) {
     ld.offers = {
       "@type": "AggregateOffer",
-      priceCurrency: "AED",
+      priceCurrency: "PKR",
       lowPrice: filsToDecimalString(low),
       highPrice: filsToDecimalString(high),
       offerCount: priced.length,
@@ -241,7 +241,7 @@ export function articleLd(a: { title: string; slug: string; description: string;
     dateModified: a.updatedAt.toISOString(),
     author: { "@type": "Organization", name: a.authorName, url: absoluteUrl("/about") },
     publisher: { "@id": absoluteUrl("/#organization") },
-    inLanguage: "en-AE",
+    inLanguage: "en-PK",
   };
 }
 

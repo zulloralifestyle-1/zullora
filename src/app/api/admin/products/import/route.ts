@@ -25,7 +25,7 @@ export const POST = handler(async (req) => {
     const i = header.indexOf(name);
     return i >= 0 ? (r[i] ?? "").trim() : "";
   };
-  for (const req of ["product_sku", "name", "regular_price_aed"]) if (!header.includes(req)) throw new ApiError(422, "BAD_HEADER", `Missing required column: ${req}`);
+  for (const req of ["product_sku", "name", "regular_price_pkr"]) if (!header.includes(req)) throw new ApiError(422, "BAD_HEADER", `Missing required column: ${req}`);
 
   const groups = new Map<string, string[][]>();
   for (const r of rows.slice(1)) {
@@ -53,9 +53,9 @@ export const POST = handler(async (req) => {
         brandId: brandId.get(col(first, "brand_slug")) ?? null,
         categoryId: catId.get(col(first, "category_slug")) ?? null,
         categoryIds: [],
-        regularPrice: col(first, "regular_price_aed"),
-        salePrice: col(first, "sale_price_aed") || null,
-        costPrice: col(first, "cost_price_aed") || null,
+        regularPrice: col(first, "regular_price_pkr"),
+        salePrice: col(first, "sale_price_pkr") || null,
+        costPrice: col(first, "cost_price_pkr") || null,
         shortDescription: col(first, "short_description") || null,
         description: col(first, "description") || null,
         material: col(first, "material") || null,

@@ -5,7 +5,7 @@ export function whatsappLink(number: string, message?: string) {
 
 export function productInquiryMessage(p: { name: string; sku: string; url: string; size?: string | null; color?: string | null; price?: string }) {
   return [
-    `Hello MALAKAND THREADS, I'm interested in this product:`,
+    `Hello ZULLORA, I'm interested in this product:`,
     `${p.name} (SKU: ${p.sku})`,
     p.size ? `Size: ${p.size}` : null,
     p.color ? `Colour: ${p.color}` : null,
@@ -17,5 +17,5 @@ export function productInquiryMessage(p: { name: string; sku: string; url: strin
 }
 
 export function orderInquiryMessage(orderNumber: string) {
-  return `Hello MALAKAND THREADS, I have a question about my order ${orderNumber}.`;
+  return `Hello ZULLORA, I have a question about my order ${orderNumber}.`;
 }

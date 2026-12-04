@@ -53,7 +53,7 @@ export function BrandWall({ title, subtitle, brands }: { title: string; subtitle
           <Link href="/brands" className="btn-primary">
             View all brands <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
-          <p className="max-w-2xl text-center text-[12px] text-muted">MALAKAND THREADS is an independent retailer. Brand names describe the products offered and do not imply official partnership.</p>
+          <p className="max-w-2xl text-center text-[12px] text-muted">ZULLORA is an independent retailer. Brand names describe the products offered and do not imply official partnership.</p>
         </div>
       </div>
     </section>

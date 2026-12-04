@@ -90,7 +90,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: SP })
               {["UNPAID", "PENDING", "PAID", "FAILED", "REFUNDED", "CANCELLED"].map((s) => <option key={s} value={s}>{s.charAt(0) + s.slice(1).toLowerCase()}</option>)}
             </select>
             <select name="emirate" defaultValue={sp.emirate ?? ""} className={adminInput} aria-label="Emirate">
-              <option value="">All emirates</option>
+              <option value="">All provinces</option>
               {EMIRATES.map((e) => <option key={e.value} value={e.value}>{e.label}</option>)}
             </select>
             <label className="block">

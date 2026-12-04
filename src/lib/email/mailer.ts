@@ -76,7 +76,7 @@ async function deliver(t: Transporter, msg: EmailMessage): Promise<{ ok: true; a
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     try {
       await t.sendMail({
-        from: process.env.EMAIL_FROM || "MALAKAND THREADS <contact@malakandthreadsuae.com>",
+        from: process.env.EMAIL_FROM || "ZULLORA <contact@zullora.pk>",
         to: msg.to.trim(),
         subject: msg.subject,
         html: msg.html,
@@ -160,46 +160,4 @@ async function attempt(id: string, msg: EmailMessage): Promise<SendResult> {
   console.error(`[email] send failed template=${msg.template} attempts=${res.attempts}: ${res.error}`);
   await prisma.emailLog.update({ where: { id }, data: { status: "FAILED", error: res.error, attempts: { increment: res.attempts } } });
   return "FAILED";
-}
-
-/**
- * Re-sends one FAILED (or LOGGED, once SMTP is configured) email from its stored copy. Used by the admin "Retry" button.
- * Sign-in-link emails are never retried (no copy exists; the person requests a new link instead).
- */
-export async function retryEmail(id: string): Promise<SendResult> {
-  const taken = await prisma.emailLog.updateMany({
-    where: { id, status: { in: ["FAILED", "LOGGED"] }, html: { not: null }, template: { notIn: AUTH_LINK_TEMPLATE_LIST } },
-    data: { status: "PENDING", error: null },
-  });
-  if (!taken.count) return "DUPLICATE";
-  const row = await prisma.emailLog.findUniqueOrThrow({ where: { id } });
-  let msg: EmailMessage = { to: row.to, subject: row.subject, html: row.html!, text: row.text ?? "", template: row.template };
-  // Emails that carry courier details are rebuilt from the order's current data before re-sending, so an old copy
-  // (e.g. with a UAT test consignment number) is never sent again. Loaded lazily to avoid a circular import.
-  try {
-    const { refreshStoredEmail } = await import("./retry-guard");
-    const fresh = await refreshStoredEmail({ id: row.id, template: row.template, orderId: row.orderId, createdAt: row.createdAt });
-    if (fresh === "BLOCKED") throw new Error("blocked");
-    if (fresh) {
-      msg = { ...msg, ...fresh };
-      await prisma.emailLog.update({ where: { id }, data: { subject: fresh.subject.slice(0, 255), html: fresh.html, text: fresh.text } }); // the stored copy no longer holds stale details
-    }
-  } catch {
-    await prisma.emailLog.update({ where: { id }, data: { status: "FAILED", error: "Not re-sent: this email's delivery details could not be re-checked against the order, or is no longer current.", attempts: { increment: 1 } } });
-    return "FAILED";
-  }
-  return attempt(id, msg);
-}
-
-/** Retries recent FAILED emails (for a scheduled job). Returns how many were sent. */
-export async function retryFailedEmails(limit = 20): Promise<{ tried: number; sent: number }> {
-  const rows = await prisma.emailLog.findMany({
-    where: { status: "FAILED", html: { not: null }, template: { notIn: AUTH_LINK_TEMPLATE_LIST }, attempts: { lt: 12 }, createdAt: { gt: new Date(Date.now() - 3 * 24 * 3600_000) } },
-    orderBy: { updatedAt: "asc" },
-    take: limit,
-    select: { id: true },
-  });
-  let sent = 0;
-  for (const r of rows) if ((await retryEmail(r.id)) === "SENT") sent++;
-  return { tried: rows.length, sent };
 }

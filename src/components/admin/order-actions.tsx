@@ -15,8 +15,10 @@ export function OrderStatusForm({
   paymentStatus,
   canRefund,
   shipment,
+  currentStatus,
 }: {
   orderId: string;
+  currentStatus: OrderStatusValue;
   allowed: OrderStatusValue[];
   paymentMethod: string;
   paymentStatus: string;
@@ -31,6 +33,7 @@ export function OrderStatusForm({
   const [restock, setRestock] = useState(true);
   const [refundOnline, setRefundOnline] = useState(paymentMethod === "STRIPE");
   const [ship, setShip] = useState(shipment);
+  const [base, setBase] = useState(shipment); // what the form was loaded with: only fields edited from this are saved
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
 
@@ -41,12 +44,13 @@ export function OrderStatusForm({
     setBusy(true);
     setMsg(null);
     try {
-      await api(`/api/admin/orders/${orderId}`, {
+      const saved = await api<{ notificationWarning?: string }>(`/api/admin/orders/${orderId}`, {
         method: "PATCH",
-        body: { status, note: note || null, notifyCustomer: notify, restock, refundOnline, shipment: ship },
+        body: { status, note: note || null, notifyCustomer: notify, restock, refundOnline, shipment: ship, shipmentBase: base, expectedStatus: currentStatus },
       });
+      setBase(ship);
       setNote("");
-      setMsg("Updated");
+      setMsg(saved?.notificationWarning ?? "Updated");
       router.refresh();
     } catch (e) {
       setMsg(e instanceof Error ? e.message : "Update failed");
@@ -71,7 +75,7 @@ export function OrderStatusForm({
             <label htmlFor="os-note" className="mb-1 block text-[12px] font-medium uppercase tracking-[0.1em]">Note (shown to customer in email)</label>
             <textarea id="os-note" className={adminInput} rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
           </div>
-          <label className="flex items-center gap-2"><input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="h-4 w-4 accent-charcoal" /> Email the customer</label>
+          <label className="flex items-center gap-2"><input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="h-4 w-4 accent-charcoal" />  Note: customer order emails are turned off</label>
           {status === "REFUNDED" && (
             <>
               <label className="flex items-center gap-2"><input type="checkbox" checked={restock} onChange={(e) => setRestock(e.target.checked)} className="h-4 w-4 accent-charcoal" /> Return items to stock</label>
@@ -155,13 +159,13 @@ export function CodPaymentButtons({ orderId, paymentStatus, method = "COD" }: { 
   );
 }
 
-/** International orders: confirm the delivery fee (AED). Updates the order total. */
+/** International orders: confirm the delivery fee (PKR). Updates the order total. */
 export function IntlShippingFeeForm({ orderId, current, pending, locked }: { orderId: string; current: number; pending: boolean; locked: boolean }) {
   const router = useRouter();
   const [fee, setFee] = useState(pending ? "" : (current / 100).toFixed(2));
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
-  if (locked) return <p className="text-[13px] text-muted">Delivery fee: AED {(current / 100).toFixed(2)} (order paid — locked).</p>;
+  if (locked) return <p className="text-[13px] text-muted">Delivery fee: PKR {(current / 100).toFixed(2)} (order paid — locked).</p>;
   return (
     <form
       className="space-y-2"
@@ -172,7 +176,7 @@ export function IntlShippingFeeForm({ orderId, current, pending, locked }: { ord
         setMsg(null);
         try {
           const r = await api<{ total: number }>(`/api/admin/orders/${orderId}/shipping-fee`, { body: { fee } });
-          setMsg(`Saved — new total AED ${(r.total / 100).toFixed(2)}. Let the customer know the final total.`);
+          setMsg(`Saved — new total PKR ${(r.total / 100).toFixed(2)}. Let the customer know the final total.`);
           router.refresh();
         } catch (err) {
           setMsg(err instanceof Error ? err.message : "Failed");
@@ -181,7 +185,7 @@ export function IntlShippingFeeForm({ orderId, current, pending, locked }: { ord
         }
       }}
     >
-      <label htmlFor="intl-fee" className="block text-[12px] font-medium">International delivery fee (AED)</label>
+      <label htmlFor="intl-fee" className="block text-[12px] font-medium">International delivery fee (PKR)</label>
       <div className="flex gap-2">
         <input id="intl-fee" type="number" min="0" step="0.01" required value={fee} onChange={(e) => setFee(e.target.value)} className={adminInput} placeholder="e.g. 85" />
         <button type="submit" disabled={busy} className={adminBtn}>
@@ -195,24 +199,22 @@ export function IntlShippingFeeForm({ orderId, current, pending, locked }: { ord
 
 
 /**
- * "Confirm order" for pending orders. Confirming ONLY confirms the order — no courier is booked.
- * Century Express is booked afterwards from the courier section, once the order is marked Packing Complete.
+ * "Confirm order" for pending orders.
  */
 export function ConfirmOrderPanel({ orderId, orderNumber }: { orderId: string; orderNumber: string }) {
   const router = useRouter();
   const { toast } = useToast();
-  const [notify, setNotify] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const submit = async () => {
     if (busy) return; // double-click guard
-    if (!confirm(`Confirm order ${orderNumber}? No courier will be booked yet.`)) return;
+    if (!confirm(`Confirm order ${orderNumber}?`)) return;
     setBusy(true);
     setError(null);
     try {
-      await api(`/api/admin/orders/${orderId}/confirm`, { method: "POST", body: { notifyCustomer: notify } });
-      toast("Order confirmed. Pack it, mark it Packing Complete, then book Century Express.", "success");
+      await api(`/api/admin/orders/${orderId}/confirm`, { method: "POST", body: {} });
+      toast("Order confirmed. Pack it, then mark it Shipped with the courier tracking details.", "success");
       router.refresh();
     } catch (e) {
       setError((e as Error).message || "Could not confirm the order");
@@ -229,50 +231,14 @@ export function ConfirmOrderPanel({ orderId, orderNumber }: { orderId: string; o
         void submit();
       }}
     >
-      <p className="text-[13px] text-muted">Confirming does not book a courier. Next steps: pack the parcel, set the status to <strong className="text-navy">Packing Complete</strong>, then click <strong className="text-navy">Book Century Express</strong>.</p>
+      <p className="text-[13px] text-muted">Next steps: pack the parcel, then set the status to <strong className="text-navy">Shipped</strong> and add the courier name and tracking number.</p>
       <div className="flex flex-wrap items-center gap-4">
         <button type="submit" className={adminBtn} disabled={busy}>
           {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}
           {busy ? "Confirming…" : "Confirm order"}
         </button>
-        <label className="flex items-center gap-2 text-[13px]">
-          <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} /> Email the customer
-        </label>
       </div>
       {error && <p role="alert" className="rounded-lg border border-danger/30 bg-[#fdeaea] p-2.5 text-[13px] text-danger">{error}</p>}
     </form>
-  );
-}
-
-/** Super Admin recovery: a Shipped order that was never booked or handed to a courier goes back to Packing Complete (no email is sent). */
-export function RevertToPackingButton({ orderId }: { orderId: string }) {
-  const router = useRouter();
-  const [reason, setReason] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<string | null>(null);
-  const run = async () => {
-    if (!confirm("Move this order back to Packing Complete? Use this only if no parcel was handed to a courier. The customer is NOT emailed.")) return;
-    setBusy(true);
-    setMsg(null);
-    try {
-      await api(`/api/admin/orders/${orderId}/revert-packing`, { method: "POST", body: { confirm: true, reason } });
-      router.refresh();
-    } catch (e) {
-      setMsg(e instanceof Error ? e.message : "Could not move the order back");
-    } finally {
-      setBusy(false);
-    }
-  };
-  return (
-    <div className="space-y-2 rounded-md border border-warning/40 bg-warning/5 p-3 text-[13px]">
-      <p className="font-medium">Recovery (Super Admin)</p>
-      <p className="text-muted">This order is marked Shipped but has no courier booking. If it was never handed to a courier, move it back to Packing Complete so it can be booked. The customer is not emailed.</p>
-      <label htmlFor="rv-reason" className="sr-only">Reason</label>
-      <input id="rv-reason" className={adminInput} placeholder="Reason (required)" value={reason} onChange={(e) => setReason(e.target.value)} maxLength={300} />
-      <button type="button" className={adminBtnOutline} disabled={busy || reason.trim().length < 5} onClick={run}>
-        {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null} Move back to Packing Complete
-      </button>
-      {msg && <p role="alert" className="text-danger">{msg}</p>}
-    </div>
   );
 }

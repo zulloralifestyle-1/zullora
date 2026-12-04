@@ -1,8 +1,8 @@
 {
-  "name": "malakand-threads",
+  "name": "zullora",
   "version": "1.0.0",
   "private": true,
-  "description": "MALAKAND THREADS - premium UAE fashion e-commerce platform (Next.js + Node.js + MySQL)",
+  "description": "ZULLORA - luxury lifestyle e-commerce platform (Next.js + Node.js + MySQL)",
   "engines": {
     "node": ">=20.9.0"
   },

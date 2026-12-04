@@ -123,7 +123,7 @@ export default async function ProductPage({ params }: Props) {
                     title: "Delivery",
                     content: (
                       <p>
-                        {deliveryNote(shipping.fee)}. We deliver to all seven emirates and the exact fee is shown at checkout. Cash on Delivery available.{" "}
+                        {deliveryNote(shipping.fee)}. We deliver to all provinces of Pakistan and the exact fee is shown at checkout. Cash on Delivery available.{" "}
                         <Link href="/shipping-policy" className="underline">Shipping policy</Link>
                       </p>
                     ),

@@ -43,7 +43,7 @@ export function ResendVerification() {
 }
 
 type Address = { id: string; label: string | null; fullName: string; phone: string; emirate: string; city: string; area: string; street: string; building: string; apartment: string | null; landmark: string | null; isDefault: boolean };
-const BLANK = { label: "", fullName: "", phone: "", emirate: "DUBAI", city: "", area: "", street: "", building: "", apartment: "", landmark: "", isDefault: false };
+const BLANK = { label: "", fullName: "", phone: "", emirate: "PUNJAB", city: "", area: "", street: "", building: "", apartment: "", landmark: "", isDefault: false };
 
 export function AddressBook({ initial }: { initial: Address[] }) {
   const { toast } = useToast();
@@ -76,11 +76,11 @@ export function AddressBook({ initial }: { initial: Address[] }) {
   const fields: [keyof typeof BLANK, string, boolean][] = [
     ["label", "Label (e.g. Home)", false],
     ["fullName", "Full name", true],
-    ["phone", "UAE mobile", true],
+    ["phone", "Pakistan mobile", true],
     ["city", "City", true],
     ["area", "Area", true],
     ["street", "Street", true],
-    ["building", "Building / villa", true],
+    ["building", "House / building", true],
     ["apartment", "Apartment", false],
     ["landmark", "Landmark", false],
   ];
@@ -118,7 +118,7 @@ export function AddressBook({ initial }: { initial: Address[] }) {
             </div>
           ))}
           <div>
-            <label htmlFor="ad-emirate" className="label">Emirate<span className="text-danger"> *</span></label>
+            <label htmlFor="ad-emirate" className="label">Province<span className="text-danger"> *</span></label>
             <select id="ad-emirate" value={form.emirate} onChange={(e) => setForm({ ...form, emirate: e.target.value })} className="input">
               {EMIRATES.map((e) => <option key={e.value} value={e.value}>{e.label}</option>)}
             </select>
@@ -171,7 +171,7 @@ export function ProfileForms({ initial }: { initial: { name: string; email: stri
           <input id="p-name" value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} className="input" />
         </div>
         <div>
-          <label htmlFor="p-phone" className="label">UAE mobile</label>
+          <label htmlFor="p-phone" className="label">Pakistan mobile</label>
           <input id="p-phone" type="tel" value={p.phone} onChange={(e) => setP({ ...p, phone: e.target.value })} className="input" />
         </div>
         <label className="flex items-center gap-3 text-[14px]">
@@ -203,7 +203,7 @@ export function ProfileForms({ initial }: { initial: { name: string; email: stri
 
       <section className={`${card} space-y-4`} aria-labelledby="privacy-h">
         <h2 id="privacy-h" className="font-serif text-2xl">Privacy & your data</h2>
-        <p className="text-[14px] text-muted">Download a copy of the personal data we hold about you, or ask us to delete your account. Some order records must be kept for UAE tax purposes and will be anonymised instead.</p>
+        <p className="text-[14px] text-muted">Download a copy of the personal data we hold about you, or ask us to delete your account. Some order records must be kept for Pakistan tax purposes and will be anonymised instead.</p>
 {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download served by an API route, not a page */}
         <a href="/api/customers/me/export" className="btn-outline">Download my data</a>
         {delDone ? (

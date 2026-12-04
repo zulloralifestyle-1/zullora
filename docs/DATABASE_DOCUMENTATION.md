@@ -4,7 +4,7 @@ Engine: **MySQL 8+ or MariaDB 10.4+** (developed on MariaDB 10.4; Hostinger prov
 Charset: `utf8mb4` / `utf8mb4_unicode_ci` (case-insensitive search, Arabic-safe).
 ORM: Prisma 7 (`prisma/schema.prisma`), migrations in `prisma/migrations/`.
 
-**Money:** every amount is an `INT` in **fils** (AED × 100). `regularPrice = 19900` means AED 199.00.
+**Money:** every amount is an `INT` in **fils** (PKR × 100). `regularPrice = 19900` means PKR 199.00.
 
 ## Entity overview
 
@@ -52,7 +52,7 @@ Never run `prisma migrate reset` or `migrate dev` against production.
 
 ## Seeding
 
-`npm run db:seed` (idempotent; uses create-if-missing, never overwrites admin edits): roles & permissions, Super Admin from `ADMIN_INITIAL_*`, 7 emirate shipping rates (AED 25/30 placeholders — **confirm with your courier**), categories & subcategories, 8 brands, 27 demo products, homepage sections, banners, policy pages, 6 blog articles, an **inactive** example coupon `WELCOME10`.
+`npm run db:seed` (idempotent; uses create-if-missing, never overwrites admin edits): roles & permissions, Super Admin from `ADMIN_INITIAL_*`, 7 emirate shipping rates (PKR 25/30 placeholders — **confirm with your courier**), categories & subcategories, 8 brands, 27 demo products, homepage sections, banners, policy pages, 6 blog articles, an **inactive** example coupon `WELCOME10`.
 
 ## Backup & recovery
 

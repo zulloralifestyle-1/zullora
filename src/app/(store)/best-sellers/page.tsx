@@ -3,8 +3,8 @@ import { listingMetadata } from "@/lib/listing-meta";
 
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }) {
   return listingMetadata({
-    title: "Best Sellers – Most Loved Dresses, Shawls & Bags",
-    description: "Shop MALAKAND THREADS best sellers: our customers' favourite dresses, abayas, shawls and fashion bags in the UAE.",
+    title: "Best Sellers – Most Loved Perfumes, Cosmetics, Gifts & Watches",
+    description: "Shop ZULLORA best sellers: our customers' favourite perfumes, cosmetics, gifts and watches in Pakistan.",
     path: "/best-sellers",
     sp: await searchParams,
   });

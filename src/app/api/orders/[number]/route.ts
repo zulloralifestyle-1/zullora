@@ -1,6 +1,5 @@
 import { ApiError, handler, ok } from "@/lib/api";
 import { getAccessibleOrder } from "@/lib/services/order-access";
-import { publicCourierInfo } from "@/lib/services/courier";
 
 /** GET /api/orders/:orderNumber?t=token — order details for its owner or token holder */
 export const GET = handler<{ params: Promise<{ number: string }> }>(async (req, { params }) => {
@@ -9,16 +8,14 @@ export const GET = handler<{ params: Promise<{ number: string }> }>(async (req, 
   const order = await getAccessibleOrder(number, t);
   if (!order) throw new ApiError(404, "NOT_FOUND", "Order not found");
   const { accessToken: _t, customerIp: _ip, userId: _u, shipment: sh, ...rest } = order;
-  const courier = publicCourierInfo(sh);
   const shipment = sh
     ? {
-        courier: sh.provider === "CENTURY" && !courier ? null : sh.courier,
-        trackingNumber: sh.provider === "CENTURY" && !courier ? null : sh.trackingNumber,
+        courier: sh.courier,
+        trackingNumber: sh.trackingNumber,
         trackingUrl: sh.trackingUrl,
         estimatedDelivery: sh.estimatedDelivery,
         shippedAt: sh.shippedAt,
         deliveredAt: sh.deliveredAt,
-        courierTracking: courier,
       }
     : null;
   const safe = { ...rest, shipment };

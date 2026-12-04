@@ -49,7 +49,7 @@ export function LoginForm() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   return (
-    <FormShell title="Sign in" subtitle={<>New to MALAKAND THREADS? <Link href={`/account/register${next !== "/account" ? `?next=${encodeURIComponent(next)}` : ""}`} className="underline">Create an account</Link></>}>
+    <FormShell title="Sign in" subtitle={<>New to ZULLORA? <Link href={`/account/register${next !== "/account" ? `?next=${encodeURIComponent(next)}` : ""}`} className="underline">Create an account</Link></>}>
       {error && <Alert>{error}</Alert>}
       <form
         className="space-y-5"
@@ -122,7 +122,7 @@ export function RegisterForm() {
           {errors.email && <p className="field-error">{errors.email}</p>}
         </div>
         <div>
-          <label htmlFor="r-phone" className="label">UAE mobile <span className="font-normal normal-case tracking-normal text-muted">(optional)</span></label>
+          <label htmlFor="r-phone" className="label">Pakistan mobile <span className="font-normal normal-case tracking-normal text-muted">(optional)</span></label>
           <input id="r-phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="05X XXX XXXX" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} className="input" aria-invalid={Boolean(errors.phone)} />
           {errors.phone && <p className="field-error">{errors.phone}</p>}
         </div>

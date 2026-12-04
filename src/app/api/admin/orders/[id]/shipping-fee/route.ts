@@ -4,7 +4,7 @@ import { PERMISSIONS } from "@/lib/auth/permissions";
 import { audit } from "@/lib/audit";
 import { setInternationalShippingFee } from "@/lib/services/orders";
 
-/** POST /api/admin/orders/:id/shipping-fee { fee } — confirm the international delivery fee (AED) for an order. */
+/** POST /api/admin/orders/:id/shipping-fee { fee } — confirm the international delivery fee (PKR) for an order. */
 export const POST = handler<{ params: Promise<{ id: string }> }>(async (req, { params }) => {
   const admin = await requireAdmin(PERMISSIONS.ORDERS_WRITE);
   const { id } = await params;

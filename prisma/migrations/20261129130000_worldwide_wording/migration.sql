@@ -1,9 +1,0 @@
--- Worldwide delivery wording for the Shipping Policy, FAQ and the announcement bar.
-UPDATE `Page` SET `content` = REPLACE(REPLACE(REPLACE(`content`, 'We deliver to all seven emirates: Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah.', 'We deliver across the UAE and worldwide.\n\n## UAE delivery\n\nWe deliver to all seven emirates: Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah.'), '## Delivery times', '## International delivery\n\nWe deliver across the globe. Choose your country at checkout and place your order — nothing is charged yet. International delivery fees depend on the destination and parcel, so we confirm the fee and your final total with you on WhatsApp or email, then share how to pay. Cash on Delivery is available in the UAE only. Delivery times vary by country and courier. Any customs duties or import taxes charged by your country are not included in our prices.\n\n## Delivery times'), 'using your order number and email address.', 'using your order number and your phone number or email.')
-WHERE `slug` = 'shipping-policy' AND `content` NOT LIKE '%## International delivery%';
-
-UPDATE `Page` SET `content` = REPLACE(`content`, 'Yes, we accept international deliveries across the globe. Message us on WhatsApp with your country and the items you would like, and we will confirm the delivery charges for you.', 'Yes — we deliver across the globe. Choose your country at checkout and place your order; nothing is charged yet. We will confirm the international delivery fee and your final total with you, then share how to pay. You can also message us on WhatsApp.') WHERE `slug` = 'faq';
-
-UPDATE `WebsiteSetting`
-SET `value` = JSON_QUOTE('Delivery charges 17 dirham across UAE (charges may vary according to your location) · Worldwide delivery available · Cash on Delivery available in the UAE')
-WHERE `key` = 'announcement' AND JSON_UNQUOTE(`value`) NOT LIKE '%orldwide%';

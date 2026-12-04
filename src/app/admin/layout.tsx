@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import { ToastProvider } from "@/components/providers/toast";
 
 export const metadata: Metadata = {
-  title: { default: "Admin", template: "%s · Admin · MALAKAND THREADS" },
+  title: { default: "Admin", template: "%s · Admin · ZULLORA" },
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 };
 

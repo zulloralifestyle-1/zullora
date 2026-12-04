@@ -22,8 +22,6 @@ const MAIN: Item[] = [
   { href: "/admin/customers", label: "Customers", icon: Users, perms: ["customers.read"] },
   { href: "/admin/coupons", label: "Promo Codes", icon: Tag, perms: ["coupons.write"] },
   { href: "/admin/testimonials", label: "Reviews & Feedback", icon: MessageSquareQuote, perms: ["homepage.write", "reviews.write"], match: ["/admin/testimonials", "/admin/reviews"] },
-  { href: "/admin/courier", label: "Century Express", icon: Truck, perms: ["orders.read"] },
-  { href: "/admin/emails", label: "Email Logs", icon: MailCheck, perms: ["orders.read"] },
   { href: "/admin/settings", label: "Settings", icon: Settings, perms: ["settings.write"] },
 ];
 
@@ -114,12 +112,12 @@ export function AdminShell({ user, children }: { user: { name: string; email: st
   const sidebar = (compact: boolean, mobile = false) => (
     <div className="flex h-full flex-col border-r border-line bg-white">
       <div className={cn("flex h-16 shrink-0 items-center border-b border-line", compact ? "justify-center px-2" : "justify-between px-5")}>
-        <Link href="/admin" className="flex items-center gap-2.5" aria-label="Malakand Threads admin — dashboard">
+        <Link href="/admin" className="flex items-center gap-2.5" aria-label="Zullora admin — dashboard">
           {compact ? (
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-navy text-[13px] font-bold text-white">MT</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-navy text-[13px] font-bold text-white">Z</span>
           ) : (
             <span className="leading-none">
-              <Image src="/brand/logo-black.webp" alt="MALAKAND THREADS" width={132} height={30} className="h-auto w-[132px]" priority />
+              <Image src="/brand/logo-black.webp" alt="ZULLORA" width={96} height={43} className="h-auto w-[96px]" priority />
               <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.22em] text-primary">Admin</span>
             </span>
           )}
@@ -212,7 +210,7 @@ export function AdminShell({ user, children }: { user: { name: string; email: st
           <button type="button" onClick={() => setOpen(true)} className="-ml-1 rounded-lg p-2 hover:bg-sand" aria-label="Open menu" aria-expanded={open}>
             <Menu className="h-5 w-5" />
           </button>
-          <Image src="/brand/logo-black.webp" alt="MALAKAND THREADS admin" width={110} height={25} className="h-auto w-[110px]" />
+          <Image src="/brand/logo-black.webp" alt="ZULLORA admin" width={80} height={36} className="h-auto w-[80px]" />
           <a href="/" target="_blank" rel="noopener" className="ml-auto flex items-center gap-1 rounded-lg px-2 py-1.5 text-[12.5px] text-muted hover:bg-sand">
             <ExternalLink className="h-4 w-4" aria-hidden /> Store
           </a>

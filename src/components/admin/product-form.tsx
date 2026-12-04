@@ -252,7 +252,7 @@ export function ProductForm({ initial, brands, categories, canDelete }: { initia
                   <th className="pb-2 font-medium">Size</th>
                   <th className="pb-2 font-medium">Colour</th>
                   <th className="pb-2 font-medium">Stock *</th>
-                  <th className="pb-2 font-medium">Different price (AED)</th>
+                  <th className="pb-2 font-medium">Different price (PKR)</th>
                   <th className="pb-2 font-medium">Code (auto)</th>
                   <th className="pb-2 font-medium">Available</th>
                   <th />
@@ -324,7 +324,7 @@ export function ProductForm({ initial, brands, categories, canDelete }: { initia
             </div>
             <div className="sm:col-span-2">
               <label htmlFor="p-seot" className={label}>Google title ({v.seoTitle.length}/60)</label>
-              <input id="p-seot" className={adminInput} maxLength={160} value={v.seoTitle} onChange={(e) => set("seoTitle", e.target.value)} placeholder={`${v.name || "Product name"} – Buy Online in the UAE`} />
+              <input id="p-seot" className={adminInput} maxLength={160} value={v.seoTitle} onChange={(e) => set("seoTitle", e.target.value)} placeholder={`${v.name || "Product name"} – Buy Online in Pakistan`} />
             </div>
             <div className="sm:col-span-2">
               <label htmlFor="p-seod" className={label}>Google description ({v.seoDescription.length}/155)</label>
@@ -388,7 +388,7 @@ export function ProductForm({ initial, brands, categories, canDelete }: { initia
           )}
         </Card>
 
-        <Card title="Price (AED)">
+        <Card title="Price (PKR)">
           <div className="grid gap-4">
             <div>
               <label htmlFor="p-reg" className={label}>Price *</label>

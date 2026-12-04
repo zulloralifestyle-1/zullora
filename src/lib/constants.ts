@@ -1,17 +1,17 @@
-export const BRAND_NAME = "MALAKAND THREADS";
-export const PRODUCTION_URL = "https://malakandthreadsuae.com";
-export const CONTACT_EMAIL = "contact@malakandthreadsuae.com";
-export const CONTACT_PHONE = "+971559912484";
-export const WHATSAPP_NUMBER = "971559912484";
+export const BRAND_NAME = "ZULLORA";
+export const PRODUCTION_URL = "https://zullora.pk";
+export const CONTACT_EMAIL = "contact@zullora.pk";
+export const CONTACT_PHONE = "+92 300 0000000";
+export const WHATSAPP_NUMBER = "923000000000";
 
 export const EMIRATES = [
-  { value: "ABU_DHABI", label: "Abu Dhabi" },
-  { value: "DUBAI", label: "Dubai" },
-  { value: "SHARJAH", label: "Sharjah" },
-  { value: "AJMAN", label: "Ajman" },
-  { value: "UMM_AL_QUWAIN", label: "Umm Al Quwain" },
-  { value: "RAS_AL_KHAIMAH", label: "Ras Al Khaimah" },
-  { value: "FUJAIRAH", label: "Fujairah" },
+  { value: "PUNJAB", label: "Punjab" },
+  { value: "SINDH", label: "Sindh" },
+  { value: "KHYBER_PAKHTUNKHWA", label: "Khyber Pakhtunkhwa" },
+  { value: "BALOCHISTAN", label: "Balochistan" },
+  { value: "ISLAMABAD", label: "Islamabad Capital Territory" },
+  { value: "GILGIT_BALTISTAN", label: "Gilgit-Baltistan" },
+  { value: "AZAD_KASHMIR", label: "Azad Kashmir" },
 ] as const;
 
 export type EmirateValue = (typeof EMIRATES)[number]["value"];
@@ -76,9 +76,9 @@ export type SortValue = (typeof SORT_OPTIONS)[number]["value"];
 export const PAGE_SIZE = 12;
 
 // ── countries (worldwide delivery) ──
-export const HOME_COUNTRY = "AE";
+export const HOME_COUNTRY = "PK";
 /** ISO 3166-1 alpha-2 codes we can deliver to. Names come from Intl.DisplayNames. */
-export const COUNTRY_CODES = ["AF", "AX", "AL", "DZ", "AS", "AD", "AO", "AI", "AG", "AR", "AM", "AW", "AU", "AT", "AZ", "BS", "BH", "BD", "BB", "BY", "BE", "BZ", "BJ", "BM", "BT", "BO", "BA", "BW", "BR", "IO", "BN", "BG", "BF", "BI", "CV", "KH", "CM", "CA", "KY", "CF", "TD", "CL", "CN", "CX", "CC", "CO", "KM", "CG", "CD", "CK", "CR", "CI", "HR", "CU", "CW", "CY", "CZ", "DK", "DJ", "DM", "DO", "EC", "EG", "SV", "GQ", "ER", "EE", "SZ", "ET", "FK", "FO", "FJ", "FI", "FR", "GF", "PF", "GA", "GM", "GE", "DE", "GH", "GI", "GR", "GL", "GD", "GP", "GU", "GT", "GG", "GN", "GW", "GY", "HT", "VA", "HN", "HK", "HU", "IS", "IN", "ID", "IR", "IQ", "IE", "IM", "IL", "IT", "JM", "JP", "JE", "JO", "KZ", "KE", "KI", "KP", "KR", "KW", "KG", "LA", "LV", "LB", "LS", "LR", "LY", "LI", "LT", "LU", "MO", "MG", "MW", "MY", "MV", "ML", "MT", "MH", "MQ", "MR", "MU", "YT", "MX", "FM", "MD", "MC", "MN", "ME", "MS", "MA", "MZ", "MM", "NA", "NR", "NP", "NL", "NC", "NZ", "NI", "NE", "NG", "NU", "NF", "MK", "MP", "NO", "OM", "PK", "PW", "PS", "PA", "PG", "PY", "PE", "PH", "PN", "PL", "PT", "PR", "QA", "RE", "RO", "RU", "RW", "BL", "SH", "KN", "LC", "MF", "PM", "VC", "WS", "SM", "ST", "SA", "SN", "RS", "SC", "SL", "SG", "SX", "SK", "SI", "SB", "SO", "ZA", "GS", "SS", "ES", "LK", "SD", "SR", "SJ", "SE", "CH", "SY", "TW", "TJ", "TZ", "TH", "TL", "TG", "TK", "TO", "TT", "TN", "TR", "TM", "TC", "TV", "UG", "UA", "AE", "GB", "US", "UM", "UY", "UZ", "VU", "VE", "VN", "VG", "VI", "WF", "EH", "YE", "ZM", "ZW"] as const;
+export const COUNTRY_CODES = ["AF", "AX", "AL", "DZ", "AS", "AD", "AO", "AI", "AG", "AR", "AM", "AW", "AU", "AT", "AZ", "BS", "BH", "BD", "BB", "BY", "BE", "BZ", "BJ", "BM", "BT", "BO", "BA", "BW", "BR", "IO", "BN", "BG", "BF", "BI", "CV", "KH", "CM", "CA", "KY", "CF", "TD", "CL", "CN", "CX", "CC", "CO", "KM", "CG", "CD", "CK", "CR", "CI", "HR", "CU", "CW", "CY", "CZ", "DK", "DJ", "DM", "DO", "EC", "EG", "SV", "GQ", "ER", "EE", "SZ", "ET", "FK", "FO", "FJ", "FI", "FR", "GF", "PF", "GA", "GM", "GE", "DE", "GH", "GI", "GR", "GL", "GD", "GP", "GU", "GT", "GG", "GN", "GW", "GY", "HT", "VA", "HN", "HK", "HU", "IS", "IN", "ID", "IR", "IQ", "IE", "IM", "IL", "IT", "JM", "JP", "JE", "JO", "KZ", "KE", "KI", "KP", "KR", "KW", "KG", "LA", "LV", "LB", "LS", "LR", "LY", "LI", "LT", "LU", "MO", "MG", "MW", "MY", "MV", "ML", "MT", "MH", "MQ", "MR", "MU", "YT", "MX", "FM", "MD", "MC", "MN", "ME", "MS", "MA", "MZ", "MM", "NA", "NR", "NP", "NL", "NC", "NZ", "NI", "NE", "NG", "NU", "NF", "MK", "MP", "NO", "OM", "PK", "PW", "PS", "PA", "PG", "PY", "PE", "PH", "PN", "PL", "PT", "PR", "QA", "RE", "RO", "RU", "RW", "BL", "SH", "KN", "LC", "MF", "PM", "VC", "WS", "SM", "ST", "SA", "SN", "RS", "SC", "SL", "SG", "SX", "SK", "SI", "SB", "SO", "ZA", "GS", "SS", "ES", "LK", "SD", "SR", "SJ", "SE", "CH", "SY", "TW", "TJ", "TZ", "TH", "TL", "TG", "TK", "TO", "TT", "TN", "TR", "TM", "TC", "TV", "UG", "UA", "PK", "GB", "US", "UM", "UY", "UZ", "VU", "VE", "VN", "VG", "VI", "WF", "EH", "YE", "ZM", "ZW"] as const;
 /** Fixed English names (not Intl.DisplayNames, whose output differs between server and browsers). */
 const COUNTRY_NAMES: Record<string, string> = {
   AF: "Afghanistan",
@@ -309,7 +309,7 @@ const COUNTRY_NAMES: Record<string, string> = {
   TV: "Tuvalu",
   UG: "Uganda",
   UA: "Ukraine",
-  AE: "United Arab Emirates",
+  AE: "Pakistan",
   GB: "United Kingdom",
   US: "United States",
   UM: "U.S. Outlying Islands",
@@ -333,7 +333,7 @@ export function countryName(code: string | null | undefined): string {
   if (!code) return "";
   return COUNTRY_NAMES[code.toUpperCase()] ?? code;
 }
-/** Countries sorted by name, UAE first (for select menus). */
+/** Countries sorted by name, Pakistan first (for select menus). */
 export const COUNTRIES = [
   { code: HOME_COUNTRY, name: countryName(HOME_COUNTRY) },
   ...COUNTRY_CODES.filter((c) => c !== HOME_COUNTRY)
@@ -341,12 +341,12 @@ export const COUNTRIES = [
     .sort((a, b) => a.name.localeCompare(b.name)),
 ];
 export const isHomeCountry = (code: string | null | undefined) => !code || code.toUpperCase() === HOME_COUNTRY;
-/** "Dubai" for UAE orders, "California, United States" for international ones. */
+/** "Punjab" for Pakistan orders, "California, United States" for international ones. */
 export function deliveryRegionLabel(o: { country?: string | null; emirate?: string | null; region?: string | null }): string {
   if (isHomeCountry(o.country)) return o.emirate ? emirateLabel(o.emirate) : countryName(HOME_COUNTRY);
   return [o.region, countryName(o.country)].filter(Boolean).join(", ");
 }
-/** Last address line: "Dubai, United Arab Emirates" or "Manchester, Greater Manchester M1 1AA, United Kingdom". */
+/** Last address line: "Lahore, Punjab, Pakistan" or "Manchester, Greater Manchester M1 1AA, United Kingdom". */
 export function deliveryCityLine(o: { city: string; country?: string | null; emirate?: string | null; region?: string | null; postalCode?: string | null }): string {
   const home = isHomeCountry(o.country);
   const region = home ? (o.emirate ? emirateLabel(o.emirate) : "") : [o.region, o.postalCode].filter(Boolean).join(" ");

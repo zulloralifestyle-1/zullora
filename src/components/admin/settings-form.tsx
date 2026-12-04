@@ -91,7 +91,7 @@ export function SettingsForm({ initial, integrations, rates }: { initial: SiteSe
         <div className="grid gap-4 sm:grid-cols-2">
           {text("brandName", "Brand name")}
           {text("tagline", "Tagline")}
-          {text("siteDomain", "Website domain", "Production: https://malakandthreadsuae.com")}
+          {text("siteDomain", "Website domain", "Production: https://zullora.pk")}
           {text("contactEmail", "Contact email", undefined, "email")}
           {text("contactPhone", "Contact phone")}
           {text("businessHours", "Business hours (optional)")}
@@ -101,7 +101,7 @@ export function SettingsForm({ initial, integrations, rates }: { initial: SiteSe
       </Card>
       <Card id="whatsapp" title="WhatsApp">
         <div className="grid gap-4 sm:grid-cols-2">
-          {text("whatsappNumber", "WhatsApp number", "International format, digits only, e.g. 971559912484")}
+          {text("whatsappNumber", "WhatsApp number", "International format, digits only, e.g. 923000000000")}
           {text("whatsappChannelUrl", "WhatsApp Channel URL", "Paste the official https://whatsapp.com/channel/… link when available. Leave empty to hide.")}
           <div className="sm:col-span-2">{text("whatsappWelcomeMessage", "Default pre-filled message")}</div>
         </div>
@@ -118,20 +118,20 @@ export function SettingsForm({ initial, integrations, rates }: { initial: SiteSe
           <div className="self-end">{check("vatInclusive", "Prices include VAT")}</div>
           {text("trn", "VAT TRN (15 digits, optional)", "Shown on invoices only once entered.")}
           <div className="self-end">{check("codEnabled", "Cash on Delivery enabled")}</div>
-          <div><label className={L} htmlFor="s-codfee">COD fee (AED)</label><input id="s-codfee" type="number" step="0.01" className={adminInput} value={money.codFee} onChange={(e) => setMoney({ ...money, codFee: e.target.value })} /></div>
-          <div><label className={L} htmlFor="s-codmax">COD max order (AED, 0 = none)</label><input id="s-codmax" type="number" step="0.01" className={adminInput} value={money.codMaxOrder} onChange={(e) => setMoney({ ...money, codMaxOrder: e.target.value })} /></div>
+          <div><label className={L} htmlFor="s-codfee">COD fee (PKR)</label><input id="s-codfee" type="number" step="0.01" className={adminInput} value={money.codFee} onChange={(e) => setMoney({ ...money, codFee: e.target.value })} /></div>
+          <div><label className={L} htmlFor="s-codmax">COD max order (PKR, 0 = none)</label><input id="s-codmax" type="number" step="0.01" className={adminInput} value={money.codMaxOrder} onChange={(e) => setMoney({ ...money, codMaxOrder: e.target.value })} /></div>
           <div className="self-end">{check("stripeEnabled", "Card payments (Stripe) enabled")}</div>
           <div><label className={L} htmlFor="s-ret">Returns window (days)</label><input id="s-ret" type="number" className={adminInput} value={s.returnsWindowDays} onChange={(e) => set("returnsWindowDays", Number(e.target.value))} /></div>
         </div>
       </Card>
       <Card id="delivery" title="Delivery (shipping)">
         <div className="mb-4 grid gap-4 sm:grid-cols-2">
-          <div><label className={L} htmlFor="s-ship">Default delivery fee (AED)</label><input id="s-ship" type="number" step="0.01" className={adminInput} value={money.defaultShippingFee} onChange={(e) => setMoney({ ...money, defaultShippingFee: e.target.value })} /></div>
-          <div><label className={L} htmlFor="s-free">Free delivery over (AED, 0 = off)</label><input id="s-free" type="number" step="0.01" className={adminInput} value={money.freeShippingThreshold} onChange={(e) => setMoney({ ...money, freeShippingThreshold: e.target.value })} /></div>
+          <div><label className={L} htmlFor="s-ship">Default delivery fee (PKR)</label><input id="s-ship" type="number" step="0.01" className={adminInput} value={money.defaultShippingFee} onChange={(e) => setMoney({ ...money, defaultShippingFee: e.target.value })} /></div>
+          <div><label className={L} htmlFor="s-free">Free delivery over (PKR, 0 = off)</label><input id="s-free" type="number" step="0.01" className={adminInput} value={money.freeShippingThreshold} onChange={(e) => setMoney({ ...money, freeShippingThreshold: e.target.value })} /></div>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-[13px]">
-            <thead className="text-left text-[11px] uppercase tracking-[0.1em] text-muted"><tr><th className="pb-2">Emirate</th><th className="pb-2">Fee (AED)</th><th className="pb-2">Free over (AED, blank = default)</th><th className="pb-2">Delivery estimate (only if confirmed)</th><th className="pb-2">Active</th></tr></thead>
+            <thead className="text-left text-[11px] uppercase tracking-[0.1em] text-muted"><tr><th className="pb-2">Province</th><th className="pb-2">Fee (PKR)</th><th className="pb-2">Free over (PKR, blank = default)</th><th className="pb-2">Delivery estimate (only if confirmed)</th><th className="pb-2">Active</th></tr></thead>
             <tbody>
               {r.map((x, i) => (
                 <tr key={x.emirate}>

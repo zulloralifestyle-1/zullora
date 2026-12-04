@@ -16,8 +16,8 @@ export async function generateMetadata({ searchParams }: Props) {
   const page = Number(sp.page) || 1;
   const cat = typeof sp.category === "string" ? sp.category : null;
   return buildMetadata({
-    title: page > 1 ? `Fashion Journal – Page ${page}` : "Fashion Journal – Style Guides & UAE Fashion Tips",
-    description: "Style guides, shopping tips and seasonal fashion advice for women in the UAE from the MALAKAND THREADS team.",
+    title: page > 1 ? `Lifestyle Journal – Page ${page}` : "Lifestyle Journal – Fragrance, Beauty & Gifting Guides",
+    description: "Style guides, shopping tips and fragrance, beauty, gifting and watch advice for Pakistan from the ZULLORA team.",
     path: page > 1 ? `/blog?page=${page}` : "/blog",
     noindex: Boolean(cat),
   });
@@ -47,7 +47,7 @@ export default async function BlogIndex({ searchParams }: Props) {
       <header className="mx-auto max-w-2xl py-12 text-center">
         <p className="eyebrow mb-3">The Journal</p>
         <h1 className="text-4xl sm:text-5xl">Style notes & guides</h1>
-        <p className="mt-4 text-[15px] text-muted">Practical styling advice and shopping tips for life in the Emirates.</p>
+        <p className="mt-4 text-[15px] text-muted">Practical styling advice and shopping tips for life in Pakistan.</p>
         {categories.length > 0 && (
           <nav aria-label="Journal categories" className="mt-8 flex flex-wrap justify-center gap-2">
             <Link href="/blog" className={`border px-4 py-2 text-[13px] ${!category ? "border-charcoal bg-charcoal text-ivory" : "border-line bg-white"}`}>All</Link>

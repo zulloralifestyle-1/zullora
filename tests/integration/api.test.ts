@@ -129,12 +129,12 @@ describe("cart & checkout API", () => {
     expect(jar.get("mt_cart")).toBeTruthy();
     const cart = (await body(await cartRoute.GET(jsonRequest("/api/cart?emirate=DUBAI"), ctx))).data as { totals: { subtotal: number; shippingFee: number } };
     expect(cart.totals.subtotal).toBe(24000);
-    expect(cart.totals.shippingFee).toBe(1700);
+    expect(cart.totals.shippingFee).toBe(25000);
     const res = await checkoutRoute.POST(jsonRequest("/api/checkout", "POST", { ...checkoutInput(), total: 1, subtotal: 1 }), ctx);
     expect(res.status).toBe(201);
     const { orderNumber } = (await body(res)).data as { orderNumber: string };
     const order = await prisma.order.findUniqueOrThrow({ where: { orderNumber } });
-    expect(order.total).toBe(25700); // client-sent totals ignored
+    expect(order.total).toBe(49000); // client-sent totals ignored
     const after = (await body(await cartRoute.GET(jsonRequest("/api/cart"), ctx))).data as { itemCount: number };
     expect(after.itemCount).toBe(0);
   });
@@ -156,7 +156,7 @@ describe("data isolation between customers", () => {
   it("a customer cannot read or edit another customer's address or order", async () => {
     const alice = await makeUser();
     const bob = await makeUser();
-    const addr = await prisma.userAddress.create({ data: { userId: alice.id, fullName: "Alice", phone: "+971501111111", emirate: "DUBAI", city: "Dubai", area: "Marina", street: "S", building: "B" } });
+    const addr = await prisma.userAddress.create({ data: { userId: alice.id, fullName: "Alice", phone: "+923001111111", emirate: "PUNJAB", city: "Dubai", area: "Marina", street: "S", building: "B" } });
     const p = await makeProduct({ stock: 2 });
     const order = await createOrder({ input: checkoutInput({ email: alice.email }), items: [{ variantId: p.variants[0].id, quantity: 1 }], userId: alice.id, ip: null });
     await loginRoute.POST(jsonRequest("/api/auth/login", "POST", { email: bob.email, password: "Password123x" }), ctx);
@@ -208,7 +208,7 @@ describe("Stripe webhook endpoint", () => {
       id: `evt_${Date.now()}`,
       object: "event",
       type: "checkout.session.completed",
-      data: { object: { id: `cs_test_${Date.now()}`, object: "checkout.session", payment_status: "paid", amount_total: o.total, currency: "aed", metadata: { orderId: o.id } } },
+      data: { object: { id: `cs_test_${Date.now()}`, object: "checkout.session", payment_status: "paid", amount_total: o.total, currency: "pkr", metadata: { orderId: o.id } } },
     });
     const sign = () => Stripe.webhooks.generateTestHeaderString({ payload, secret: process.env.STRIPE_WEBHOOK_SECRET! });
     const req = () => new Request("http://localhost:3000/api/payments/webhooks/stripe", { method: "POST", headers: { "stripe-signature": sign() }, body: payload });

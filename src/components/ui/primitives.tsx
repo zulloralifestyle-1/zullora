@@ -7,14 +7,14 @@ import { BackButton } from "./back-button";
 import { cn } from "@/lib/utils";
 
 /**
- * The official MALAKAND THREADS brush-script logo (public/brand/logo-black.webp / logo-white.webp,
+ * The official ZULLORA lotus logo (public/brand/logo-black.webp / logo-white.webp,
  * made transparent from public/brand/logo-original.png). White version on dark backgrounds.
  */
 export function Logo({ light = false, className, priority = false }: { light?: boolean; className?: string; priority?: boolean }) {
   return (
-    <span className={cn("relative inline-block h-9 w-[158px] select-none sm:h-11 sm:w-[194px]", className)}>
-      <Image src="/brand/logo-black.webp" alt="MALAKAND THREADS" fill priority={priority} sizes="200px" className={cn("object-contain transition-opacity duration-500", light ? "opacity-0" : "opacity-100")} />
-      <Image src="/brand/logo-white.webp" alt="" aria-hidden fill priority={priority} sizes="200px" className={cn("object-contain transition-opacity duration-500", light ? "opacity-100" : "opacity-0")} />
+    <span className={cn("relative inline-block h-12 w-[107px] select-none sm:h-14 sm:w-[124px]", className)}>
+      <Image src="/brand/logo-black.webp" alt="ZULLORA" fill priority={priority} sizes="130px" className={cn("object-contain transition-opacity duration-500", light ? "opacity-0" : "opacity-100")} />
+      <Image src="/brand/logo-white.webp" alt="" aria-hidden fill priority={priority} sizes="130px" className={cn("object-contain transition-opacity duration-500", light ? "opacity-100" : "opacity-0")} />
     </span>
   );
 }
@@ -86,7 +86,8 @@ export function SectionHeading({ eyebrow, title, subtitle, action, align = "left
             {align === "center" && <span aria-hidden className="h-px w-8 bg-gold" />}
           </p>
         )}
-        <Tag className="text-[34px] leading-[1.1] sm:text-[46px]">{title}</Tag>
+        <Tag className="text-[30px] leading-[1.12] sm:text-[42px]">{title}</Tag>
+        <span aria-hidden className={cn("mt-4 flex items-center gap-2", align === "center" && "justify-center")}><span className="h-px w-14 bg-gradient-to-r from-gold to-transparent" /><span className="h-1.5 w-1.5 rotate-45 bg-gold" /></span>
         {subtitle && <p className="mt-3 text-[15px] text-muted">{subtitle}</p>}
       </div>
       {action && (

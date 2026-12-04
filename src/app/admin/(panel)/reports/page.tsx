@@ -28,7 +28,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: SP }
   const r = resolveRange(sp.range ?? "30d", sp.from, sp.to);
   const report = await buildReport(type, r.start, r.end);
   const qs = new URLSearchParams({ type, range: sp.range ?? "30d", ...(sp.from ? { from: sp.from } : {}), ...(sp.to ? { to: sp.to } : {}) });
-  const isMoney = (h: string) => h.includes("AED");
+  const isMoney = (h: string) => h.includes("PKR");
   return (
     <div>
       <PageHeader title="Reports" description={`${report.title} · ${type === "inventory" ? "current stock" : r.label} · revenue excludes cancelled/refunded and unpaid online orders`} actions={<><a href={`/api/admin/reports?${qs}&format=csv`} className={adminBtnOutline}><Download className="h-4 w-4" aria-hidden /> CSV</a><PrintButton /></>} />
@@ -44,7 +44,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: SP }
         {report.rows.map((row, i) => (
           <tr key={i}>
             {row.map((c, j) => (
-              <td key={j} className={`px-4 py-2 ${typeof c === "number" ? "text-right tabular-nums" : ""}`}>{typeof c === "number" && isMoney(report.headers[j]) ? c.toLocaleString("en-AE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : c}</td>
+              <td key={j} className={`px-4 py-2 ${typeof c === "number" ? "text-right tabular-nums" : ""}`}>{typeof c === "number" && isMoney(report.headers[j]) ? c.toLocaleString("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : c}</td>
             ))}
           </tr>
         ))}

@@ -11,15 +11,15 @@ const INK = "#7d5f27";
 const GRID = "#e5e5e5";
 const AXIS = "#6b6b6b";
 
-const fmtDay = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString("en-AE", { day: "numeric", month: "short" });
+const fmtDay = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString("en-PK", { day: "numeric", month: "short" });
 
-function Tip({ active, payload, label, unit }: { active?: boolean; payload?: { value: number }[]; label?: string; unit: "aed" | "count" }) {
+function Tip({ active, payload, label, unit }: { active?: boolean; payload?: { value: number }[]; label?: string; unit: "pkr" | "count" }) {
   if (!active || !payload?.length) return null;
   const v = payload[0].value;
   return (
     <div className="rounded border border-line bg-white px-3 py-2 text-[12px] shadow-sm">
       <p className="text-muted">{label ? fmtDay(label) : ""}</p>
-      <p className="font-medium text-charcoal tabular-nums">{unit === "aed" ? `AED ${v.toLocaleString("en-AE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : `${v} order${v === 1 ? "" : "s"}`}</p>
+      <p className="font-medium text-charcoal tabular-nums">{unit === "pkr" ? `PKR ${v.toLocaleString("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : `${v} order${v === 1 ? "" : "s"}`}</p>
     </div>
   );
 }
@@ -38,7 +38,7 @@ export function RevenueChart({ data }: { data: { date: string; revenue: number; 
           <CartesianGrid stroke={GRID} vertical={false} />
           <XAxis dataKey="date" tickFormatter={fmtDay} tick={{ fontSize: 11, fill: AXIS }} axisLine={false} tickLine={false} minTickGap={24} />
           <YAxis tick={{ fontSize: 11, fill: AXIS }} axisLine={false} tickLine={false} width={56} tickFormatter={(v: number) => (v >= 1000 ? `${(v / 1000).toFixed(v >= 10000 ? 0 : 1)}k` : String(v))} />
-          <Tooltip content={<Tip unit="aed" />} cursor={{ stroke: AXIS, strokeDasharray: "3 3" }} />
+          <Tooltip content={<Tip unit="pkr" />} cursor={{ stroke: AXIS, strokeDasharray: "3 3" }} />
           <Area type="monotone" dataKey="revenue" stroke={INK} strokeWidth={2} fill="url(#rev)" activeDot={{ r: 4, stroke: "#fff", strokeWidth: 2 }} />
         </AreaChart>
       </ResponsiveContainer>

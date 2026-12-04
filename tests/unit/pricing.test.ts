@@ -5,8 +5,8 @@ import { aedToFils, discountPercent, formatAED } from "@/lib/money";
 const base = { shipping: { fee: 2500, freeThreshold: 30000 }, vat: { rateBps: 500, inclusive: true } };
 
 describe("money helpers", () => {
-  it("formats fils as AED", () => {
-    expect(formatAED(123450)).toBe("AED 1,234.50");
+  it("formats fils as PKR", () => {
+    expect(formatAED(123450)).toBe("Rs. 1,234.50");
     expect(aedToFils("199.99")).toBe(19999);
   });
   it("computes discount percent", () => {
@@ -76,7 +76,7 @@ describe("calculateTotals", () => {
 
   it("evaluates the free threshold after discount", () => {
     const t = calculateTotals({ ...base, lines: [{ unitPrice: 31000, quantity: 1 }], coupon: { code: "X", type: "FIXED", value: 2000 } });
-    expect(t.shippingFee).toBe(2500); // 290 AED after discount < 300 threshold
+    expect(t.shippingFee).toBe(2500); // 290 PKR after discount < 300 threshold
   });
 
   it("adds COD fee and includes it in the VAT base", () => {

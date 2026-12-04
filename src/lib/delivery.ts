@@ -5,14 +5,14 @@ const aed = (fils: number) => {
   return Number.isInteger(v) ? String(v) : v.toFixed(2);
 };
 
-/** "Delivery charges 17 dirham across UAE (charges may vary according to your location) · Worldwide delivery available" */
+/** "Delivery charges Rs. 250 across Pakistan (charges may vary according to your location) · Worldwide delivery available" */
 export function deliveryNote(feeFils: number) {
-  return `Delivery charges ${aed(feeFils)} dirham across UAE (charges may vary according to your location) · Worldwide delivery available`;
+  return `Delivery charges Rs. ${aed(feeFils)} across Pakistan (charges may vary according to your location) · Worldwide delivery available`;
 }
 
-/** "AED 17 delivery across the UAE · worldwide delivery" — for tight spaces. */
+/** "Rs. 250 delivery across Pakistan · worldwide delivery" — for tight spaces. */
 export function deliveryShort(feeFils: number) {
-  return `AED ${aed(feeFils)} delivery across the UAE · worldwide delivery`;
+  return `Rs. ${aed(feeFils)} delivery across Pakistan · worldwide delivery`;
 }
 
 export const deliveryVaries = "may vary according to your location";

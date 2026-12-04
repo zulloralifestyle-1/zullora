@@ -37,7 +37,7 @@ export function FloatingActions() {
       <a
         href={whatsappLink(settings.whatsappNumber, message)}
         onClick={(e) => {
-          if (isProduct) e.currentTarget.href = whatsappLink(settings.whatsappNumber, `Hello MALAKAND THREADS, I have a question about this product: ${window.location.href}`);
+          if (isProduct) e.currentTarget.href = whatsappLink(settings.whatsappNumber, `Hello ZULLORA, I have a question about this product: ${window.location.href}`);
         }}
         target="_blank"
         rel="noopener noreferrer"

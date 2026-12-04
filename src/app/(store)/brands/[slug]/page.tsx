@@ -20,8 +20,8 @@ export async function generateMetadata({ params, searchParams }: Props) {
   if (!b) notFound();
   // Brand pages are indexable landing pages (unique description, notice and collections) even before products arrive.
   return listingMetadata({
-    title: b.seoTitle || `${b.name} Collection UAE`,
-    description: b.seoDescription || `Shop ${b.name} label women's fashion at MALAKAND THREADS in the UAE.`,
+    title: b.seoTitle || `${b.name} Collection Pakistan`,
+    description: b.seoDescription || `Shop ${b.name} collection at ZULLORA in Pakistan.`,
     path: `/brands/${b.slug}`,
     sp: await searchParams,
     image: b.image || b.logo,
@@ -89,7 +89,7 @@ export default async function BrandPage({ params, searchParams }: Props) {
               </nav>
             )}
             {count === 0 && (
-              <a href={whatsappLink(settings.whatsappNumber, `Hello MALAKAND THREADS, do you have any ${b.name} pieces available?`)} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              <a href={whatsappLink(settings.whatsappNumber, `Hello ZULLORA, do you have any ${b.name} pieces available?`)} target="_blank" rel="noopener noreferrer" className="btn-primary">
                 <WhatsAppIcon className="h-4 w-4" /> Ask about {b.name}
               </a>
             )}

@@ -61,10 +61,10 @@ export function renderInvoicePdf(o: InvoiceOrder, s: SiteSettings): Promise<Buff
     // Official logo (white version); falls back to text if the file is not deployed alongside the server.
     const logoPath = path.join(process.cwd(), "public/brand/logo-white.png");
     if (fs.existsSync(logoPath)) {
-      doc.image(logoPath, left, 30, { width: 190 });
+      doc.image(logoPath, left, 12, { fit: [150, 86] });
     } else {
-      doc.fillColor("#FFFFFF").font("Helvetica-Bold").fontSize(24).text("MALAKAND", left, 34, { characterSpacing: 5 });
-      doc.fillColor(GOLD).font("Helvetica").fontSize(9).text("THREADS", left + 2, 64, { characterSpacing: 9 });
+      doc.fillColor("#FFFFFF").font("Helvetica-Bold").fontSize(24).text("ZULLORA", left, 34, { characterSpacing: 5 });
+      doc.fillColor(GOLD).font("Helvetica").fontSize(9).text("LUXURY LIFESTYLE", left + 2, 64, { characterSpacing: 4 });
     }
     doc.fillColor("#F8F5F0").font("Helvetica-Bold").fontSize(16).text(s.trn ? "TAX INVOICE" : "INVOICE", left, 38, { width, align: "right" });
     doc.font("Helvetica").fontSize(9).fillColor("#d9d2c7").text(`${o.orderNumber}  ·  ${formatDate(o.createdAt)}`, left, 62, { width, align: "right" });
@@ -75,7 +75,7 @@ export function renderInvoicePdf(o: InvoiceOrder, s: SiteSettings): Promise<Buff
     doc.text("BILL / SHIP TO", left + width / 2, y, { characterSpacing: 1.5 });
     y += 14;
     doc.fillColor(CHARCOAL).font("Helvetica").fontSize(10);
-    const seller = [s.brandName, s.businessAddress || "United Arab Emirates", s.contactPhone, s.contactEmail, s.trn ? `TRN: ${s.trn}` : null].filter(Boolean).join("\n");
+    const seller = [s.brandName, s.businessAddress || "Pakistan", s.contactPhone, s.contactEmail, s.trn ? `TRN: ${s.trn}` : null].filter(Boolean).join("\n");
     doc.text(seller, left, y, { width: width / 2 - 20, lineGap: 2 });
     const addr = [
       o.fullName,
@@ -140,7 +140,7 @@ export function renderInvoicePdf(o: InvoiceOrder, s: SiteSettings): Promise<Buff
     row(`VAT ${(o.vatRateBps / 100).toFixed(0)}%${o.vatInclusive ? " (included)" : ""}`, formatAED(o.vatAmount));
     doc.moveTo(left + width * 0.5, y).lineTo(right, y).strokeColor(GOLD).lineWidth(1).stroke();
     y += 8;
-    row("Total (AED)", formatAED(o.total), true);
+    row("Total (PKR)", formatAED(o.total), true);
 
     // Footer
     doc.font("Helvetica").fontSize(8).fillColor(MUTED);

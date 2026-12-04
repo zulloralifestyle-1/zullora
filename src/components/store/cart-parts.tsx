@@ -64,7 +64,7 @@ export function FreeShippingMeter({ subtotal, threshold }: { subtotal: number; t
         <Truck className="h-4 w-4 text-gold-dark" aria-hidden />
         {remaining > 0 ? (
           <span>
-            Add <strong>{formatAED(remaining)}</strong> more for free UAE delivery
+            Add <strong>{formatAED(remaining)}</strong> more for free Pakistan delivery
           </span>
         ) : (
           <span>You qualify for free delivery</span>

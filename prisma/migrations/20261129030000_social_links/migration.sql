@@ -1,2 +1,0 @@
--- Official MALAKAND THREADS social media profiles (editable in Admin → Settings → Social).
-INSERT IGNORE INTO `WebsiteSetting` (`key`, `value`, `updatedAt`) VALUES ('social', '{"instagram": "https://www.instagram.com/malakandthreadsuae", "facebook": "https://www.facebook.com/share/1JXZEFZCpf/", "tiktok": "https://www.tiktok.com/@malakandthreadsuae", "youtube": "", "pinterest": ""}', UTC_TIMESTAMP(3));

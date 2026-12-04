@@ -6,7 +6,7 @@ Base URL: `https://malakandthreadsuae.com` · Machine-readable spec: [`openapi.y
 
 - JSON in, JSON out. Success: `{ "ok": true, "data": … }`. Error: `{ "ok": false, "error": { "code", "message", "fields"? } }`.
 - Status codes: `400` bad input · `401` not signed in · `403` no permission / CSRF · `404` not found · `409` conflict (stock, duplicate, invalid transition) · `413/415` upload size/type · `422` validation (`fields` holds per-field messages) · `429` rate limited · `500` server error.
-- Money is **integer fils** in responses (AED × 100). Admin product/coupon inputs accept **AED decimals** and convert server-side.
+- Money is **integer fils** in responses (PKR × 100). Admin product/coupon inputs accept **PKR decimals** and convert server-side.
 - Authentication is cookie-based: `mt_session` (customer, 30 days, SameSite=Lax) and `mt_admin` (staff, 12 h absolute / 2 h idle, SameSite=Strict). Both httpOnly + Secure in production.
 - **CSRF:** state-changing requests must come from the same origin (the proxy rejects mismatched `Origin`). The Stripe webhook is exempt and is signature-verified instead.
 - Rate limits (per IP): login 10/15 min, admin login 8/15 min, register 5/h, checkout 10/10 min, contact 5/10 min, coupon 15/min, search suggestions 120/min.
@@ -15,7 +15,7 @@ Base URL: `https://malakandthreadsuae.com` · Machine-readable spec: [`openapi.y
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/api/products` | Paginated products. Query: `q, category, brand (csv), size (csv), color (csv), minPrice, maxPrice (AED), inStock=1, sale=1, flag=new\|best\|featured\|trending\|sale, sort=newest\|price_asc\|price_desc\|best_selling\|popular\|featured, page, pageSize≤48` |
+| GET | `/api/products` | Paginated products. Query: `q, category, brand (csv), size (csv), color (csv), minPrice, maxPrice (PKR), inStock=1, sale=1, flag=new\|best\|featured\|trending\|sale, sort=newest\|price_asc\|price_desc\|best_selling\|popular\|featured, page, pageSize≤48` |
 | GET | `/api/products?ids=a,b` | Product cards by id (wishlist / recently viewed) |
 | GET | `/api/products/:slug` | Product detail with variants and approved reviews (never cost price) |
 | GET | `/api/categories` | Active category tree |

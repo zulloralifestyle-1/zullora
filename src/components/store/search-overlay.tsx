@@ -15,7 +15,7 @@ type Suggestions = {
   brands: { name: string; slug: string }[];
 };
 
-const POPULAR = ["Abaya", "Shawl", "Maxi dress", "Crossbody bag", "Pashmina", "Festive"];
+const POPULAR = ["Oud", "Eau de parfum", "Lipstick", "Gift set", "Watch", "Skincare"];
 
 export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
   const router = useRouter();
@@ -66,7 +66,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
             data-autofocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search dresses, shawls, bags, SKU…"
+            placeholder="Search perfumes, cosmetics, gifts, watches…"
             className="w-full bg-transparent font-serif text-2xl outline-none placeholder:text-muted/60 sm:text-3xl"
             autoComplete="off"
             maxLength={100}

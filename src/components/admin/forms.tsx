@@ -107,7 +107,7 @@ export function ResourceForm({
       for (const f of fields) {
         let v = values[f.name];
         if ((f.type === "date" || f.type === "datetime") && v === "") v = null;
-        // datetime-local has no timezone: interpret as UAE time (GST, UTC+4)
+        // datetime-local has no timezone: interpret as Pakistan time (PKT, UTC+5)
         if (f.type === "datetime" && typeof v === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v)) v = `${v}:00+04:00`;
         if (f.type === "number" && v === "") v = null;
         body[f.name] = v;

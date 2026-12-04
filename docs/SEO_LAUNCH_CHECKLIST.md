@@ -26,12 +26,12 @@ Status legend: ✅ done in code & verified locally · ⏳ requires the owner's a
 4. ⏳ Check *Pages* (indexing) and *Enhancements* (Products, Breadcrumbs, Merchant listings) after a few days. Indexing is decided by Google and is not guaranteed or immediate.
 
 ## Google Analytics 4 / Tag Manager
-- ⏳ Create a GA4 property (Reporting time zone: Dubai, currency AED) → Web data stream for `https://malakandthreadsuae.com` → copy the Measurement ID `G-…` into Admin → Settings. (Or create a GTM container `GTM-…` and configure GA4 inside it; GTM takes priority if both are set.)
+- ⏳ Create a GA4 property (Reporting time zone: Dubai, currency PKR) → Web data stream for `https://malakandthreadsuae.com` → copy the Measurement ID `G-…` into Admin → Settings. (Or create a GTM container `GTM-…` and configure GA4 inside it; GTM takes priority if both are set.)
 - ⏳ Verify in GA4 *Realtime* after accepting cookies on the site (analytics loads only after consent).
 - ⏳ Link GA4 ↔ Search Console.
 
 ## Google Merchant Center (free listings / Shopping)
-1. ⏳ merchants.google.com → create account (country UAE, currency AED) → verify & claim `https://malakandthreadsuae.com` (via Search Console or the HTML tag field in Settings).
+1. ⏳ merchants.google.com → create account (country UAE, currency PKR) → verify & claim `https://malakandthreadsuae.com` (via Search Console or the HTML tag field in Settings).
 2. ⏳ Configure shipping (per emirate fees as in Settings) and return policy in Merchant Center.
 3. ⏳ Products → Add products → **Scheduled fetch**: `https://malakandthreadsuae.com/feeds/google-merchant.xml` (daily). Only real (non-demo) products are included.
 4. ⏳ Fix any diagnostics (e.g. GTIN — set "identifier_exists: no" is already included for unbranded/independent items).

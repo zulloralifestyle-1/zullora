@@ -4,7 +4,7 @@ import { TrackOrderForm } from "./track-form";
 
 export const metadata = buildMetadata({
   title: "Track Your Order",
-  description: "Track your MALAKAND THREADS order with your order number and phone number or email.",
+  description: "Track your ZULLORA order with your order number and phone number or email.",
   path: "/track-order",
 });
 

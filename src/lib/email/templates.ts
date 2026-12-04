@@ -12,11 +12,11 @@ function layout(title: string, bodyHtml: string, preheader = "") {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;padding:32px 12px"><tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #E5E5E5">
 <tr><td style="background:#0A0A0A;padding:28px;text-align:center">
-<img src="${absoluteUrl("/brand/logo-white.png")}" width="220" height="50" alt="MALAKAND THREADS" style="display:inline-block;width:220px;height:auto;border:0;color:#FFFFFF;font-family:Helvetica,Arial,sans-serif;font-size:20px;letter-spacing:4px"></td></tr>
+<img src="${absoluteUrl("/brand/logo-white.png")}" width="170" alt="ZULLORA" style="display:inline-block;width:170px;height:auto;border:0;color:#FFFFFF;font-family:Helvetica,Arial,sans-serif;font-size:20px;letter-spacing:4px"></td></tr>
 <tr><td style="padding:32px 28px;font-size:15px;line-height:1.6">${bodyHtml}</td></tr>
 <tr><td style="padding:20px 28px;background:#FFFFFF;font-size:12px;color:#6b6b6b;text-align:center;line-height:1.6">
-MALAKAND THREADS · Premium fashion in the UAE<br>
-WhatsApp / Phone: +971 55 991 2484 · <a href="mailto:contact@malakandthreadsuae.com" style="color:#0A0A0A">contact@malakandthreadsuae.com</a><br>
+ZULLORA · Luxury lifestyle in Pakistan<br>
+WhatsApp / Phone: +92 300 0000000 · <a href="mailto:contact@zullora.pk" style="color:#0A0A0A">contact@zullora.pk</a><br>
 <a href="${absoluteUrl("/")}" style="color:#0A0A0A">${esc(absoluteUrl("/").replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a></td></tr>
 </table></td></tr></table></body></html>`;
 }
@@ -62,9 +62,9 @@ export function orderLink(o: { orderNumber: string; accessToken: string }) {
   return absoluteUrl(`/order/${encodeURIComponent(o.orderNumber)}?t=${encodeURIComponent(o.accessToken)}`);
 }
 
-const BRAND = "Malakand Threads";
+const BRAND = "Zullora";
 const fmtDate = (d: Date) =>
-  new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dubai", day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true }).format(d) + " (UAE time)";
+  new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: true }).format(d) + " (Pakistan time)";
 const imgUrl = (src: string | null | undefined) => (src ? (/^https?:\/\//i.test(src) ? src : absoluteUrl(src)) : null);
 const payLabel = (m: string) => PAYMENT_METHOD_LABELS[m] ?? m;
 const statusLabel = (s: string) => ORDER_STATUS_LABELS[s as OrderStatusValue] ?? s;
@@ -104,7 +104,7 @@ ${o.discountTotal ? line("Discount", "−" + formatAED(o.discountTotal)) : ""}
 ${line("Delivery", o.shippingPending ? "To be confirmed" : o.shippingFee ? formatAED(o.shippingFee) : "Free")}
 ${o.codFee ? line("Cash on Delivery fee", formatAED(o.codFee)) : ""}
 ${line(o.vatInclusive ? "VAT (included)" : "VAT", formatAED(o.vatAmount))}
-${line("Total (AED)", formatAED(o.total), true)}</table>
+${line("Total (PKR)", formatAED(o.total), true)}</table>
 ${opts.showAddress === false ? "" : `<p style="font-size:14px;color:#333;margin:18px 0 0;line-height:1.6"><strong>Delivery address</strong><br>${addressText(o)}<br>${esc(o.phone)}</p>`}`;
 }
 
@@ -133,8 +133,8 @@ export function welcomeEmail(to: string, name: string, verifyUrl: string) {
   return build(
     "welcome",
     to,
-    "Welcome to MALAKAND THREADS — please verify your email",
-    `${h1(`Welcome, ${name}`)}<p>Thank you for creating your MALAKAND THREADS account. Please confirm your email address to secure your account.</p>${button(verifyUrl, "Verify email")}<p style="font-size:13px;color:#777">This link expires in 48 hours. If you did not create an account, you can ignore this email.</p>`,
+    "Welcome to ZULLORA — please verify your email",
+    `${h1(`Welcome, ${name}`)}<p>Thank you for creating your ZULLORA account. Please confirm your email address to secure your account.</p>${button(verifyUrl, "Verify email")}<p style="font-size:13px;color:#777">This link expires in 48 hours. If you did not create an account, you can ignore this email.</p>`,
     "Confirm your email address",
   );
 }
@@ -144,7 +144,7 @@ export function verifyEmail(to: string, name: string, verifyUrl: string) {
     "verify_email",
     to,
     "Verify your email address",
-    `${h1("Confirm your email")}<p>Hi ${esc(name)}, please confirm your email address for your MALAKAND THREADS account.</p>${button(verifyUrl, "Verify email")}<p style="font-size:13px;color:#777">This link expires in 48 hours.</p>`,
+    `${h1("Confirm your email")}<p>Hi ${esc(name)}, please confirm your email address for your ZULLORA account.</p>${button(verifyUrl, "Verify email")}<p style="font-size:13px;color:#777">This link expires in 48 hours.</p>`,
   );
 }
 
@@ -152,7 +152,7 @@ export function passwordResetEmail(to: string, name: string, resetUrl: string) {
   return build(
     "password_reset",
     to,
-    "Reset your MALAKAND THREADS password",
+    "Reset your ZULLORA password",
     `${h1("Password reset")}<p>Hi ${esc(name)}, we received a request to reset your password.</p>${button(resetUrl, "Choose a new password")}<p style="font-size:13px;color:#777">This link expires in 1 hour and can be used once. If you did not request this, you can safely ignore this email — your password will not change.</p>`,
   );
 }
@@ -213,8 +213,20 @@ const STATUS_COPY: Partial<Record<OrderStatusValue, StatusCopy>> = {
 };
 
 /** Customer — sent when the admin changes the order status. */
-export function orderStatusEmail(o: OrderEmailData, status: OrderStatusValue, note?: string | null) {
-  const copy: StatusCopy = STATUS_COPY[status] ?? { template: "order_status", subject: `Order Update: ${statusLabel(status)}`, heading: statusLabel(status), body: () => "" };
+/**
+ * Shown (instead of the usual line) on the shipping notice that follows a Super Admin recovery, and only when the customer
+ * really received the earlier one. It states only what is known: the earlier notice was premature and the order is now
+ * marked as shipped — it does not claim a courier handover.
+ */
+export const PREMATURE_SHIPPING_NOTICE =
+  "Please disregard the earlier shipping notification we sent for this order — it was sent before your order was ready to ship. We apologise for the confusion. Your order is now marked as shipped; any courier and tracking details are shown below.";
+
+export function orderStatusEmail(o: OrderEmailData, status: OrderStatusValue, note?: string | null, opts: { afterRecovery?: boolean } = {}) {
+  const base: StatusCopy = STATUS_COPY[status] ?? { template: "order_status", subject: `Order Update: ${statusLabel(status)}`, heading: statusLabel(status), body: () => "" };
+  const copy: StatusCopy =
+    opts.afterRecovery && status === "SHIPPED"
+      ? { ...base, subject: "Update: Your Order Has Been Shipped", heading: "Your order has been shipped", body: () => esc(PREMATURE_SHIPPING_NOTICE) }
+      : base;
   const s = o.shipment;
   // Real courier data only (a Century Express consignment number is stored as the tracking number).
   const trackRows: [string, string][] = [];

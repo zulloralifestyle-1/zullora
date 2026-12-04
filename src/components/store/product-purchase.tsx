@@ -68,7 +68,7 @@ export function ProductPurchase({
         <Price price={0} size="lg" />
         <p className="mt-3 text-[14px] leading-relaxed text-muted">This piece is not available to order yet. Message us on WhatsApp and we will tell you as soon as it arrives.</p>
         <a
-          href={whatsappLink(settings.whatsappNumber, `Hello MALAKAND THREADS, please let me know when "${product.name}" is available. ${productUrl}`)}
+          href={whatsappLink(settings.whatsappNumber, `Hello ZULLORA, please let me know when "${product.name}" is available. ${productUrl}`)}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-gold mt-5 flex w-full items-center justify-center gap-2"
@@ -82,7 +82,7 @@ export function ProductPurchase({
   return (
     <div>
       <Price price={price} regular={regular} size="lg" />
-      <p className="mt-1 text-[12px] text-muted">{settings.vatInclusive ? `Price includes ${settings.vatRatePercent}% VAT.` : `Excluding ${settings.vatRatePercent}% VAT.`} Delivery AED {settings.deliveryFee / 100} across the UAE (may vary by location) · worldwide delivery available.</p>
+      <p className="mt-1 text-[12px] text-muted">{settings.vatRatePercent > 0 ? (settings.vatInclusive ? `Price includes ${settings.vatRatePercent}% tax. ` : `Excluding ${settings.vatRatePercent}% tax. `) : ""}Delivery Rs. {settings.deliveryFee / 100} across Pakistan (may vary by location) · worldwide delivery available.</p>
 
       {colors.length > 0 && (
         <fieldset className="mt-8">

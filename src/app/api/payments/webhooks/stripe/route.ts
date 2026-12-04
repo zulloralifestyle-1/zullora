@@ -62,8 +62,14 @@ export async function POST(req: Request) {
         const orderId = c.metadata?.orderId;
         if (orderId) {
           const full = c.amount_refunded >= c.amount;
-          await prisma.payment.updateMany({ where: { orderId, status: { in: ["PAID", "PARTIALLY_REFUNDED"] } }, data: { status: full ? "REFUNDED" : "PARTIALLY_REFUNDED", refundedAmount: c.amount_refunded } });
-          await prisma.order.update({ where: { id: orderId }, data: { paymentStatus: full ? "REFUNDED" : "PARTIALLY_REFUNDED" } });
+          // Only ever move forward: a late or repeated event (or a partial one arriving after the full refund was completed by an admin)
+          // must never lower the refunded amount or turn REFUNDED back into PARTIALLY_REFUNDED. The conditions are evaluated by the
+          // database under the row lock, so they hold even while an admin is completing the same order.
+          await prisma.payment.updateMany({
+            where: { orderId, status: { in: ["PAID", "PARTIALLY_REFUNDED"] }, refundedAmount: { lt: c.amount_refunded } },
+            data: { status: full ? "REFUNDED" : "PARTIALLY_REFUNDED", refundedAmount: c.amount_refunded },
+          });
+          await prisma.order.updateMany({ where: { id: orderId, paymentStatus: { in: ["PAID", "PARTIALLY_REFUNDED"] } }, data: { paymentStatus: full ? "REFUNDED" : "PARTIALLY_REFUNDED" } });
         }
         break;
       }

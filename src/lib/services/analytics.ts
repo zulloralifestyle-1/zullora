@@ -58,18 +58,18 @@ export async function dashboardStats(start: Date, end: Date) {
 
 export type ReportType = "sales" | "products" | "brands" | "categories" | "customers" | "orders" | "inventory";
 
-/** Tabular reports — returns headers + rows (money in AED decimals) for display, CSV and print. */
+/** Tabular reports — returns headers + rows (money in PKR decimals) for display, CSV and print. */
 export async function buildReport(type: ReportType, start: Date, end: Date): Promise<{ title: string; headers: string[]; rows: (string | number)[][] }> {
   const order = { createdAt: { gte: start, lte: end }, ...REVENUE_WHERE };
   const aed = (f: number) => Number((f / 100).toFixed(2));
   switch (type) {
     case "sales": {
       const s = await dashboardStats(start, end);
-      return { title: "Sales by day", headers: ["Date", "Orders", "Revenue (AED)"], rows: s.series.map((d) => [d.date, d.orders, d.revenue]) };
+      return { title: "Sales by day", headers: ["Date", "Orders", "Revenue (PKR)"], rows: s.series.map((d) => [d.date, d.orders, d.revenue]) };
     }
     case "products": {
       const g = await prisma.orderItem.groupBy({ by: ["productId", "productName", "sku"], where: { order }, _sum: { quantity: true, lineTotal: true }, orderBy: { _sum: { lineTotal: "desc" } }, take: 500 });
-      return { title: "Product sales", headers: ["Product", "SKU", "Units", "Revenue (AED)"], rows: g.map((r) => [r.productName, r.sku, r._sum.quantity ?? 0, aed(r._sum.lineTotal ?? 0)]) };
+      return { title: "Product sales", headers: ["Product", "SKU", "Units", "Revenue (PKR)"], rows: g.map((r) => [r.productName, r.sku, r._sum.quantity ?? 0, aed(r._sum.lineTotal ?? 0)]) };
     }
     case "brands":
     case "categories": {
@@ -87,24 +87,24 @@ export async function buildReport(type: ReportType, start: Date, end: Date): Pro
       }
       return {
         title: type === "brands" ? "Sales by brand" : "Sales by category",
-        headers: [type === "brands" ? "Brand" : "Category", "Units", "Revenue (AED)"],
+        headers: [type === "brands" ? "Brand" : "Category", "Units", "Revenue (PKR)"],
         rows: [...map.entries()].sort((a, b) => b[1].revenue - a[1].revenue).map(([k, v]) => [k, v.units, aed(v.revenue)]),
       };
     }
     case "customers": {
       const g = await prisma.order.groupBy({ by: ["email"], where: order, _sum: { total: true }, _count: { _all: true }, orderBy: { _sum: { total: "desc" } }, take: 200 });
       const names = await prisma.order.findMany({ where: { email: { in: g.map((x) => x.email) } }, select: { email: true, fullName: true }, distinct: ["email"] });
-      return { title: "Top customers", headers: ["Customer", "Email", "Orders", "Spend (AED)"], rows: g.map((r) => [names.find((n) => n.email === r.email)?.fullName ?? "", r.email, r._count._all, aed(r._sum.total ?? 0)]) };
+      return { title: "Top customers", headers: ["Customer", "Email", "Orders", "Spend (PKR)"], rows: g.map((r) => [names.find((n) => n.email === r.email)?.fullName ?? "", r.email, r._count._all, aed(r._sum.total ?? 0)]) };
     }
     case "orders": {
       const g = await prisma.order.groupBy({ by: ["status", "paymentMethod"], where: { createdAt: { gte: start, lte: end } }, _count: { _all: true }, _sum: { total: true } });
-      return { title: "Orders by status", headers: ["Status", "Payment method", "Orders", "Value (AED)"], rows: g.map((r) => [r.status, r.paymentMethod, r._count._all, aed(r._sum.total ?? 0)]) };
+      return { title: "Orders by status", headers: ["Status", "Payment method", "Orders", "Value (PKR)"], rows: g.map((r) => [r.status, r.paymentMethod, r._count._all, aed(r._sum.total ?? 0)]) };
     }
     case "inventory": {
       const v = await prisma.productVariant.findMany({ include: { product: { select: { name: true, costPrice: true, price: true, status: true } } }, orderBy: { stock: "asc" } });
       return {
         title: "Inventory valuation (current)",
-        headers: ["SKU", "Product", "Size", "Colour", "Stock", "Low-stock at", "Cost value (AED)", "Retail value (AED)", "Status"],
+        headers: ["SKU", "Product", "Size", "Colour", "Stock", "Low-stock at", "Cost value (PKR)", "Retail value (PKR)", "Status"],
         rows: v.map((x) => [x.sku, x.product.name, x.size ?? "", x.color ?? "", x.stock, x.lowStockThreshold, aed((x.product.costPrice ?? 0) * x.stock), aed((x.priceOverride ?? x.product.price) * x.stock), x.product.status]),
       };
     }

@@ -5,8 +5,8 @@ import { Breadcrumbs } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/reveal";
 
 export const metadata = buildMetadata({
-  title: "Fashion Brands & Collections in the UAE",
-  description: "Explore women's fashion collections by label at MALAKAND THREADS, including Khaadi, Sapphire, Zellbury, Beechtree, Ethnic, Al Karam and more. Prices in AED with delivery across the UAE and worldwide.",
+  title: "Luxury Brands & Collections in Pakistan",
+  description: "Explore perfume, cosmetic and watch brands at ZULLORA. Prices in PKR with delivery across Pakistan and worldwide.",
   path: "/brands",
 });
 
@@ -18,7 +18,7 @@ export default async function BrandsPage() {
       <header className="mx-auto max-w-3xl py-12 text-center">
         <p className="eyebrow mb-3">Labels</p>
         <h1 className="text-4xl sm:text-5xl">Brand Collections</h1>
-        <p className="mt-4 text-[15px] text-muted">Browse our collections by label. MALAKAND THREADS is an independent retailer; brand names describe the products and do not imply an official partnership unless stated.</p>
+        <p className="mt-4 text-[15px] text-muted">Browse our collections by label. ZULLORA is an independent retailer; brand names describe the products and do not imply an official partnership unless stated.</p>
       </header>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
         {brands.map((b, i) => (

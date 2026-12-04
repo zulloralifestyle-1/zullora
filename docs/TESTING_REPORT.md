@@ -16,8 +16,8 @@ All results below were produced by actually running the commands shown. Nothing 
 | Lighthouse 12 (production build, local) | see below | ✅ Accessibility 100 · Best Practices 100 · SEO 100 |
 
 ## Unit tests (`tests/unit`)
-- **Pricing engine:** inclusive/exclusive VAT, free-delivery threshold (after discount), percentage cap, fixed discount ≤ subtotal, free-shipping coupon, minimum order, COD fee, empty cart, sale/variant price precedence, AED formatting.
-- **Validation:** UAE phone normalisation (5 valid / 4 invalid formats), checkout schema (terms, emirates, client totals stripped), product schema (AED→fils, sale < regular, ≥ 1 variant, unsafe URLs), coupons, honeypot, password policy, slugify, open-redirect protection.
+- **Pricing engine:** inclusive/exclusive VAT, free-delivery threshold (after discount), percentage cap, fixed discount ≤ subtotal, free-shipping coupon, minimum order, COD fee, empty cart, sale/variant price precedence, PKR formatting.
+- **Validation:** UAE phone normalisation (5 valid / 4 invalid formats), checkout schema (terms, emirates, client totals stripped), product schema (PKR→fils, sale < regular, ≥ 1 variant, unsafe URLs), coupons, honeypot, password policy, slugify, open-redirect protection.
 - **Security:** Markdown XSS escaping, javascript: links, CSV formula injection & round-trip, Argon2id hashing, constant-time compare, Stripe webhook signature (valid / forged / tampered / missing), RBAC role matrix, order status transitions, JSON-LD script break-out.
 - **SEO:** production URL enforcement (never localhost/staging), canonical/OG/robots metadata, description truncation, filtered listings noindex, paginated canonicals, Product/Offer/AggregateOffer JSON-LD, no AggregateRating without real reviews, breadcrumbs, robots.txt rules.
 - **Components (React Testing Library):** Price (sale + accessible "Was"), Breadcrumbs (aria-current, JSON-LD), Stars (accessible rating), EmptyState.
@@ -28,7 +28,7 @@ All results below were produced by actually running the commands shown. Nothing 
 - **Status workflow:** cancel restores stock exactly once and releases coupon, invalid transitions rejected, COD delivered → paid, shipment details.
 - **Online payments:** pending card orders cannot be processed, paid only with matching amount *and* currency, idempotent, failed/expired payment cancels and restocks.
 - **API routes (real handlers):** registration (httpOnly cookie, duplicate email, weak password), login + lockout, no account enumeration, unauthenticated admin → 401, customers cannot log in to admin, order manager → 403 on product create/settings/refund, product manager creates product (fils conversion, audit log, cost price never public), guest cart → checkout with client totals ignored, stock limit, validation errors, **cross-customer data isolation** (addresses, orders, access token not leaked), filtering/sorting/SKU search/draft hiding, invalid query params, Stripe webhook (signed → paid, duplicate ignored, unsigned rejected).
-- **SEO/content:** sitemap (production URLs only, drafts excluded), Merchant feed (demo excluded, AED prices), redirect chains collapse, slug change → 301, delete → 410.
+- **SEO/content:** sitemap (production URLs only, drafts excluded), Merchant feed (demo excluded, PKR prices), redirect chains collapse, slug change → 301, delete → 410.
 
 ## End-to-end tests (`tests/e2e`)
 Desktop: homepage (single H1, Organization/WebSite JSON-LD, no console errors), production canonicals + noindex on sorted listings, live search → results, filters update URL, **full COD purchase** (size required → bag drawer → checkout → server totals → confirmation → PDF invoice), registration → account → sign out → protected redirect, guest tracking mismatch, real 404s, robots/sitemap production URLs, security headers, CSRF block, admin redirect + noindex header, wrong admin password, **admin sign-in → dashboard → orders → product editor → settings**.

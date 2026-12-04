@@ -9,10 +9,10 @@ export const metadata = { title: "Coupon" };
 
 const fields: FieldDef[] = [
   { name: "code", label: "Promo code", type: "text", required: true, half: true, help: "Letters, numbers, - and _. Customers type this at checkout (capital letters are optional for them)." },
-  { name: "type", label: "Type", type: "select", half: true, options: [{ value: "PERCENTAGE", label: "Percentage off" }, { value: "FIXED", label: "Fixed amount off (AED)" }, { value: "FREE_SHIPPING", label: "Free delivery" }] },
-  { name: "value", label: "Value (% or AED)", type: "number", half: true },
-  { name: "maxDiscount", label: "Max discount (AED, % coupons)", type: "number", half: true },
-  { name: "minSubtotal", label: "Minimum order (AED)", type: "number", half: true },
+  { name: "type", label: "Type", type: "select", half: true, options: [{ value: "PERCENTAGE", label: "Percentage off" }, { value: "FIXED", label: "Fixed amount off (PKR)" }, { value: "FREE_SHIPPING", label: "Free delivery" }] },
+  { name: "value", label: "Value (% or PKR)", type: "number", half: true },
+  { name: "maxDiscount", label: "Max discount (PKR, % coupons)", type: "number", half: true },
+  { name: "minSubtotal", label: "Minimum order (PKR)", type: "number", half: true },
   { name: "usageLimit", label: "Total usage limit", type: "number", half: true },
   { name: "perCustomerLimit", label: "Uses per customer", type: "number", half: true },
   { name: "description", label: "Internal description", type: "text", half: true },
@@ -21,7 +21,7 @@ const fields: FieldDef[] = [
   { name: "isActive", label: "Active", type: "checkbox" },
 ];
 
-const dt = (d: Date | null | undefined) => (d ? new Date(d.getTime() + 4 * 3600_000).toISOString().slice(0, 16) : "");
+const dt = (d: Date | null | undefined) => (d ? new Date(d.getTime() + 5 * 3600_000).toISOString().slice(0, 16) : "");
 
 export default async function CouponEdit({ params }: { params: Promise<{ id: string }> }) {
   const admin = await pageAdmin(PERMISSIONS.COUPONS_WRITE);
@@ -32,7 +32,7 @@ export default async function CouponEdit({ params }: { params: Promise<{ id: str
   if (!isNew && !c) notFound();
   return (
     <div>
-      <PageHeader title={c ? `Promo code ${c.code}` : "New promo code"} description="Choose the discount and how long it is valid. Times are UAE time (GST, UTC+4)." back={{ href: "/admin/coupons", label: "Promo Codes" }} />
+      <PageHeader title={c ? `Promo code ${c.code}` : "New promo code"} description="Choose the discount and how long it is valid. Times are Pakistan time (PKT, UTC+5)." back={{ href: "/admin/coupons", label: "Promo Codes" }} />
       <Card>
         <ResourceForm
           fields={fields}

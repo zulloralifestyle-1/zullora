@@ -1,20 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { checkoutSchema, productInputSchema, zUaePhone, couponInputSchema, contactSchema, registerSchema } from "@/lib/validation";
+import { checkoutSchema, productInputSchema, zPkPhone, couponInputSchema, contactSchema, registerSchema } from "@/lib/validation";
 import { passwordProblems } from "@/lib/auth/crypto";
 import { safeRedirectPath, slugify } from "@/lib/utils";
 
-describe("UAE phone validation", () => {
+describe("Pakistan phone validation", () => {
   it.each([
-    ["0501234567", "+971501234567"],
-    ["+971 50 123 4567", "+971501234567"],
-    ["00971501234567", "+971501234567"],
-    ["971551234567", "+971551234567"],
-    ["042345678", "+97142345678"],
+    ["03001234567", "+923001234567"],
+    ["+923001234567", "+923001234567"],
+    ["00923001234567", "+923001234567"],
+    ["923001234567", "+923001234567"],
+    ["04234567890", "+924234567890"],
   ])("normalises %s", (input, expected) => {
-    expect(zUaePhone.parse(input)).toBe(expected);
+    expect(zPkPhone.parse(input)).toBe(expected);
   });
-  it.each(["12345", "+44 7700 900123", "05012", "abc"])("rejects %s", (bad) => {
-    expect(zUaePhone.safeParse(bad).success).toBe(false);
+  it.each(["12345", "+44 7700 900123", "03012", "abc"])("rejects %s", (bad) => {
+    expect(zPkPhone.safeParse(bad).success).toBe(false);
   });
 });
 
@@ -22,8 +22,8 @@ describe("checkout schema", () => {
   const valid = {
     email: "A@Example.com",
     fullName: "Aisha Khan",
-    phone: "0501234567",
-    emirate: "SHARJAH",
+    phone: "03001234567",
+    emirate: "ISLAMABAD",
     city: "Sharjah",
     area: "Al Nahda",
     street: "Street 5",
@@ -31,10 +31,10 @@ describe("checkout schema", () => {
     paymentMethod: "COD",
     acceptTerms: true,
   };
-  it("accepts a complete UAE address and lower-cases the email", () => {
+  it("accepts a complete Pakistan address and lower-cases the email", () => {
     const r = checkoutSchema.parse(valid);
     expect(r.email).toBe("a@example.com");
-    expect(r.phone).toBe("+971501234567");
+    expect(r.phone).toBe("+923001234567");
   });
   it("requires accepting the terms", () => {
     expect(checkoutSchema.safeParse({ ...valid, acceptTerms: false }).success).toBe(false);
@@ -50,7 +50,7 @@ describe("checkout schema", () => {
 
 describe("product schema", () => {
   const p = { name: "Dress", sku: "D1", regularPrice: 199, variants: [{ sku: "D1-S", stock: 3 }] };
-  it("converts AED to fils", () => {
+  it("converts PKR to fils", () => {
     expect(productInputSchema.parse(p).regularPrice).toBe(19900);
   });
   it("rejects sale price above the regular price", () => {

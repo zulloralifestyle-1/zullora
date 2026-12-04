@@ -34,7 +34,7 @@ Add staff in **Staff & roles → Add staff member** with a temporary password; t
 
 ## Products
 
-- **Products → Add product**: name, SKU, prices in AED (sale price must be lower than regular; cost price is private), Markdown description, images (upload JPEG/PNG/WebP up to 8 MB — converted to optimised WebP, first image is the main image, write descriptive alt text), categories, brand, flags (Featured, Best seller, New arrival, Trending).
+- **Products → Add product**: name, SKU, prices in PKR (sale price must be lower than regular; cost price is private), Markdown description, images (upload JPEG/PNG/WebP up to 8 MB — converted to optimised WebP, first image is the main image, write descriptive alt text), categories, brand, flags (Featured, Best seller, New arrival, Trending).
 - **Variants & stock:** use *Generate* to create every size × colour combination with starting stock, or add variants manually. Each variant has its own SKU and stock.
 - **Demo product** flag: tick only for placeholder items. Demo products show a "Demo product" label and are excluded from Google Merchant Center.
 - **SEO** box shows a live Google preview. Changing the URL slug automatically creates a 301 redirect.
@@ -51,7 +51,7 @@ Categories can be nested one level (e.g. Women's Dresses → Abayas & Kaftans). 
 
 ## Coupons
 
-Types: percentage (with optional max discount), fixed AED amount, free delivery. Options: minimum order, total usage limit, uses per customer, start/end (UAE time), active. Example coupon `WELCOME10` is seeded **inactive**.
+Types: percentage (with optional max discount), fixed PKR amount, free delivery. Options: minimum order, total usage limit, uses per customer, start/end (UAE time), active. Example coupon `WELCOME10` is seeded **inactive**.
 
 ## Homepage & content
 

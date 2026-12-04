@@ -14,10 +14,10 @@ export type SiteSettings = {
   whatsappWelcomeMessage: string;
   businessAddress: string; // must be confirmed by the owner — empty hides it
   businessHours: string;
-  currency: "AED";
+  currency: "PKR";
   vatRatePercent: number;
   vatInclusive: boolean;
-  trn: string; // UAE Tax Registration Number — only display once confirmed
+  trn: string; // NTN / STRN — only display once confirmed
   defaultShippingFee: number; // fils
   freeShippingThreshold: number; // fils, 0 = disabled
   codEnabled: boolean;
@@ -42,36 +42,36 @@ export type SiteSettings = {
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   brandName: BRAND_NAME,
-  tagline: "Premium Women's Fashion in the UAE",
+  tagline: "Luxury Lifestyle · Perfumes, Cosmetics, Gifts & Watches",
   logoUrl: "/brand/logo-black.webp",
   siteDomain: PRODUCTION_URL,
   contactEmail: CONTACT_EMAIL,
   contactPhone: CONTACT_PHONE,
   whatsappNumber: WHATSAPP_NUMBER,
   whatsappChannelUrl: "",
-  whatsappWelcomeMessage: "Hello MALAKAND THREADS, I would like some help with my shopping.",
+  whatsappWelcomeMessage: "Assalam o Alaikum ZULLORA, I would like some help with my shopping.",
   businessAddress: "",
   businessHours: "",
-  currency: "AED",
-  vatRatePercent: 5,
-  vatInclusive: true,
+  currency: "PKR",
+  vatRatePercent: 0,
+  vatInclusive: false,
   trn: "",
-  defaultShippingFee: 1700,
-  freeShippingThreshold: 0,
+  defaultShippingFee: 25000,
+  freeShippingThreshold: 500000,
   codEnabled: true,
   codFee: 0,
   codMaxOrder: 0,
   stripeEnabled: true,
-  announcement: "Delivery charges 17 dirham across UAE (charges may vary according to your location) · Worldwide delivery available · Cash on Delivery available in the UAE",
+  announcement: "Delivery charges Rs. 250 across Pakistan (charges may vary according to your location) · Worldwide delivery available · Cash on Delivery available across Pakistan",
   announcementEnabled: true,
-  social: { instagram: "https://www.instagram.com/malakandthreadsuae", facebook: "https://www.facebook.com/share/1JXZEFZCpf/", tiktok: "https://www.tiktok.com/@malakandthreadsuae", youtube: "", pinterest: "" },
+  social: { instagram: "https://www.instagram.com/zullora.pk", facebook: "https://www.facebook.com/share/1JXZEFZCpf/", tiktok: "https://www.tiktok.com/@zullora.pk", youtube: "", pinterest: "" },
   seo: {
-    defaultTitle: "MALAKAND THREADS | Premium Women's Fashion Online in the UAE",
-    titleTemplate: "%s | MALAKAND THREADS",
+    defaultTitle: "ZULLORA | Luxury Perfumes, Cosmetics, Gifts & Watches in Pakistan",
+    titleTemplate: "%s | ZULLORA",
     defaultDescription:
-      "Shop women's dresses, premium shawls and fashion bags online in the UAE. Curated collections, prices in AED, Cash on Delivery and AED 17 delivery across the UAE, plus worldwide delivery.",
+      "Shop authentic perfumes, cosmetics, gift sets and watches online in Pakistan. Luxury lifestyle curated by ZULLORA — prices in PKR, Cash on Delivery and nationwide delivery.",
     ogImage: "/brand/og-image.jpg",
-    keywords: "women's dresses UAE, shawls UAE, fashion bags UAE, women's fashion online UAE",
+    keywords: "perfumes Pakistan, cosmetics Pakistan, gifts Pakistan, watches Pakistan, luxury lifestyle Pakistan",
   },
   analytics: {
     ga4Id: "",

@@ -16,7 +16,7 @@ export function stripeConfigured() {
 
 export function stripe(): Stripe {
   if (!process.env.STRIPE_SECRET_KEY) throw new Error("STRIPE_SECRET_KEY is not configured");
-  client ??= new Stripe(process.env.STRIPE_SECRET_KEY, { appInfo: { name: "MALAKAND THREADS" } });
+  client ??= new Stripe(process.env.STRIPE_SECRET_KEY, { appInfo: { name: "ZULLORA" } });
   return client;
 }
 
@@ -32,14 +32,14 @@ export async function createCheckoutSession(order: {
     mode: "payment",
     client_reference_id: order.id,
     customer_email: order.email || undefined,
-    currency: "aed",
+    currency: "pkr",
     line_items: [
       {
         quantity: 1,
         price_data: {
-          currency: "aed",
-          unit_amount: order.total, // fils — AED has 2 decimal places in Stripe
-          product_data: { name: `MALAKAND THREADS order ${order.orderNumber}` },
+          currency: "pkr",
+          unit_amount: order.total, // fils — PKR has 2 decimal places in Stripe
+          product_data: { name: `ZULLORA order ${order.orderNumber}` },
         },
       },
     ],
@@ -58,6 +58,12 @@ export function verifyWebhook(rawBody: string, signature: string | null): Stripe
   return stripe().webhooks.constructEvent(rawBody, signature, secret);
 }
 
-export async function refundPaymentIntent(paymentIntentId: string, amount?: number) {
-  return stripe().refunds.create({ payment_intent: paymentIntentId, ...(amount ? { amount } : {}) });
+/** With an idempotency key, Stripe returns the SAME refund for a repeated call instead of refunding twice. */
+export async function refundPaymentIntent(paymentIntentId: string, amount?: number, idempotencyKey?: string) {
+  return stripe().refunds.create({ payment_intent: paymentIntentId, ...(amount ? { amount } : {}) }, idempotencyKey ? { idempotencyKey } : undefined);
+}
+
+/** Live state of a refund. A repeated create call returns the SAVED first answer, so this is the only way to see a later status. */
+export async function retrieveRefund(refundId: string) {
+  return stripe().refunds.retrieve(refundId);
 }

@@ -12,7 +12,7 @@ import { BrandName } from "@/components/store/brand-name";
 /** Compact trust strip directly under the hero — answers "can I trust / how do I pay" instantly. */
 export function TrustStrip({ freeThreshold, returnsDays, cod }: { freeThreshold: number; returnsDays: number; cod: boolean }) {
   const items = [
-    { Icon: Truck, title: freeThreshold > 0 ? `Free delivery over ${formatAED(freeThreshold).replace(".00", "")}` : "UAE & worldwide delivery", text: "AED 17 across the UAE · international fee confirmed after ordering. Charges may vary according to your location" },
+    { Icon: Truck, title: freeThreshold > 0 ? `Free delivery over ${formatAED(freeThreshold).replace(".00", "")}` : "Pakistan & worldwide delivery", text: "Rs. 250 across Pakistan · international fee confirmed after ordering. Charges may vary according to your location" },
     { Icon: Banknote, title: cod ? "Cash on Delivery" : "Secure payment", text: "Or pay by card" },
     { Icon: RotateCcw, title: `${returnsDays}-day returns`, text: "Simple & hassle-free" },
     { Icon: MessageCircle, title: "WhatsApp styling help", text: "Real people, quick replies" },
@@ -93,7 +93,7 @@ export function ShopByPrice({ title }: { title: string }) {
             >
               <span className={cn("text-[11px] font-semibold uppercase tracking-[0.24em]", i === 3 ? "text-gold" : "text-muted")}>{t.label}</span>
               <span className="mt-1 font-serif text-3xl sm:text-4xl">
-                AED {t.amount}
+                PKR {t.amount}
                 {t.plus ? "+" : ""}
               </span>
               <span className={cn("mt-2 inline-flex items-center gap-1 text-[12px] font-medium opacity-70 transition group-hover:gap-2 group-hover:opacity-100")}>

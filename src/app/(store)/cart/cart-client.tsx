@@ -18,7 +18,7 @@ export function CartPageClient() {
       </div>
     );
   if (!cart.lines.length)
-    return <EmptyState icon={<ShoppingBag className="h-10 w-10" />} title="Your bag is empty" text="Discover our latest dresses, shawls and bags." action={{ href: "/shop", label: "Start shopping" }} />;
+    return <EmptyState icon={<ShoppingBag className="h-10 w-10" />} title="Your bag is empty" text="Discover our latest perfumes, cosmetics, gifts and watches." action={{ href: "/shop", label: "Start shopping" }} />;
 
   return (
     <div className="container-luxe pb-24 pt-10">
@@ -41,12 +41,12 @@ export function CartPageClient() {
           <div className="mt-4">
             <TotalsTable cart={cart} showShipping={false} />
           </div>
-          <p className="mt-2 text-[12px] text-muted">{deliveryNote(settings.deliveryFee)}. The exact fee for your emirate is shown at checkout.</p>
+          <p className="mt-2 text-[12px] text-muted">{deliveryNote(settings.deliveryFee)}. The exact fee for your province is shown at checkout.</p>
           {cart.hasProblems && <p className="mt-4 text-[13px] text-danger" role="alert">Some items are unavailable. Please update your bag to continue.</p>}
           <Link href="/checkout" className={`btn-primary mt-6 w-full ${cart.hasProblems ? "pointer-events-none opacity-50" : ""}`} aria-disabled={cart.hasProblems}>
             <Lock className="h-4 w-4" aria-hidden /> Secure checkout
           </Link>
-          <p className="mt-4 text-center text-[12px] text-muted">Cash on Delivery · Card payments · Prices in AED</p>
+          <p className="mt-4 text-center text-[12px] text-muted">Cash on Delivery · Card payments · Prices in PKR</p>
         </aside>
       </div>
     </div>

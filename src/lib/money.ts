@@ -1,4 +1,4 @@
-/** All money is stored as integer fils (1 AED = 100 fils). */
+/** All money is stored as integer fils (1 PKR = 100 paisa; the legacy "fils" naming in the code means paisa). */
 
 export function aedToFils(aed: number | string): number {
   const n = typeof aed === "string" ? Number(aed) : aed;
@@ -10,14 +10,13 @@ export function filsToAed(fils: number): number {
   return fils / 100;
 }
 
-const formatter = new Intl.NumberFormat("en-AE", {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
+const whole = new Intl.NumberFormat("en-PK", { maximumFractionDigits: 0 });
+const fractional = new Intl.NumberFormat("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-/** "AED 1,250.00" */
+/** "Rs. 12,500" (paisa shown only when the amount has them). Name kept from the original codebase. */
 export function formatAED(fils: number): string {
-  return `AED ${formatter.format(fils / 100)}`;
+  const v = fils / 100;
+  return `Rs. ${Number.isInteger(v) ? whole.format(v) : fractional.format(v)}`;
 }
 
 /** Plain decimal string for feeds / schema.org: "1250.00" */

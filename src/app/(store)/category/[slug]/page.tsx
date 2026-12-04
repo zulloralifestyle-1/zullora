@@ -22,8 +22,8 @@ export async function generateMetadata({ params, searchParams }: Props) {
   const c = await getCategory(slug);
   if (!c) notFound();
   return listingMetadata({
-    title: c.seoTitle || `${c.name} Online in the UAE`,
-    description: c.seoDescription || c.description || `Shop ${c.name} online at MALAKAND THREADS. Prices in AED, Cash on Delivery in the UAE and worldwide delivery.`,
+    title: c.seoTitle || `${c.name} Online in Pakistan`,
+    description: c.seoDescription || c.description || `Shop ${c.name} online at ZULLORA. Prices in PKR, Cash on Delivery in Pakistan and worldwide delivery.`,
     path: `/category/${c.slug}`,
     sp: await searchParams,
     image: c.image,

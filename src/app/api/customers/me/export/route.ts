@@ -36,7 +36,7 @@ export const GET = handler(async () => {
       wishlist: { select: { items: { select: { product: { select: { name: true } } } } } },
     },
   });
-  return new Response(JSON.stringify({ exportedAt: new Date().toISOString(), note: "Money values are in fils (1 AED = 100 fils).", data }, null, 2), {
-    headers: { "Content-Type": "application/json", "Content-Disposition": 'attachment; filename="malakand-threads-my-data.json"', "Cache-Control": "no-store" },
+  return new Response(JSON.stringify({ exportedAt: new Date().toISOString(), note: "Money values are in fils (1 PKR = 100 fils).", data }, null, 2), {
+    headers: { "Content-Type": "application/json", "Content-Disposition": 'attachment; filename="zullora-my-data.json"', "Cache-Control": "no-store" },
   });
 });

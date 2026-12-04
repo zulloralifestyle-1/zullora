@@ -13,7 +13,7 @@ test("homepage renders hero, sections and structured data without errors", async
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await page.goto("/");
-  await expect(page).toHaveTitle(/MALAKAND THREADS/);
+  await expect(page).toHaveTitle(/ZULLORA/);
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.getByRole("link", { name: "Shop Now", exact: true })).toBeVisible();
   const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
@@ -24,7 +24,7 @@ test("homepage renders hero, sections and structured data without errors", async
 
 test("canonical URLs always use the production domain", async ({ page }) => {
   await page.goto("/category/shawls");
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://malakandthreadsuae.com/category/shawls");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://zullora.pk/category/shawls");
   await page.goto("/category/shawls?sort=price_asc");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 });
@@ -67,22 +67,22 @@ test("full COD purchase: product → bag → checkout → confirmation", async (
   await expect(page).toHaveURL(/\/checkout/);
   const main = page.getByRole("main");
   await main.getByRole("textbox", { name: "Email", exact: true }).fill("e2e-buyer@example.test");
-  await page.getByLabel(/UAE mobile number/).fill("050 123 4567");
+  await page.getByLabel(/Pakistan mobile number/).fill("03001234567");
   await page.getByLabel("Full name").fill("E2E Buyer");
-  await page.getByLabel(/^Emirate/).selectOption("ABU_DHABI");
+  await page.getByLabel(/^Emirate/).selectOption("SINDH");
   await page.getByLabel(/^City/).fill("Abu Dhabi");
   await page.getByLabel(/Area \/ community/).fill("Al Reem Island");
   await page.getByLabel(/^Street/).fill("Najmat Street");
   await page.getByLabel(/Building \/ villa/).fill("Tower 4");
   await expect(page.getByRole("complementary", { name: "Order summary" }).getByText("Delivery", { exact: true })).toBeVisible();
-  // totals are server-computed: 429 AED > free threshold → free delivery
+  // totals are server-computed: 429 PKR > free threshold → free delivery
   await expect(page.getByRole("complementary", { name: "Order summary" })).toContainText("Free");
   await page.getByRole("checkbox", { name: /I agree/ }).check();
   await page.getByRole("button", { name: /place order/i }).click();
 
   await expect(page).toHaveURL(/\/order\/MT-/, { timeout: 30_000 });
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Thank you for your order");
-  await expect(page.getByText(/Please keep AED 429\.00 ready/)).toBeVisible();
+  await expect(page.getByText(/Please keep PKR 429\.00 ready/)).toBeVisible();
   // invoice is available
   const invoiceHref = await page.getByRole("link", { name: /download invoice/i }).getAttribute("href");
   const pdf = await page.request.get(invoiceHref!);
@@ -120,9 +120,9 @@ test("unknown pages return a real 404", async ({ request }) => {
 test("robots.txt and sitemap.xml are served with production URLs", async ({ request }) => {
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Disallow: /admin");
-  expect(robots).toContain("Sitemap: https://malakandthreadsuae.com/sitemap.xml");
+  expect(robots).toContain("Sitemap: https://zullora.pk/sitemap.xml");
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).toContain("<loc>https://malakandthreadsuae.com/product/");
+  expect(sitemap).toContain("<loc>https://zullora.pk/product/");
   expect(sitemap).not.toContain("localhost");
 });
 

@@ -10,8 +10,8 @@ import { ContactForm } from "./contact-form";
 export async function generateMetadata() {
   const page = await getPage("contact");
   return buildMetadata({
-    title: page?.seoTitle || "Contact MALAKAND THREADS – WhatsApp, Phone & Email",
-    description: page?.seoDescription || "Contact MALAKAND THREADS in the UAE by WhatsApp, phone or email for help with orders, sizing and styling.",
+    title: page?.seoTitle || "Contact ZULLORA – WhatsApp, Phone & Email",
+    description: page?.seoDescription || "Contact ZULLORA in Pakistan by WhatsApp, phone or email for help with orders, sizing and styling.",
     path: "/contact",
   });
 }
@@ -75,7 +75,7 @@ export default async function ContactPage() {
         </div>
         <ContactForm />
       </div>
-      <JsonLd data={{ ...webPageLd("Contact MALAKAND THREADS", "/contact", "Contact details for MALAKAND THREADS"), "@type": "ContactPage" }} />
+      <JsonLd data={{ ...webPageLd("Contact ZULLORA", "/contact", "Contact details for ZULLORA"), "@type": "ContactPage" }} />
     </div>
   );
 }

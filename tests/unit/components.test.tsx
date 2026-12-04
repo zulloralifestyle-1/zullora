@@ -11,13 +11,13 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push, back }), usePathna
 afterEach(cleanup);
 
 describe("Price", () => {
-  it("shows the AED price", () => {
+  it("shows the PKR price", () => {
     render(<Price price={19900} />);
-    expect(screen.getByText("AED 199.00")).toBeTruthy();
+    expect(screen.getByText("Rs. 199")).toBeTruthy();
   });
   it("shows the original price struck through with an accessible label when on sale", () => {
     const { container } = render(<Price price={15000} regular={20000} size="lg" />);
-    expect(screen.getByText("AED 150.00")).toBeTruthy();
+    expect(screen.getByText("Rs. 150")).toBeTruthy();
     expect(container.querySelector(".line-through")?.textContent).toContain("Was");
     expect(screen.getByText("Save 25%")).toBeTruthy();
   });

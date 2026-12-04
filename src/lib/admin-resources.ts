@@ -54,7 +54,7 @@ export const couponsCrud = crud({
   entity: "coupon",
   permission: PERMISSIONS.COUPONS_WRITE,
   schema: couponInputSchema,
-  // FIXED coupons are entered in AED → stored as fils; PERCENTAGE stored as whole percent.
+  // FIXED coupons are entered in PKR → stored as fils; PERCENTAGE stored as whole percent.
   prepare: (d) => ({ ...d, value: d.type === "FIXED" ? Math.round(d.value * 100) : Math.round(d.value) }),
 });
 

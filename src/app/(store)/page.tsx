@@ -20,6 +20,7 @@ import { CustomerFeedback, Hero, ProductTabs, SeasonIndex, VideoStory } from "@/
 import { CategorySpotlight, ShopByPrice, TrustStrip } from "@/components/store/home-editorial";
 import { BrandWall } from "@/components/store/brand-wall";
 import { BrandHero } from "@/components/store/brand-hero";
+import { MarqueeBand } from "@/components/store/home-extra";
 import { FaqSection } from "@/components/store/faq-section";
 import { getFeedbackStats, getPublishedFeedback } from "@/lib/services/feedback";
 
@@ -31,13 +32,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const FALLBACK_HERO: HeroData = {
-  eyebrow: "The Embroidered Edit · UAE",
-  title: "Elegance, Woven for the Emirates",
-  subtitle: "Designer dresses, premium shawls and statement bags — delivered across all seven emirates.",
-  imageUrl: "/images/hero-embroidered.webp",
+  eyebrow: "Luxury Lifestyle · Pakistan",
+  title: "Scent of Luxury, Crafted for Pakistan",
+  subtitle: "Signature perfumes, radiant cosmetics, thoughtful gifts and timeless watches — delivered across Pakistan with Cash on Delivery.",
+  imageUrl: "/images/hero-zullora.jpg",
   mobileImageUrl: null,
-  videoUrl: "/videos/hero-embroidered.mp4",
-  imageAlt: "Model in an embroidered teal outfit with traditional gold jewellery",
+  videoUrl: "/videos/hero-zullora.webm",
+  imageAlt: "ZULLORA lotus emblem in gold and black",
   ctaLabel: "Shop Now",
   ctaHref: "/shop",
   cta2Label: "Explore Collections",
@@ -59,7 +60,7 @@ export default async function HomePage() {
         case "hero": {
           // Brand showcase slider when brands are ticked "Show in homepage hero"; otherwise the video hero.
           const slides = await getHeroBrands();
-          return slides.length ? <BrandHero key={s.key} slides={slides} /> : <Hero key={s.key} hero={hero} />;
+          return slides.length ? <BrandHero key={s.key} slides={slides} /> : <div key={s.key}><Hero hero={hero} /><MarqueeBand /></div>;
         }
         case "categories": {
           const slugs = cfg.slugs ?? [];
@@ -154,7 +155,7 @@ export default async function HomePage() {
             })
             .filter((f) => f.question && f.answerHtml)
             .slice(0, cfg.limit ?? 6);
-          return <FaqSection key={s.key} title={s.title} subtitle={s.subtitle} items={items} whatsappUrl={settings.whatsappNumber ? whatsappLink(settings.whatsappNumber, "Hi! I have a question about MALAKAND THREADS.") : undefined} />;
+          return <FaqSection key={s.key} title={s.title} subtitle={s.subtitle} items={items} whatsappUrl={settings.whatsappNumber ? whatsappLink(settings.whatsappNumber, "Hi! I have a question about ZULLORA.") : undefined} />;
         }
         default:
           return null;

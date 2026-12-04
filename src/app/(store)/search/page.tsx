@@ -6,7 +6,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 80) : "";
   // Internal search result pages are never indexed.
-  return buildMetadata({ title: q ? `Search results for “${q}”` : "Search", description: "Search the MALAKAND THREADS collection.", path: "/search", noindex: true });
+  return buildMetadata({ title: q ? `Search results for “${q}”` : "Search", description: "Search the ZULLORA collection.", path: "/search", noindex: true });
 }
 
 export default async function SearchPage({ searchParams }: { searchParams: SearchParams }) {
@@ -18,7 +18,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
       sp={sp}
       eyebrow="Search"
       title={q ? `Results for “${q}”` : "Search our collection"}
-      description={q ? undefined : "Use the search icon above to find dresses, shawls, bags, brands or a SKU."}
+      description={q ? undefined : "Use the search icon above to find perfumes, cosmetics, gifts, watches, brands or a SKU."}
       breadcrumbs={[{ name: "Search", path: "/search" }]}
       emptyText={`We couldn't find anything for “${q}”. Check the spelling, try a more general word, or message us on WhatsApp — we'll help you find it.`}
     />

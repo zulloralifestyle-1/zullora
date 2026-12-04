@@ -3,7 +3,7 @@ import { prisma } from "@/lib/db";
 import { checkoutSchema } from "@/lib/validation";
 import { getCustomer } from "@/lib/auth/session";
 import { clearCart, getCartItems } from "@/lib/services/cart";
-import { createOrder, markOnlinePaymentFailed, sendOrderPlacedEmails } from "@/lib/services/orders";
+import { createOrder, markOnlinePaymentFailed } from "@/lib/services/orders";
 import { createCheckoutSession, stripeConfigured } from "@/lib/payments/stripe";
 import { getSettings } from "@/lib/settings";
 import { absoluteUrl } from "@/lib/utils";
@@ -30,7 +30,6 @@ export const POST = handler(async (req) => {
 
   // Cash on Delivery and international (pay after confirmation) orders need no online payment step.
   if (input.paymentMethod !== "STRIPE") {
-    await sendOrderPlacedEmails(order.id);
     return ok({ orderNumber: order.orderNumber, accessToken: order.accessToken, redirectUrl: orderUrl }, { status: 201 });
   }
 

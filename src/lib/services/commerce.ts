@@ -149,7 +149,7 @@ export async function buildQuote(opts: {
   items: { variantId: string; quantity: number }[];
   couponCode?: string | null;
   emirate?: EmirateValue | null;
-  /** ISO country code; anything other than the UAE is an international order. */
+  /** ISO country code; anything other than Pakistan is an international order. */
   country?: string | null;
   paymentMethod?: "COD" | "STRIPE" | "INVOICE";
   email?: string | null;

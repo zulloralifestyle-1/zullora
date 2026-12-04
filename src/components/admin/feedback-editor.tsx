@@ -113,7 +113,7 @@ export function FeedbackEditor({ id, initial, createdAt, email }: { id?: string;
         <Card title="1 · Type of feedback">
           {isCustomer ? (
             <p className="text-[13.5px]">
-              <strong>Website review</strong> — written by the customer{createdAt ? ` on ${new Date(createdAt).toLocaleString("en-AE", { timeZone: "Asia/Dubai" })}` : ""}.
+              <strong>Website review</strong> — written by the customer{createdAt ? ` on ${new Date(createdAt).toLocaleString("en-PK", { timeZone: "Asia/Karachi" })}` : ""}.
               {email && (
                 <>
                   {" "}Email (private, never shown): <a href={`mailto:${email}`} className="underline">{email}</a>.

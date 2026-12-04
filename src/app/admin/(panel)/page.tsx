@@ -51,7 +51,7 @@ export default async function Dashboard() {
   const setup: string[] = [];
   if (process.env.NODE_ENV === "production" && !path.isAbsolute(process.env.UPLOAD_DIR || ""))
     setup.push("UPLOAD_DIR is not an absolute folder outside the app — uploaded product photos may disappear on the next deploy (see HOSTINGER_DEPLOYMENT.md).");
-  if (!emailConfigured()) setup.push("Email (SMTP) is not configured — order emails are only logged, not sent (see EMAIL_DEPLOYMENT.md).");
+  if (!emailConfigured()) setup.push("Email (SMTP) is not configured — account verification and password-reset emails will only be logged.");
   if (!stripeConfigured()) setup.push("Stripe is not configured — online card payment is hidden at checkout.");
   if (demoCount > 0) setup.push(`${demoCount} demonstration products are live — replace them with real products before launch.`);
   if (!settings.analytics.ga4Id && !settings.analytics.gtmId) setup.push("Google Analytics / Tag Manager ID is not set (Settings → Analytics).");

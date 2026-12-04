@@ -30,8 +30,8 @@ export function ProductCard({ product, priority = false, sizes = "(max-width: 64
   };
 
   return (
-    <article className="group relative flex flex-col">
-      <div className="relative aspect-[3/4] overflow-hidden bg-sand">
+    <article className="group relative flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1">
+      <div className="relative aspect-[3/4] overflow-hidden bg-sand ring-1 ring-gold/20 transition-shadow duration-500 group-hover:shadow-[0_24px_40px_-24px_rgba(0,0,0,0.55)] group-hover:ring-gold/60">
         <Link href={`/product/${product.slug}`} aria-label={product.name} className="absolute inset-0 block">
           {product.image ? (
             <>
@@ -46,7 +46,7 @@ export function ProductCard({ product, priority = false, sizes = "(max-width: 64
               {product.hoverImage && <Image src={product.hoverImage.url} alt="" fill sizes={sizes} className="object-cover opacity-0 transition-opacity duration-700 group-hover:opacity-100" />}
             </>
           ) : (
-            <span className="flex h-full items-center justify-center font-serif text-muted">MALAKAND THREADS</span>
+            <span className="flex h-full items-center justify-center font-serif text-muted">ZULLORA</span>
           )}
         </Link>
 
@@ -86,7 +86,7 @@ export function ProductCard({ product, priority = false, sizes = "(max-width: 64
 
       <div className="flex flex-1 flex-col pt-3">
         {product.brand && <p className="text-[12px] text-muted">{product.brand}</p>}
-        <Heading className="mt-0.5 line-clamp-2 font-sans text-[14px] leading-snug">
+        <Heading className="mt-1 line-clamp-2 font-serif text-[17px] leading-snug">
           <Link href={`/product/${product.slug}`} className="hover:underline hover:underline-offset-2">
             {product.name}
           </Link>

@@ -1,6 +1,6 @@
 /**
- * Initial CMS content. Every legal/policy page is flagged `needsReview: true`:
- * the business owner (ideally with a UAE legal adviser) must confirm it before launch.
+ * Initial CMS content for ZULLORA. Every legal/policy page is flagged `needsReview: true`:
+ * the business owner (ideally with a Pakistan legal adviser) must confirm it before launch.
  * Text in [square brackets] marks information only the business can supply.
  */
 
@@ -15,319 +15,198 @@ export const PAGES: {
 }[] = [
   {
     slug: "about",
-    title: "About MALAKAND THREADS",
-    seoTitle: "About Us – Premium Women's Fashion in the UAE",
+    title: "About ZULLORA",
+    seoTitle: "About Us – Luxury Lifestyle Store in Pakistan",
     seoDescription:
-      "MALAKAND THREADS is a women-owned UAE fashion brand, founded in 2025, offering curated women's dresses, shawls and fashion bags with Cash on Delivery across all seven emirates.",
+      "ZULLORA is a luxury lifestyle store in Pakistan offering perfumes, cosmetics, gifts and watches with Cash on Delivery and nationwide delivery.",
     needsReview: true,
     showInFooter: true,
-    content: `MALAKAND THREADS is an online fashion boutique serving customers across the United Arab Emirates. We bring together elegant women's dresses, soft premium shawls and everyday-to-evening fashion bags in one considered collection.
+    content: `ZULLORA is a luxury lifestyle destination for Pakistan. We bring together fine perfumes, cosmetics, thoughtful gifts and timeless watches in one place — chosen with care, priced in PKR and delivered to your door.
 
 ## Our story
 
-Founded in the UAE in 2025, MALAKAND THREADS is a solely women-owned brand for women customers — created to fulfil their daily clothing needs according to their own fashion and style.
+Our emblem is the lotus: a symbol of grace, purity and quiet confidence. ZULLORA was created to make everyday luxury feel personal — the fragrance you are remembered by, the gift that says it perfectly, the watch you wear for years.
 
 ## What we stand for
 
-- **Curated, not crowded.** Every piece is selected for its fabric, finish and wearability in the UAE climate and lifestyle.
-- **Honest information.** We describe materials, sizes and colours as accurately as we can, and we will always tell you when an item is a limited or "random" (surprise style) piece.
-- **Convenient shopping.** Prices are shown in AED, Cash on Delivery is available, and our team is reachable on WhatsApp for styling and sizing help.
+- **Authenticity** — products are sourced with care and described honestly.
+- **Service** — real people on WhatsApp, quick replies and simple returns.
+- **Convenience** — Cash on Delivery and delivery across Pakistan.
 
-## Shop with confidence
-
-Have a question before you order? Message us on WhatsApp at +971 55 991 2484 or email contact@malakandthreadsuae.com and a member of our team will help you choose.
-
-## A note on brands
-
-Some collections on our website are organised by the label of the garment (for example Khaadi, Sapphire or Beechtree style collections). MALAKAND THREADS is an independent retailer. Unless a product page clearly states otherwise, we are not an official partner, distributor or authorised reseller of these brands, and brand names are used only to describe the products.`,
+[Business owner: add the founding year, team story and business registration details here.]`,
   },
   {
     slug: "privacy-policy",
     title: "Privacy Policy",
     seoTitle: "Privacy Policy",
-    seoDescription: "How MALAKAND THREADS collects, uses and protects your personal data when you shop with us in the UAE.",
+    seoDescription: "How ZULLORA collects, uses and protects your personal data.",
     needsReview: true,
     showInFooter: true,
-    content: `_Last updated: [date to be confirmed before launch]_
+    content: `This policy explains how ZULLORA ("we", "us") handles your personal data when you use our website and place orders.
 
-This policy explains how MALAKAND THREADS ("we", "us") collects and uses personal data when you visit our website or place an order. We aim to handle personal data in line with the UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data (PDPL) and other applicable UAE laws.
+## What we collect
 
-## Information we collect
+Your name, phone number, email address and delivery address when you order or create an account; order history; and basic technical data (such as cookies) to keep the site working. With your permission we also use analytics cookies.
 
-- **Account and order details:** name, email address, phone number, delivery address, order history.
-- **Payment information:** online card payments are processed by our payment provider (Stripe). We do not see or store your full card number.
-- **Technical data:** IP address, browser type and pages visited, used for security, fraud prevention and (only with your consent) analytics.
-- **Communications:** messages you send us by email, WhatsApp or the contact form.
+## How we use it
 
-## How we use your information
-
-- To process, deliver and support your orders, including sharing your name, phone and address with our delivery partner.
-- To send order confirmations, delivery updates and account emails (such as password resets).
-- To send marketing emails **only** if you subscribe; you can unsubscribe at any time.
-- To protect our customers and our store from fraud and misuse.
-- To meet legal, tax and accounting obligations.
+To process and deliver orders, send order updates, provide support, prevent fraud and — only if you opt in — send offers.
 
 ## Sharing
 
-We share personal data only with service providers who help us run the store (hosting, email delivery, payment processing, couriers, analytics when consented) and where required by law. We do not sell your personal data.
-
-## Retention
-
-Order and invoice records are kept for as long as required by UAE tax and commercial record-keeping rules. Other data is kept only as long as needed for the purposes above.
+We share only what is needed with delivery partners and payment providers. We do not sell your data.
 
 ## Your rights
 
-You can ask to access, correct or delete your personal data, or to object to marketing. Signed-in customers can download their data and request account deletion from **My Account → Privacy**. You can also email contact@malakandthreadsuae.com.
+You can view, download or ask us to delete your data from **My Account → Profile & Privacy**, or by contacting us. Some order records must be kept for tax and legal purposes.
 
-## Cookies
-
-See our [Cookie Policy](/cookie-policy).
-
-## Contact
-
-MALAKAND THREADS · contact@malakandthreadsuae.com · +971 55 991 2484`,
+[Business owner: confirm this policy with a Pakistan legal adviser before launch.]`,
   },
   {
     slug: "terms-and-conditions",
-    title: "Terms and Conditions",
-    seoTitle: "Terms and Conditions",
-    seoDescription: "Terms and conditions for shopping on the MALAKAND THREADS website in the United Arab Emirates.",
+    title: "Terms & Conditions",
+    seoTitle: "Terms & Conditions",
+    seoDescription: "The terms that apply when you shop at ZULLORA.",
     needsReview: true,
     showInFooter: true,
-    content: `_Last updated: [date to be confirmed before launch]_
+    content: `By using this website and placing an order you agree to these terms.
 
-By using this website and placing an order you agree to these terms. Please read them together with our Shipping, Returns, Cancellation and Privacy policies.
+## Orders and prices
 
-## About us
-
-This website is operated by MALAKAND THREADS, a women-owned business founded in the UAE in 2025.
-
-## Products and pricing
-
-- All prices are in UAE Dirhams (AED). Prices include VAT where VAT applies, unless stated otherwise at checkout.
-- We make every effort to show colours and details accurately, but screens differ and slight variations may occur.
-- "Random" or "surprise style" items are selected by our team from the described range; the exact design, print or colour is not chosen by the customer.
-- Products displayed as **demonstration products** are examples used while our catalogue is being set up and are not available to order unless stock is shown.
-
-## Orders
-
-Your order is an offer to buy. We may contact you to confirm a Cash on Delivery order. We may decline or cancel an order (for example if an item is out of stock or a pricing error occurred); if you have already paid, we will refund you in full.
+All prices are in Pakistani Rupees (PKR). An order is confirmed when we contact you or send a confirmation email. We may cancel an order if an item is unavailable or a price was shown in error; you will be refunded in full for any amount already paid.
 
 ## Payment
 
-We accept Cash on Delivery and online card payments through our payment provider. An online order is only confirmed once the payment has been verified.
+We accept Cash on Delivery and, where enabled, online card payment.
 
-## Delivery
+## Delivery, returns and cancellations
 
-We deliver within the United Arab Emirates. Delivery times are estimates and are explained in our [Shipping Policy](/shipping-policy).
+See our Shipping Policy, Returns Policy and Cancellation Policy, which form part of these terms.
 
-## Returns and refunds
+## Product information
 
-See our [Returns & Refund Policy](/returns-policy). Nothing in these terms limits your rights under UAE Federal Law No. 15 of 2020 on Consumer Protection.
-
-## Brand names
-
-Brand names appearing on this website belong to their respective owners and are used to describe products. MALAKAND THREADS is an independent retailer and does not claim to be an authorised distributor of any brand unless explicitly stated.
+We take care to describe and photograph products accurately; colours and packaging may vary slightly.
 
 ## Governing law
 
-These terms are governed by the laws of the United Arab Emirates.`,
+These terms are governed by the laws of Pakistan.
+
+[Business owner: confirm these terms with a Pakistan legal adviser before launch.]`,
   },
   {
     slug: "shipping-policy",
-    title: "Shipping & Delivery Policy",
-    seoTitle: "Shipping & Delivery Policy – UAE Delivery",
-    seoDescription: "Delivery charges are AED 17 across the UAE (may vary by location). How we deliver MALAKAND THREADS orders to all seven emirates.",
+    title: "Shipping Policy",
+    seoTitle: "Shipping & Delivery Across Pakistan",
+    seoDescription: "Delivery charges, delivery times and Cash on Delivery for ZULLORA orders across Pakistan.",
     needsReview: true,
     showInFooter: true,
-    content: `We deliver across the UAE and worldwide.
+    content: `## Where we deliver
 
-## UAE delivery
+We deliver to all provinces of Pakistan: Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, Islamabad, Gilgit-Baltistan and Azad Kashmir. International orders are accepted and the delivery fee is confirmed with you after you order.
 
-We deliver to all seven emirates: Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah.
+## How much is delivery?
 
-## Delivery fees
-
-Delivery charges are **AED 17** across the UAE (charges may vary according to your location). The exact delivery fee is always shown at checkout before you place your order.
-
-## International delivery
-
-We deliver across the globe. Choose your country at checkout and place your order — nothing is charged yet. International delivery fees depend on the destination and parcel, so we confirm the fee and your final total with you on WhatsApp or email, then share how to pay. Cash on Delivery is available in the UAE only. Delivery times vary by country and courier. Any customs duties or import taxes charged by your country are not included in our prices.
+Delivery charges are **Rs. 250** across Pakistan (charges may vary according to your location). The exact fee is always shown at checkout before you place your order. Orders above the free-delivery threshold shown on the website qualify for free delivery.
 
 ## Delivery times
 
-Orders are usually dispatched after confirmation. Delivery time depends on your emirate and our courier partner.
-
-## Order tracking
-
-You will receive email updates when your order is confirmed, shipped and delivered. You can also track your order any time on our [Track Order](/track-order) page using your order number and your phone number or email.
+Orders are packed within 1–2 working days. Delivery usually takes 2–5 working days depending on your city. [Business owner: confirm delivery times.]
 
 ## Cash on Delivery
 
-Please have the exact amount ready. Our courier may call you before delivery — please keep your phone reachable.
-
-## Failed delivery
-
-If the courier cannot reach you after reasonable attempts, the order may be returned to us and cancelled.`,
+Pay the courier in cash when your parcel arrives. Please keep the exact amount ready.`,
   },
   {
     slug: "returns-policy",
-    title: "Returns & Refund Policy",
-    seoTitle: "Returns & Refund Policy",
-    seoDescription: "How to return an item bought from MALAKAND THREADS and how refunds are processed in the UAE.",
+    title: "Returns & Exchanges",
+    seoTitle: "Returns & Exchanges Policy",
+    seoDescription: "How to return or exchange a ZULLORA order.",
     needsReview: true,
     showInFooter: true,
-    content: `We want you to love your purchase. If something is not right, here is how returns work.
+    content: `## Our promise
 
-## Return window
+If something is not right, tell us within **7 days** of delivery and we will help.
 
-You may request a return within **7 days** of delivery.
+## Eligible returns
 
-## Conditions
+Items that arrive damaged, defective or different from what you ordered can be returned or exchanged.
 
-- Items must be unworn, unwashed and in original condition with all tags and packaging.
-- For hygiene reasons, some items (for example items marked final sale) may not be returnable. This will be stated on the product page.
-- Damaged, faulty or incorrect items will always be accepted — please contact us within 48 hours of delivery with photos.
+## Hygiene and safety
 
-## Red tag items
+For hygiene reasons, opened cosmetics, skincare and fragrances cannot be returned unless faulty. Please keep products sealed until you are ready to use them.
 
-Red tag dresses might have minor defects, any article with major defect only will be exchanged.
+## How to return
 
-## How to request a return
-
-Message us on WhatsApp (+971 55 991 2484) or email contact@malakandthreadsuae.com with your order number and photos of the item.
-
-## Refunds
-
-- Approved refunds for online card payments are returned to the original card. Banks may take several business days to show the credit.
-- For Cash on Delivery orders, refunds are made by [bank transfer / store credit — business owner to confirm].
-- Original delivery fees are refundable only where the item was faulty or incorrect.
-
-Your statutory rights under UAE consumer protection law are not affected.`,
+Message us on WhatsApp or email with your order number and photos. We will arrange collection or tell you where to send the item.`,
   },
   {
     slug: "cancellation-policy",
     title: "Cancellation Policy",
-    seoTitle: "Order Cancellation Policy",
-    seoDescription: "How to cancel a MALAKAND THREADS order before it ships, and how refunds work for cancelled online and Cash on Delivery orders.",
+    seoTitle: "Cancellation Policy",
+    seoDescription: "How to cancel a ZULLORA order.",
     needsReview: true,
-    showInFooter: true,
-    content: `## Cancelling your order
-
-You can cancel your order free of charge **before it is shipped**. Contact us on WhatsApp (+971 55 991 2484) or email contact@malakandthreadsuae.com with your order number as soon as possible.
-
-## After dispatch
-
-Once an order has been shipped it can no longer be cancelled, but you may return it under our [Returns & Refund Policy](/returns-policy).
-
-## Refunds for cancelled orders
-
-If you paid online, the full amount is refunded to your original payment method. Cash on Delivery orders cancelled before delivery require no payment.
-
-## Cancellations by us
-
-We may cancel an order if an item becomes unavailable, if we cannot verify a Cash on Delivery order, or if a pricing error occurred. You will be notified by email and fully refunded for any payment made.`,
+    showInFooter: false,
+    content: `You can cancel an order free of charge until it has been packed. Contact us on WhatsApp or by email with your order number as soon as possible. Orders that have already been shipped cannot be cancelled but may be returned under our Returns Policy. Any online payment will be refunded to your original payment method.`,
   },
   {
     slug: "cookie-policy",
     title: "Cookie Policy",
     seoTitle: "Cookie Policy",
-    seoDescription: "How MALAKAND THREADS uses essential and optional analytics cookies, and how you can change your cookie choices at any time.",
+    seoDescription: "The cookies ZULLORA uses and how to control them.",
     needsReview: true,
-    showInFooter: true,
-    content: `Cookies are small files stored in your browser.
-
-## Essential cookies (always on)
-
-These keep the website working and secure and cannot be switched off:
-
-- **mt_session** — keeps you signed in to your account.
-- **mt_cart** — remembers your shopping bag if you are not signed in.
-- **mt_admin** — keeps staff signed in to the admin dashboard.
-- **mt_consent** — remembers your cookie choice.
-
-## Analytics cookies (optional)
-
-If you click "Accept all", we load Google Analytics / Google Tag Manager (when configured) to understand how visitors use the site so we can improve it. These are **not** loaded unless you consent.
-
-## Changing your choice
-
-Use the "Cookie settings" link in the footer at any time to change your choice, or clear cookies in your browser settings.`,
+    showInFooter: false,
+    content: `We use essential cookies to run the store (your bag and sign-in). With your permission we also use analytics cookies to understand how the site is used. You can change your choice at any time using **Cookie settings** in the footer.`,
   },
   {
     slug: "faq",
     title: "Frequently Asked Questions",
-    seoTitle: "FAQ – Orders, Delivery, Payment & Returns",
-    seoDescription: "Answers to common questions about ordering from MALAKAND THREADS: delivery in the UAE, Cash on Delivery, sizes, returns and order tracking.",
+    seoTitle: "FAQ – Delivery, Payment & Returns",
+    seoDescription: "Answers about delivery, Cash on Delivery, authenticity and returns at ZULLORA.",
     needsReview: true,
     showInFooter: true,
-    content: `## Do you deliver to all emirates?
+    content: `## Do you deliver all over Pakistan?
 
-Yes — we deliver to Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah. Delivery charges 17 dirham across UAE (charges may vary according to your location).
+Yes. We deliver to all provinces. Delivery charges are Rs. 250 across Pakistan (charges may vary according to your location).
 
-## How much is delivery?
+## Is Cash on Delivery available?
 
-Delivery is AED 17 across the UAE. Charges may vary according to your location — the exact fee is always shown at checkout before you place your order.
+Yes, Cash on Delivery is available across Pakistan. You can also pay online by card where enabled.
 
-## Do you deliver outside the UAE?
+## Are your products authentic?
 
-Yes — we deliver across the globe. Choose your country at checkout and place your order; nothing is charged yet. We will confirm the international delivery fee and your final total with you, then share how to pay. You can also message us on WhatsApp.
+Yes. We describe every product honestly and only sell items we are confident in. Message us on WhatsApp if you would like more detail about any product.
 
-## Do you sell wholesale?
+## How long does delivery take?
 
-Yes. Kindly [contact us](/contact) or message us on WhatsApp for bulk and wholesale orders.
+Usually 2–5 working days depending on your city.
 
-## Can I get help with my order on WhatsApp?
+## Can I return a perfume or cosmetic?
 
-Yes. Tap the WhatsApp button on any page and send us the product name or link — our team can help with sizes, colours and placing your order.
+Sealed products that arrive damaged or incorrect can be returned or exchanged within 7 days. Opened fragrances and cosmetics cannot be returned for hygiene reasons unless faulty.
 
-## Can I change or cancel my order?
+## Can you gift-wrap my order?
 
-Contact us as soon as possible with your order number. If your order has not been dispatched yet we will do our best to change or cancel it. See our [Cancellation Policy](/cancellation-policy) for details.
+Yes — message us on WhatsApp after ordering and we will arrange it. [Business owner: confirm gift-wrap availability and price.]
 
-## Can I pay cash on delivery?
+## Do you offer wholesale?
 
-Yes. Choose Cash on Delivery at checkout and pay the courier when your order arrives. Online card payment is also available.
-
-## Are your prices in AED and do they include VAT?
-
-All prices are in UAE Dirhams (AED) and include VAT where applicable. The VAT amount is shown in your order summary and invoice.
-
-## How do I choose my size?
-
-Each product shows the available sizes. If you are unsure, send us a WhatsApp message with your usual size and we will help you choose.
-
-## What is a "random" shawl or bag?
-
-Random (surprise style) items are selected for you by our team from the range described on the product page. You choose the product; we choose the exact print or colour.
-
-## How can I track my order?
-
-Use the [Track Order](/track-order) page with your order number and email, or open the link in your confirmation email. Signed-in customers can see all orders under My Account.
-
-## How do returns work?
-
-See our [Returns & Refund Policy](/returns-policy). Contact us on WhatsApp or email with your order number to start a return.
-
-## Are the brands on your website official?
-
-MALAKAND THREADS is an independent retailer. Brand names are used to describe products. Unless a product page explicitly says so, we are not an authorised distributor of the brand.`,
+Yes, contact us on WhatsApp for bulk and corporate gifting.`,
   },
   {
     slug: "contact",
     title: "Contact Us",
-    seoTitle: "Contact Us – WhatsApp, Phone & Email",
-    seoDescription: "Contact MALAKAND THREADS in the UAE by WhatsApp or phone (+971 55 991 2484) or email for orders, sizing and styling help.",
+    seoTitle: "Contact ZULLORA",
+    seoDescription: "Contact ZULLORA in Pakistan by WhatsApp, phone or email for help with orders and gifting.",
     needsReview: false,
-    showInFooter: false,
-    content: `We are happy to help with sizing, styling, orders and delivery. WhatsApp is the fastest way to reach us.`,
+    showInFooter: true,
+    content: `We are happy to help with orders, product advice and gifting. Message us on WhatsApp for the fastest reply.`,
   },
 ];
 
 export const BLOG_CATEGORIES = [
-  { name: "Style Guides", slug: "style-guides", description: "Practical styling advice for dresses, shawls and accessories." },
-  { name: "Shopping Tips", slug: "shopping-tips", description: "Helpful tips for shopping fashion online in the UAE." },
-  { name: "Seasonal Edits", slug: "seasonal-edits", description: "What to wear through the UAE's seasons and celebrations." },
+  { name: "Fragrance Guides", slug: "fragrance-guides", description: "Choosing, wearing and layering perfumes." },
+  { name: "Beauty & Care", slug: "beauty-care", description: "Cosmetics and skincare advice for Pakistan's seasons." },
+  { name: "Gifting", slug: "gifting", description: "Gift ideas and etiquette for every occasion." },
 ];
 
 export const BLOG_POSTS: {
@@ -344,254 +223,69 @@ export const BLOG_POSTS: {
   content: string;
 }[] = [
   {
-    title: "How to Style a Shawl: 7 Elegant Ways for UAE Weather",
-    slug: "how-to-style-a-shawl",
-    category: "style-guides",
-    excerpt: "From air-conditioned malls to cool desert evenings, a good shawl works hard. Here are seven easy, elegant ways to wear one.",
-    coverImage: "/images/demo/shawl-07.webp",
-    coverAlt: "Colourful printed shawls hanging in a row",
-    tags: "shawls, styling, scarves",
-    seoTitle: "How to Style a Shawl – 7 Elegant Ways to Wear One in the UAE",
-    seoDescription: "Seven simple, elegant ways to wear a shawl or pashmina in the UAE – for offices, evenings, travel and modest everyday outfits.",
-    daysAgo: 6,
-    content: `A shawl is one of the most versatile pieces you can own in the UAE. Outside it may be warm, but offices, malls and cinemas are often cool — and winter evenings in the desert can be surprisingly chilly. These seven ways to wear a shawl work with dresses, abayas and everyday outfits.
+    title: "How to Choose a Perfume That Lasts in Pakistan's Heat",
+    slug: "choose-a-perfume-that-lasts",
+    category: "fragrance-guides",
+    excerpt: "Notes, concentration and where to apply — a short guide to fragrances that stay with you all day.",
+    coverImage: "/images/products/perfumes/oud-royale.webp",
+    coverAlt: "Luxury perfume bottle",
+    tags: "perfume,fragrance,guide",
+    seoTitle: "How to Choose a Long-Lasting Perfume in Pakistan",
+    seoDescription: "Understand fragrance notes and concentrations and learn where to apply perfume so it lasts in Pakistan's warm weather.",
+    daysAgo: 5,
+    content: `Heat changes how a fragrance behaves. Here is how to pick one that lasts.
 
-## 1. The classic drape
+## Know the concentration
 
-Place the shawl over both shoulders and let the ends fall evenly at the front. This is the easiest look for evenings and works beautifully with a plain long dress.
+**Eau de parfum** (about 15–20% oils) lasts longer than **eau de toilette**. **Attar** and **parfum** oils last longest.
 
-## 2. One-shoulder wrap
+## Pick warm, deep notes
 
-Drape the shawl over your shoulders, then throw one end over the opposite shoulder. It stays in place better than the classic drape and looks polished for dinners and events.
+Oud, amber, musk, sandalwood and vanilla hold up well in warm weather. Fresh citrus notes feel lovely but fade faster.
 
-## 3. Belted shawl
+## Apply to pulse points
 
-Wear the shawl over your shoulders and add a slim belt at the waist. This turns a large shawl into a light cardigan-style layer — ideal for office air-conditioning.
+Wrists, neck and behind the ears. Moisturise first — fragrance clings to hydrated skin. Do not rub your wrists together.
 
-## 4. The cape
-
-Fold a square shawl into a triangle, place it over your shoulders with the point at the back and fasten loosely at the front with a brooch.
-
-## 5. Travel wrap
-
-On a flight, a large, soft shawl doubles as a blanket. Choose a lightweight wool-blend or viscose shawl that folds small into a handbag.
-
-## 6. Loose loop
-
-Fold the shawl in half lengthways, place it around your neck and pull the loose ends through the loop. Great with a coat on a winter trip.
-
-## 7. Head covering
-
-A long, soft rectangular scarf can be worn loosely over the hair for a graceful modest look. Lightweight fabrics such as chiffon, jersey or viscose are comfortable for longer wear.
-
-## Choosing the right fabric
-
-- **Wool and wool blends** — warm, best for winter evenings and travel.
-- **Viscose and modal** — soft, breathable and easy for everyday wear.
-- **Chiffon** — light and floaty, ideal for occasion wear and head coverings.
-
-Not sure which shawl suits your outfit? Send us a photo on WhatsApp and our team will suggest a colour and style.`,
+Browse our [perfume collection](/category/perfumes) or message us on WhatsApp for a personal recommendation.`,
   },
   {
-    title: "Fashion Bag Buying Guide: Choosing the Right Bag for Every Day",
-    slug: "fashion-bag-buying-guide",
-    category: "shopping-tips",
-    excerpt: "Tote, crossbody or top-handle? A practical guide to choosing a fashion bag that fits your routine — and your outfits.",
-    coverImage: "/images/demo/bag-02.webp",
-    coverAlt: "Red top-handle leather handbag on a white table",
-    tags: "bags, handbags, buying guide",
-    seoTitle: "Fashion Bag Buying Guide – How to Choose the Right Handbag",
-    seoDescription: "A practical guide to choosing a handbag: totes, crossbody bags and top-handle bags, sizes, materials and how to care for them.",
+    title: "A Simple Everyday Skincare Routine",
+    slug: "simple-everyday-skincare-routine",
+    category: "beauty-care",
+    excerpt: "Cleanse, moisturise, protect — three steps that work for almost everyone.",
+    coverImage: "/images/products/cosmetics/glow-serum.webp",
+    coverAlt: "Skincare serum bottle",
+    tags: "skincare,beauty",
+    seoTitle: "Simple Everyday Skincare Routine",
+    seoDescription: "A three-step skincare routine — cleanse, moisturise and protect — for Pakistan's climate.",
     daysAgo: 12,
-    content: `The right bag makes everyday life easier and finishes an outfit. Before you buy, think about **what you carry, where you go and what you wear most**.
+    content: `You do not need ten products. Start with three.
 
-## The main bag styles
+1. **Cleanse** morning and night with a gentle cleanser.
+2. **Moisturise** to keep your skin barrier healthy.
+3. **Protect** with sunscreen every morning — even on cloudy days.
 
-### Tote bags
-Large, open and practical. Perfect if you carry a laptop, a water bottle or shopping. Look for a sturdy base and a zip or magnetic closure for security.
-
-### Crossbody bags
-Hands-free and secure — ideal for malls, travel and busy days. An adjustable strap lets you wear it across the body or on the shoulder.
-
-### Top-handle bags
-Structured and elegant, these suit office wear, weddings and evening events. Many come with a detachable strap so you can wear them two ways.
-
-### Clutches and mini bags
-For evenings and special occasions when you only need your phone, cards and a lipstick.
-
-## Size check
-
-Before ordering online, check the product details and compare with a bag you already own. If you are unsure, ask us on WhatsApp — we can tell you whether your phone or tablet will fit.
-
-## Materials
-
-- **Leather and leather-look finishes** — structured and long-lasting; wipe clean with a soft dry cloth.
-- **Woven and textured bags** — light and summery.
-- **Fabric bags** — casual, lightweight and easy to carry.
-
-## Caring for your bag in the UAE heat
-
-- Do not leave bags in a hot car for long periods — heat can soften glue and finishes.
-- Store bags stuffed with tissue paper inside a dust bag.
-- Keep bags away from perfumes and lotions, which can stain light colours.
-
-A good bag should feel comfortable on your shoulder, fit your essentials and match most of your wardrobe. Start with a neutral colour, then add a statement shade.`,
+Add a serum once your basics feel comfortable. Explore our [cosmetics and skincare](/category/cosmetics).`,
   },
   {
-    title: "Women's Fashion in the UAE: What to Wear Through the Seasons",
-    slug: "womens-fashion-uae-seasons",
-    category: "seasonal-edits",
-    excerpt: "Hot summers, mild winters and cold air-conditioning — how to build a wardrobe that works all year round in the Emirates.",
-    coverImage: "/images/demo/dress-09.webp",
-    coverAlt: "Woman wearing a navy open abaya over a beige dress",
-    tags: "uae fashion, seasonal, wardrobe",
-    seoTitle: "Women's Fashion in the UAE – What to Wear Each Season",
-    seoDescription: "A season-by-season guide to dressing in the UAE: breathable summer fabrics, light winter layers and modest outfits for every occasion.",
+    title: "Gift Ideas for Every Occasion",
+    slug: "gift-ideas-for-every-occasion",
+    category: "gifting",
+    excerpt: "From Eid and weddings to birthdays and corporate thank-yous — gifts that feel considered.",
+    coverImage: "/images/products/gifts/luxury-gift-set.webp",
+    coverAlt: "Luxury gift set",
+    tags: "gifts,eid,wedding",
+    seoTitle: "Gift Ideas for Eid, Weddings & Birthdays in Pakistan",
+    seoDescription: "Thoughtful perfume, cosmetic and watch gift ideas for Eid, weddings, birthdays and corporate gifting in Pakistan.",
     daysAgo: 20,
-    content: `Dressing for the UAE means planning for two very different worlds: the heat outside and the cool air-conditioning inside. Here is how to build a wardrobe that works all year.
+    content: `A good gift feels personal. A few reliable ideas:
 
-## Summer (roughly May to September)
+- **Eid** — a perfume and attar set.
+- **Weddings** — a luxury gift hamper or a classic watch.
+- **Birthdays** — a skincare set for her, a watch for him.
+- **Corporate** — elegant boxed sets; ask us about bulk orders.
 
-- Choose **breathable fabrics** such as cotton, linen, lawn and viscose.
-- Long, loose silhouettes — maxi dresses and flowing abayas — keep you covered and cool.
-- Light colours reflect heat; save darker shades for evenings.
-- Always carry a light shawl for cold malls, offices and cinemas.
-
-## Winter (roughly November to March)
-
-This is the season for outdoor dinners, desert trips and events.
-
-- Add **layers**: a wool-blend shawl, a long cardigan or a light coat.
-- Richer fabrics and deeper colours — burgundy, emerald, navy, camel — come into their own.
-- Closed shoes and a crossbody bag make outdoor markets and festivals easier.
-
-## Festive and occasion wear
-
-For Eid, weddings and celebrations, embellished dresses, embroidered abayas and gold-toned accessories are timeless. Plan ahead: popular sizes sell out quickly before major holidays.
-
-## Modest everyday style
-
-Modest fashion in the UAE is elegant and varied. Pair a long dress with a coordinating shawl, or layer an open abaya over a simple dress for a look that moves easily from work to dinner.
-
-## Build a capsule
-
-Five long dresses, two abayas, three shawls and two bags in complementary colours can create dozens of outfits — perfect for a busy schedule.`,
-  },
-  {
-    title: "Dress Styling Ideas: One Dress, Four Occasions",
-    slug: "dress-styling-ideas",
-    category: "style-guides",
-    excerpt: "Get more wear from every dress. Simple accessory and layering changes take one piece from the office to an evening event.",
-    coverImage: "/images/demo/dress-12.webp",
-    coverAlt: "Woman in a cream flared dress walking outdoors",
-    tags: "dresses, styling",
-    seoTitle: "Dress Styling Ideas – How to Wear One Dress Four Ways",
-    seoDescription: "Styling ideas to wear one dress for the office, brunch, evening events and travel – using shawls, bags and simple layers.",
-    daysAgo: 28,
-    content: `A well-chosen dress can work for almost any occasion. The secret is in the layers and accessories.
-
-## 1. At the office
-
-Add a structured long cardigan or a neutral shawl draped over the shoulders, closed shoes and a top-handle or tote bag. Keep jewellery minimal.
-
-## 2. Weekend brunch
-
-Swap to flat sandals and a crossbody bag. A lightweight printed scarf tied loosely adds colour.
-
-## 3. Evening event
-
-Choose statement earrings, a clutch and an elegant shawl in a richer fabric. Heels or embellished flats complete the look.
-
-## 4. Travel day
-
-Comfortable trainers, a large soft shawl that doubles as a blanket and a crossbody bag for passports and phone.
-
-## Choosing a versatile dress
-
-- **Solid colours** are easier to restyle than bold prints.
-- **Midi and maxi lengths** suit both modest and evening looks.
-- **Breathable fabrics** keep you comfortable through the UAE day.
-
-Need help pairing a dress with the right shawl or bag? Message our team on WhatsApp — we love helping you style your order.`,
-  },
-  {
-    title: "Seasonal Collections: How to Prepare Your Wardrobe for Eid",
-    slug: "eid-wardrobe-preparation",
-    category: "seasonal-edits",
-    excerpt: "A calm, step-by-step plan to choose festive outfits, accessories and gifts before the Eid rush.",
-    coverImage: "/images/demo/dress-05.webp",
-    coverAlt: "Three women wearing embellished gold festive gowns",
-    tags: "eid, festive, seasonal collections",
-    seoTitle: "Eid Outfit Planning – Prepare Your Festive Wardrobe Early",
-    seoDescription: "Plan your Eid outfits early: festive dresses, embroidered abayas, shawls and bags, plus tips for ordering online in the UAE before the holiday rush.",
-    daysAgo: 35,
-    content: `Eid is a time for family, celebration and beautiful outfits. A little planning keeps it stress-free.
-
-## Start early
-
-Popular sizes and colours of festive pieces sell quickly in the weeks before Eid. Shortlist your favourites early and check delivery information for your emirate.
-
-## Plan outfits by day
-
-- **Eid morning and family visits:** comfortable, elegant long dresses or embroidered abayas.
-- **Evening gatherings:** embellished or richer fabrics with statement accessories.
-- **Day three and beyond:** lighter, relaxed pieces you can rewear.
-
-## Accessorise thoughtfully
-
-A coordinated shawl and a small top-handle bag or clutch instantly make an outfit feel festive. Gold and pearl tones are classic choices.
-
-## Gifting
-
-Shawls and bags make thoughtful gifts because sizing is not an issue. Our "random" shawls and bags are a fun surprise for family and friends.
-
-## Check before you order
-
-- Confirm the size against the product details or ask us on WhatsApp.
-- Choose Cash on Delivery or pay online — whichever suits you.
-- Keep your phone reachable for the courier around the holidays.
-
-Eid Mubarak in advance from the MALAKAND THREADS team.`,
-  },
-  {
-    title: "Fashion Shopping Tips in the UAE: Shop Online with Confidence",
-    slug: "online-fashion-shopping-tips-uae",
-    category: "shopping-tips",
-    excerpt: "Practical tips for buying clothes online in the UAE — sizing, payment, delivery and returns.",
-    coverImage: "/images/demo/editorial-02.webp",
-    coverAlt: "Clothing boutique interior with garments on hanging racks",
-    tags: "online shopping, uae, tips",
-    seoTitle: "Online Fashion Shopping Tips for the UAE",
-    seoDescription: "How to shop for fashion online in the UAE with confidence: check sizes, payment options like Cash on Delivery, delivery fees and returns.",
-    daysAgo: 42,
-    content: `Shopping for clothes online is convenient — and with a few simple checks, you can order with confidence.
-
-## 1. Check the size details
-
-Compare the size options with a garment you already own. When in doubt, ask the store before ordering — a quick WhatsApp message saves a return.
-
-## 2. Read the product description
-
-Look for the material, care instructions and whether the item is a fixed design or a "random" (surprise style) selection.
-
-## 3. Choose the right payment method
-
-Most UAE shoppers can choose between **Cash on Delivery** and **online card payment**. A secure store only confirms online orders after the payment is verified, and never asks for your card details by WhatsApp or email.
-
-## 4. Know the delivery fee before you pay
-
-Delivery charges can differ by emirate. A good checkout shows the fee, VAT and final total in AED before you place the order.
-
-## 5. Read the returns policy
-
-Check how many days you have to return an item and the condition it must be in.
-
-## 6. Keep your order number
-
-Your confirmation email contains your order number and a tracking link. Keep it handy until your order arrives.
-
-## 7. Watch out for fake deals
-
-Be cautious of websites with unrealistic prices, no contact information or no returns policy. Shop with stores that list a real phone number and respond to questions.`,
+See all [gifts](/category/gifts) or message us for help choosing.`,
   },
 ];

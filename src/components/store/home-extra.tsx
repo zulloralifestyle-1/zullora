@@ -9,7 +9,7 @@ import { ProductCard as ProductCardView } from "./product-card";
 import type { ProductCard } from "@/lib/services/catalog";
 import { cn } from "@/lib/utils";
 
-const DELIVERY_LINE = "Delivery charges 17 dirham across UAE (charges may vary according to your location) · Worldwide delivery available";
+const DELIVERY_LINE = "Delivery charges Rs. 250 across Pakistan (charges may vary according to your location) · Worldwide delivery available";
 
 /** Category shortcuts on black: tall photo tiles with a gold number, name and "Shop now" over the image. */
 /** Tabbed product showcase on a light champagne background: centred heading, segmented tabs, framed product cards. */
@@ -72,5 +72,24 @@ export function ProductTabs({ title, subtitle, tabs }: { title: string; subtitle
         )}
       </div>
     </section>
+  );
+}
+
+const MARQUEE = ["Authentic Fragrances", "Luxury Cosmetics", "Gifts Worth Giving", "Timeless Watches", "Cash on Delivery", "Delivered Across Pakistan"];
+
+/** Slow gold ticker under the hero — the brand promise on a loop. */
+export function MarqueeBand() {
+  const items = [...MARQUEE, ...MARQUEE];
+  return (
+    <div aria-hidden className="overflow-hidden border-y border-gold/25 bg-ink py-4 text-ivory">
+      <div className="flex w-max animate-marquee items-center gap-10 whitespace-nowrap">
+        {items.map((t, i) => (
+          <span key={i} className="flex items-center gap-10 font-serif text-[18px] italic tracking-wide text-ivory/80">
+            {t}
+            <span className="h-1.5 w-1.5 rotate-45 bg-gold" />
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }

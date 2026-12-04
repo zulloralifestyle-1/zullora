@@ -15,7 +15,7 @@ New-order alerts go only to `ADMIN_NOTIFICATION_EMAIL`. Production: `contact@mal
 | Forgot password (1-hour single-use link; customer & staff) | `password_reset` | |
 | Order placed — COD / pay later → customer | `order_cod` / `order_received` | We Have Received Your Order – Malakand Threads |
 | Order placed — card (after payment verification) → customer | `payment_confirmed` | Payment Received – Your Order Is Confirmed – Malakand Threads |
-| New order → store owner (`ADMIN_NOTIFICATION_EMAIL`, once per order) | `admin_new_order` | New Order MT-… – AED … |
+| New order → store owner (`ADMIN_NOTIFICATION_EMAIL`, once per order) | `admin_new_order` | New Order MT-… – PKR … |
 | Confirmed | `order_confirmed` | Your Order Has Been Confirmed – Malakand Threads |
 | Processing | `order_processing` | Your Order Is Being Prepared – Malakand Threads |
 | Packed | `order_packed` | Your Order Has Been Packed – Malakand Threads |

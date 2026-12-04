@@ -10,7 +10,7 @@ import { saveProduct, deleteProduct } from "@/lib/services/admin-products";
 
 beforeAll(async () => {
   await baseSeed();
-  vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://malakandthreadsuae.com");
+  vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://zullora.pk");
 });
 
 describe("sitemap.xml", () => {
@@ -19,15 +19,15 @@ describe("sitemap.xml", () => {
     const draft = await makeProduct({ status: "DRAFT" });
     const entries = await sitemap();
     const urls = entries.map((e) => e.url);
-    expect(urls).toContain(`https://malakandthreadsuae.com/product/${live.slug}`);
-    expect(urls).not.toContain(`https://malakandthreadsuae.com/product/${draft.slug}`);
-    expect(urls.every((u) => u.startsWith("https://malakandthreadsuae.com"))).toBe(true);
+    expect(urls).toContain(`https://zullora.pk/product/${live.slug}`);
+    expect(urls).not.toContain(`https://zullora.pk/product/${draft.slug}`);
+    expect(urls.every((u) => u.startsWith("https://zullora.pk"))).toBe(true);
     expect(urls.some((u) => u.includes("/admin") || u.includes("/checkout") || u.includes("?"))).toBe(false);
   });
 });
 
 describe("Google Merchant feed", () => {
-  it("excludes demo products and lists real ones in AED", async () => {
+  it("excludes demo products and lists real ones in PKR", async () => {
     const real = await makeProduct({ price: 15000 });
     await prisma.productImage.create({ data: { productId: real.id, url: "/images/demo/bag-01.webp", alt: "bag" } });
     const demo = await makeProduct();
@@ -35,7 +35,7 @@ describe("Google Merchant feed", () => {
     await prisma.productImage.create({ data: { productId: demo.id, url: "/images/demo/bag-02.webp", alt: "bag" } });
     const xml = await (await merchantFeed()).text();
     expect(xml).toContain(real.variants[0].sku);
-    expect(xml).toContain("150.00 AED");
+    expect(xml).toContain("150.00 PKR");
     expect(xml).not.toContain(demo.variants[0].sku);
   });
 });

@@ -25,13 +25,13 @@ export async function seedRoles(prisma: PrismaClient) {
 }
 
 export const EMIRATE_RATES = [
-  { emirate: "ABU_DHABI", fee: 1700 },
-  { emirate: "DUBAI", fee: 1700 },
-  { emirate: "SHARJAH", fee: 1700 },
-  { emirate: "AJMAN", fee: 1700 },
-  { emirate: "UMM_AL_QUWAIN", fee: 1700 },
-  { emirate: "RAS_AL_KHAIMAH", fee: 1700 },
-  { emirate: "FUJAIRAH", fee: 1700 },
+  { emirate: "PUNJAB", fee: 25000 },
+  { emirate: "SINDH", fee: 25000 },
+  { emirate: "KHYBER_PAKHTUNKHWA", fee: 25000 },
+  { emirate: "BALOCHISTAN", fee: 25000 },
+  { emirate: "ISLAMABAD", fee: 25000 },
+  { emirate: "GILGIT_BALTISTAN", fee: 25000 },
+  { emirate: "AZAD_KASHMIR", fee: 25000 },
 ] as const;
 
 export async function seedShipping(prisma: PrismaClient) {

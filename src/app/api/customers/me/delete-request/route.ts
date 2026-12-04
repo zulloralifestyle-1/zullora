@@ -7,7 +7,7 @@ import { getSettings } from "@/lib/settings";
 /**
  * POST /api/customers/me/delete-request { message? }
  * Records an account-deletion request for staff review (order/invoice records may need to be
- * retained for UAE tax purposes — staff anonymise rather than hard-delete where required).
+ * retained for Pakistan tax purposes — staff anonymise rather than hard-delete where required).
  */
 export const POST = handler(async (req) => {
   const u = await requireCustomer();

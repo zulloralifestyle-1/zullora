@@ -105,8 +105,8 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
     ? settings.announcement.split(/\s+[·|•]\s+/).filter(Boolean)
     : [
         deliveryNote(settings.deliveryFee),
-        settings.codEnabled ? "Cash on Delivery across the UAE" : "Secure online payment",
-        "Pakistani designer labels, styled for the UAE",
+        settings.codEnabled ? "Cash on Delivery across Pakistan" : "Secure online payment",
+        "100% authentic perfumes, cosmetics, gifts & watches",
       ];
   useEffect(() => {
     if (messages.length < 2) return;
@@ -129,7 +129,7 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
   // the visitor scrolls, hovers it, or opens a menu.
   const clear = pathname === "/" && !scrolled && !hovered && !openMenu && !mobileOpen;
 
-  const iconBtn = cn("relative flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 hover:-translate-y-px", clear ? "text-ivory hover:bg-white/10" : "text-charcoal hover:bg-sand");
+  const iconBtn = cn("relative flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 hover:-translate-y-px", "text-ivory hover:bg-white/10 hover:text-gold");
   const badge = "absolute right-0.5 top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full px-1 text-[10px] font-bold";
 
   return (
@@ -158,8 +158,8 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
       <header
         className={cn(
           "sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow,color] duration-500",
-          clear ? "border-white/15 bg-transparent text-ivory" : "border-line bg-white/95 text-charcoal backdrop-blur-md",
-          compact && !clear && "border-transparent shadow-[0_6px_24px_-12px_rgba(0,0,0,0.18)]",
+          clear ? "border-white/15 bg-transparent text-ivory" : "border-gold/25 bg-ink/90 text-ivory backdrop-blur-xl",
+          compact && !clear && "shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)]",
         )}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => {
@@ -177,8 +177,8 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
             </button>
           </div>
 
-          <Link href="/" className="shrink-0" title="MALAKAND THREADS — home">
-            <Logo light={clear} priority />
+          <Link href="/" className="shrink-0" title="ZULLORA — home">
+            <Logo light priority />
           </Link>
 
           <nav aria-label="Main" className="hidden h-full min-w-0 flex-1 justify-center lg:flex">
@@ -202,8 +202,8 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
                           : clear
                             ? "text-ivory/85 hover:text-gold"
                             : on
-                              ? "text-charcoal"
-                              : "text-charcoal/65 hover:text-gold-dark",
+                              ? "text-gold"
+                              : "text-ivory/75 hover:text-gold",
                       )}
                     >
                       {item.key === "new" && (
@@ -213,7 +213,7 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
                         </span>
                       )}
                       {isSale ? (
-                        <span className={cn("border px-3 py-1 transition-colors duration-300", clear ? "border-gold text-gold hover:bg-gold hover:text-charcoal" : "border-charcoal bg-charcoal text-gold hover:bg-gold hover:text-charcoal")}>{item.label}</span>
+                        <span className={cn("border px-3 py-1 transition-colors duration-300", "border-gold text-gold hover:bg-gold hover:text-charcoal")}>{item.label}</span>
                       ) : (
                         item.label
                       )}
@@ -245,7 +245,7 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
             <button type="button" onClick={() => setCartOpen(true)} onPointerEnter={preloadChrome} onTouchStart={preloadChrome} onFocus={preloadChrome} className={cn(iconBtn, "-mr-2 lg:mr-0")} aria-label={`Shopping bag (${count} items)`}>
               <ShoppingBag className="h-[19px] w-[19px]" strokeWidth={1.6} />
               {count > 0 && (
-                <span key={count} className={cn(badge, "anim-pop", clear ? "bg-gold text-charcoal" : "bg-charcoal text-ivory")}>
+                <span key={count} className={cn(badge, "anim-pop", "bg-gold text-charcoal")}>
                   {count}
                 </span>
               )}
@@ -260,7 +260,7 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
               onMouseEnter={() => enter(openItem.key)}
               onMouseLeave={leave}
               style={{ "--anim-from": "-10px" } as React.CSSProperties}
-              className="anim-fade-up absolute inset-x-0 top-full hidden border-t border-line bg-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.25)] lg:block"
+              className="anim-fade-up absolute inset-x-0 top-full hidden border-t border-gold/25 bg-[#0f0d09] text-ivory shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] lg:block"
             >
               <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
               <div className="container-luxe py-10">
@@ -289,13 +289,13 @@ function CategoryPanel({ category }: { category: MenuCategory }) {
         <PanelHeading>Shop {category.name}</PanelHeading>
         <ul className="space-y-1">
           <li>
-            <Link href={`/category/${category.slug}`} className="flex items-center justify-between rounded-sm px-3 py-2.5 text-[15px] font-medium hover:bg-sand">
+            <Link href={`/category/${category.slug}`} className="flex items-center justify-between rounded-sm px-3 py-2.5 text-[15px] font-medium hover:bg-white/5">
               View all <ArrowRight className="h-4 w-4 text-gold-dark" aria-hidden />
             </Link>
           </li>
           {category.children.map((ch) => (
             <li key={ch.slug}>
-              <Link href={`/category/${ch.slug}`} className="block rounded-sm px-3 py-2.5 text-[15px] text-charcoal/80 hover:bg-sand hover:text-charcoal">
+              <Link href={`/category/${ch.slug}`} className="block rounded-sm px-3 py-2.5 text-[15px] text-ivory/75 hover:bg-white/5 hover:text-gold">
                 {ch.name}
               </Link>
             </li>
@@ -309,22 +309,22 @@ function CategoryPanel({ category }: { category: MenuCategory }) {
             ["New Arrivals", "/new-arrivals"],
             ["Best Sellers", "/best-sellers"],
             ["On Sale", "/sale"],
-            ["Under AED 200", `/category/${category.slug}?maxPrice=200`],
+            ["Under Rs. 5,000", `/category/${category.slug}?maxPrice=5000`],
           ].map(([l, h]) => (
             <li key={h}>
-              <Link href={h} className="block rounded-sm px-3 py-2.5 text-charcoal/80 hover:bg-sand hover:text-charcoal">
+              <Link href={h} className="block rounded-sm px-3 py-2.5 text-ivory/75 hover:bg-white/5 hover:text-gold">
                 {l}
               </Link>
             </li>
           ))}
         </ul>
       </div>
-      <Link href={`/category/${category.slug}`} className="group col-span-6 grid grid-cols-2 items-stretch overflow-hidden rounded-sm bg-sand">
+      <Link href={`/category/${category.slug}`} className="group col-span-6 grid grid-cols-2 items-stretch overflow-hidden rounded-sm bg-white/5">
         <div className="relative min-h-[260px]">{category.image && <Image src={category.image} alt={category.name} fill sizes="360px" className="object-cover transition-transform duration-700 group-hover:scale-105" />}</div>
         <div className="flex flex-col justify-center p-8">
           <p className="eyebrow">Featured</p>
           <p className="mt-3 font-serif text-3xl">{category.name}</p>
-          <p className="mt-3 text-[14px] text-muted">Discover the full edit, curated for life in the UAE.</p>
+          <p className="mt-3 text-[14px] text-muted">Discover the full edit, a luxury lifestyle edit for Pakistan.</p>
           <span className="btn-ghost mt-6">Shop now <ArrowRight className="h-4 w-4" aria-hidden /></span>
         </div>
       </Link>
@@ -339,7 +339,7 @@ function CollectionsPanel({ items }: { items: MenuCategory[] }) {
       <div className="grid grid-cols-4 gap-5">
         {items.map((c) => (
           <Link key={c.id} href={`/category/${c.slug}`} className="group block">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-sand">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-white/5">
               {c.image && <Image src={c.image} alt={c.name} fill sizes="300px" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
             </div>
             <p className="mt-3 flex items-center justify-between text-[15px] font-medium">
@@ -360,7 +360,7 @@ function BrandsPanel({ brands }: { brands: MenuBrand[] }) {
         <ul className="grid grid-cols-4 gap-3">
           {brands.map((b) => (
             <li key={b.slug}>
-              <Link href={`/brands/${b.slug}`} className="flex h-16 items-center justify-center rounded-sm border border-line px-3 text-center font-serif text-[17px] tracking-[0.06em] transition hover:border-charcoal hover:bg-sand">
+              <Link href={`/brands/${b.slug}`} className="flex h-16 items-center justify-center rounded-sm border border-white/15 px-3 text-center font-serif text-[17px] tracking-[0.06em] transition hover:border-charcoal hover:bg-white/5">
                 {b.name}
               </Link>
             </li>

@@ -1,9 +1,9 @@
 import { z } from "zod";
 import { ApiError, handler, limit, ok, parseJson } from "@/lib/api";
 import { prisma } from "@/lib/db";
-import { zEmail, zUaePhone } from "@/lib/validation";
+import { zEmail, zPkPhone } from "@/lib/validation";
 
-const digits = (v: string) => v.replace(/\D/g, "").replace(/^(?:00)?971/, "").replace(/^0/, "");
+const digits = (v: string) => v.replace(/\D/g, "").replace(/^(?:00)?92/, "").replace(/^0/, "");
 
 /**
  * POST /api/orders/track { orderNumber, contact } — guest order tracking.
@@ -18,8 +18,8 @@ export const POST = handler(async (req) => {
   );
   const contact = (body.contact || body.email || "").trim();
   const asEmail = zEmail.safeParse(contact);
-  const asPhone = zUaePhone.safeParse(contact);
-  if (!asEmail.success && !asPhone.success) throw new ApiError(422, "VALIDATION_ERROR", "Enter the email or UAE phone number used at checkout", { contact: "Enter a valid email or UAE phone number" });
+  const asPhone = zPkPhone.safeParse(contact);
+  if (!asEmail.success && !asPhone.success) throw new ApiError(422, "VALIDATION_ERROR", "Enter the email or Pakistan phone number used at checkout", { contact: "Enter a valid email or Pakistan phone number" });
   const order = await prisma.order.findUnique({ where: { orderNumber: body.orderNumber }, select: { orderNumber: true, email: true, phone: true, accessToken: true } });
   const match =
     order &&

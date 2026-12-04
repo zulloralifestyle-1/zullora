@@ -60,7 +60,7 @@ export function Footer({ settings, categories, pages }: { settings: SiteSettings
       <div className="border-b border-white/10">
         <div className="container-luxe grid gap-8 py-12 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-14">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold">The MALAKAND list</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold">The ZULLORA list</p>
             <p className="mt-3 font-serif text-3xl leading-tight sm:text-4xl">New arrivals & private offers, first.</p>
             <p className="mt-2 text-[14px] text-ivory/60">No spam — unsubscribe anytime.</p>
           </div>
@@ -71,7 +71,7 @@ export function Footer({ settings, categories, pages }: { settings: SiteSettings
       <div className="container-luxe grid gap-2 py-10 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-12 lg:py-16">
         <div className="mb-6 lg:mb-0">
           <Logo light />
-          <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-ivory/60">{settings.tagline}. Curated dresses, abayas, shawls and bags. {deliveryNote(settings.defaultShippingFee)}.</p>
+          <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-ivory/60">{settings.tagline}. Perfumes, cosmetics, gifts and watches. {deliveryNote(settings.defaultShippingFee)}.</p>
           <ul className="mt-6 space-y-3 text-[14px]">
             <li>
               <a href={whatsappLink(settings.whatsappNumber, settings.whatsappWelcomeMessage)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-ivory/80 hover:text-ivory">
@@ -96,7 +96,7 @@ export function Footer({ settings, categories, pages }: { settings: SiteSettings
           </ul>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             {social.map(({ href, label, Icon }) => (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`MALAKAND THREADS on ${label}`} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 transition hover:border-gold hover:text-gold">
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`ZULLORA on ${label}`} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 transition hover:border-gold hover:text-gold">
                 <Icon className="h-4 w-4" />
               </a>
             ))}
@@ -140,7 +140,7 @@ export function Footer({ settings, categories, pages }: { settings: SiteSettings
 
       <div className="border-t border-white/10">
         <div className="container-luxe flex flex-col gap-4 py-6 text-[12px] text-ivory/50 lg:flex-row lg:items-center lg:justify-between">
-          <p>© {new Date().getFullYear()} {settings.brandName}. All rights reserved. Prices in AED.</p>
+          <p>© {new Date().getFullYear()} {settings.brandName}. All rights reserved. Prices in PKR.</p>
           {payments.length > 0 && (
             <ul className="flex flex-wrap items-center gap-2" aria-label="Payment methods">
               {payments.map((p) => (

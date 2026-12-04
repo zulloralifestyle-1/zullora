@@ -52,15 +52,15 @@ function useFilterNav() {
   return { params, set, list, toggleList, clear, activeCount, pending };
 }
 
-/** Four price bands (rounded to AED 50) that cover this page's price range. */
+/** Four price bands (rounded to PKR 50) that cover this page's price range. */
 function priceBands(min: number, max: number) {
   if (max - min < 40) return [];
   const step = Math.max(50, Math.ceil((max - min) / 4 / 50) * 50);
   const start = Math.floor(min / 50) * 50;
   const cuts = [1, 2, 3].map((i) => start + i * step).filter((c) => c > min && c < max);
   const bands: { min: number | null; max: number | null; label: string }[] = [];
-  cuts.forEach((c, i) => bands.push({ min: i ? cuts[i - 1] : null, max: c, label: i ? `AED ${cuts[i - 1]} – ${c}` : `Under AED ${c}` }));
-  if (cuts.length) bands.push({ min: cuts[cuts.length - 1], max: null, label: `AED ${cuts[cuts.length - 1]} & above` });
+  cuts.forEach((c, i) => bands.push({ min: i ? cuts[i - 1] : null, max: c, label: i ? `PKR ${cuts[i - 1]} – ${c}` : `Under PKR ${c}` }));
+  if (cuts.length) bands.push({ min: cuts[cuts.length - 1], max: null, label: `PKR ${cuts[cuts.length - 1]} & above` });
   return bands;
 }
 
@@ -202,15 +202,15 @@ function FilterPanel({ facets, hideBrand, showHeader }: { facets: Facets; hideBr
               set({ minPrice: min || null, maxPrice: max || null });
             }}
           >
-            <input inputMode="numeric" pattern="[0-9]*" value={min} onChange={(e) => setMin(e.target.value.replace(/\D/g, ""))} placeholder="Min" aria-label="Minimum price in AED" className="input w-0 flex-1 px-3 py-2 text-[13px]" />
+            <input inputMode="numeric" pattern="[0-9]*" value={min} onChange={(e) => setMin(e.target.value.replace(/\D/g, ""))} placeholder="Min" aria-label="Minimum price in PKR" className="input w-0 flex-1 px-3 py-2 text-[13px]" />
             <span className="text-muted" aria-hidden>–</span>
-            <input inputMode="numeric" pattern="[0-9]*" value={max} onChange={(e) => setMax(e.target.value.replace(/\D/g, ""))} placeholder="Max" aria-label="Maximum price in AED" className="input w-0 flex-1 px-3 py-2 text-[13px]" />
+            <input inputMode="numeric" pattern="[0-9]*" value={max} onChange={(e) => setMax(e.target.value.replace(/\D/g, ""))} placeholder="Max" aria-label="Maximum price in PKR" className="input w-0 flex-1 px-3 py-2 text-[13px]" />
             <button type="submit" className="h-[38px] shrink-0 border border-charcoal px-3 text-[12px] font-semibold uppercase tracking-[0.1em] transition hover:bg-charcoal hover:text-ivory">
               Apply
             </button>
           </form>
           <p className="mt-2 text-[12px] text-muted">
-            Prices on this page: AED {facets.minPrice} – {facets.maxPrice}
+            Prices on this page: PKR {facets.minPrice} – {facets.maxPrice}
           </p>
         </Section>
       )}
@@ -252,7 +252,7 @@ export function ActiveFilters({ facets }: { facets: Facets }) {
   if (params.get("sale")) chips.push({ label: "On sale", remove: () => set({ sale: null }) });
   const lo = params.get("minPrice");
   const hi = params.get("maxPrice");
-  if (lo || hi) chips.push({ label: lo && hi ? `AED ${lo} – ${hi}` : lo ? `AED ${lo} & above` : `Under AED ${hi}`, remove: () => set({ minPrice: null, maxPrice: null }) });
+  if (lo || hi) chips.push({ label: lo && hi ? `PKR ${lo} – ${hi}` : lo ? `PKR ${lo} & above` : `Under PKR ${hi}`, remove: () => set({ minPrice: null, maxPrice: null }) });
   if (!chips.length) return null;
   return (
     <div className="mb-6 flex flex-wrap items-center gap-2">

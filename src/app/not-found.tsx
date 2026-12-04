@@ -6,7 +6,7 @@ export const metadata = { title: "Page not found", robots: { index: false, follo
 export default function NotFound() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-ivory px-6 text-center">
-      <Link href="/" aria-label="MALAKAND THREADS home">
+      <Link href="/" aria-label="ZULLORA home">
         <Logo />
       </Link>
       <p className="eyebrow mt-16">Error 404</p>

@@ -49,7 +49,7 @@ export function stripMarkdown(md: string): string {
 }
 
 export function formatDate(d: Date | string, opts: Intl.DateTimeFormatOptions = { dateStyle: "medium" }) {
-  return new Intl.DateTimeFormat("en-AE", { timeZone: "Asia/Dubai", ...opts }).format(new Date(d));
+  return new Intl.DateTimeFormat("en-PK", { timeZone: "Asia/Karachi", ...opts }).format(new Date(d));
 }
 
 export function formatDateTime(d: Date | string) {

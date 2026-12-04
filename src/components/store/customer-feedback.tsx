@@ -545,7 +545,7 @@ function WriteReviewDialog({ onClose, onPosted }: { onClose: () => void; onPoste
             </fieldset>
 
             {field("name", "Your name", { required: true, auto: "name" })}
-            {field("location", "City / emirate", { auto: "address-level1" })}
+            {field("location", "City / province", { auto: "address-level1" })}
 
             <div className="sm:col-span-2">
               <label htmlFor="fb-text" className="label">
@@ -589,7 +589,7 @@ function WriteReviewDialog({ onClose, onPosted }: { onClose: () => void; onPoste
 
             <label className="flex items-start gap-3 text-[13px] text-charcoal/80 sm:col-span-2">
               <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#0a0a0a]" />
-              <span>I agree that MALAKAND THREADS may show my review, photos, name and city on the website.</span>
+              <span>I agree that ZULLORA may show my review, photos, name and city on the website.</span>
             </label>
             {errors.consent && <p className="field-error -mt-3 sm:col-span-2">{errors.consent}</p>}
 

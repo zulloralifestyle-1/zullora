@@ -24,7 +24,7 @@ const subscribeReduced = (cb: () => void) => {
   return () => mq.removeEventListener("change", cb);
 };
 const pad = (v: number) => String(v).padStart(2, "0");
-const line = (s: HeroBrandSlide) => s.tagline || `Curated ${s.name} pieces, styled for the UAE.`;
+const line = (s: HeroBrandSlide) => s.tagline || `Discover ${s.name}, authentic and delivered across Pakistan.`;
 
 /**
  * Homepage hero — expanding brand panels.
@@ -47,7 +47,7 @@ export function BrandHero({ slides }: { slides: HeroBrandSlide[] }) {
 
   return (
     <section aria-label="Shop by brand" className="relative isolate -mt-[73px] bg-ink text-ivory lg:-mt-[81px]">
-      <h1 className="sr-only">MALAKAND THREADS — shop Pakistani designer labels in the UAE</h1>
+      <h1 className="sr-only">ZULLORA — shop luxury perfumes, cosmetics, gifts and watches in Pakistan</h1>
       {/* ───────── Desktop: expanding panels ───────── */}
       <div className="hidden h-[calc(100svh-36px)] min-h-[620px] flex-col pt-[81px] lg:flex">
         <div className="flex min-h-0 flex-1 gap-[3px]" onMouseEnter={() => setHovering(true)} onMouseLeave={() => setHovering(false)}>
@@ -108,7 +108,7 @@ export function BrandHero({ slides }: { slides: HeroBrandSlide[] }) {
           <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.34em] text-gold">
             <span className="h-px w-8 bg-gold" aria-hidden /> Our brands
           </p>
-          <p className="mt-3 font-serif text-[38px] leading-[1.05] sm:text-[48px]" aria-hidden>Labels you love, delivered across the UAE &amp; worldwide</p>
+          <p className="mt-3 font-serif text-[38px] leading-[1.05] sm:text-[48px]" aria-hidden>Brands you love, delivered across Pakistan</p>
         </div>
         <ul className="mt-7 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:scroll-px-6 sm:px-6 [&::-webkit-scrollbar]:hidden">
           {slides.map((s, k) => (

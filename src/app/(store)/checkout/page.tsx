@@ -4,7 +4,7 @@ import { prisma } from "@/lib/db";
 import { getSettings, publicSettings } from "@/lib/settings";
 import { CheckoutClient } from "./checkout-client";
 
-export const metadata = { ...buildMetadata({ title: "Secure Checkout", description: "Complete your MALAKAND THREADS order.", path: "/checkout" }), robots: PRIVATE_ROBOTS };
+export const metadata = { ...buildMetadata({ title: "Secure Checkout", description: "Complete your ZULLORA order.", path: "/checkout" }), robots: PRIVATE_ROBOTS };
 
 export default async function CheckoutPage() {
   const [user, settings] = await Promise.all([getCustomer(), getSettings()]);

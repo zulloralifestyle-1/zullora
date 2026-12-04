@@ -3,8 +3,8 @@ import { listingMetadata } from "@/lib/listing-meta";
 
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }) {
   return listingMetadata({
-    title: "New Arrivals – Latest Women's Fashion in the UAE",
-    description: "Discover the newest dresses, abayas, shawls and bags at MALAKAND THREADS. Fresh arrivals with prices in AED and delivery across the UAE and worldwide.",
+    title: "New Arrivals – Latest Perfumes, Cosmetics, Gifts & Watches",
+    description: "Discover the newest perfumes, cosmetics, gifts and watches at ZULLORA. Fresh arrivals with prices in PKR and delivery across Pakistan and worldwide.",
     path: "/new-arrivals",
     sp: await searchParams,
   });

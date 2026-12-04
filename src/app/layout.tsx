@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Playfair_Display, Montserrat } from "next/font/google";
 import { DEFAULT_SETTINGS, getSettings } from "@/lib/settings";
 import { siteUrl } from "@/lib/utils";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({ subsets: ["latin"], variable: "--font-cormorant", display: "swap", weight: ["400", "500", "600"], style: ["normal", "italic"] });
-const jost = Jost({ subsets: ["latin"], variable: "--font-jost", display: "swap" });
+const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-cormorant", display: "swap", weight: ["400", "500", "600"], style: ["normal", "italic"] });
+const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-jost", display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
@@ -26,20 +26,20 @@ export async function generateMetadata(): Promise<Metadata> {
       ...(Object.keys(other).length ? { other } : {}),
     },
     icons: { icon: [{ url: "/icon.png", type: "image/png", sizes: "512x512" }, { url: "/brand/favicon-48.png", sizes: "48x48" }], apple: "/apple-icon.png" },
-    openGraph: { siteName: s.brandName, locale: "en_AE", type: "website", images: [{ url: s.seo.ogImage, width: 1200, height: 630, alt: s.brandName }] },
+    openGraph: { siteName: s.brandName, locale: "en_PK", type: "website", images: [{ url: s.seo.ogImage, width: 1200, height: 630, alt: s.brandName }] },
     twitter: { card: "summary_large_image" },
   };
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#0d0c0a",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-AE" dir="ltr" className={`${cormorant.variable} ${jost.variable}`}>
+    <html lang="en-PK" dir="ltr" className={`${playfair.variable} ${montserrat.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -30,7 +30,7 @@ describe("guest checkout without an account", () => {
   });
 
   it("rejects a guest checkout without email", async () => {
-    const res = await checkoutRoute.POST(jsonRequest("/api/checkout", "POST", checkoutInput({ email: "", fullName: "Guest Shopper", phone: "0501112233" })), undefined as never);
+    const res = await checkoutRoute.POST(jsonRequest("/api/checkout", "POST", checkoutInput({ email: "", fullName: "Guest Shopper", phone: "03001112233" })), undefined as never);
     expect(res.status).toBe(422);
   });
 
@@ -38,22 +38,22 @@ describe("guest checkout without an account", () => {
     const p = await makeProduct({ price: 10000, stock: 5 });
     const add = await cartItems.POST(jsonRequest("/api/cart/items", "POST", { variantId: p.variants[0].id, quantity: 1 }), undefined as never);
     expect(add.status).toBe(200);
-    const res = await checkoutRoute.POST(jsonRequest("/api/checkout", "POST", checkoutInput({ email: `guest-${RUN}@example.test`, fullName: "Guest Shopper", phone: "0501112233" })), undefined as never);
+    const res = await checkoutRoute.POST(jsonRequest("/api/checkout", "POST", checkoutInput({ email: `guest-${RUN}@example.test`, fullName: "Guest Shopper", phone: "03001112233" })), undefined as never);
     const body = await res.json();
     expect(res.status).toBe(201);
     const order = await prisma.order.findUniqueOrThrow({ where: { orderNumber: body.data.orderNumber } });
     expect(order).toMatchObject({ email: `guest-${RUN}@example.test`.toLowerCase(), userId: null, fullName: "Guest Shopper", paymentMethod: "COD" });
   });
 
-  it("lets a guest track the order with order number + phone (any UAE format), but not with a wrong phone", async () => {
+  it("lets a guest track the order with order number + phone (any Pakistan format), but not with a wrong phone", async () => {
     const p = await makeProduct({ stock: 5 });
-    const o = await createOrder({ input: noEmail({ phone: "050 444 5566" }), items: [{ variantId: p.variants[0].id, quantity: 1 }], userId: null, ip: null });
-    for (const contact of ["0504445566", "+971504445566", "971 50 444 5566"]) {
+    const o = await createOrder({ input: noEmail({ phone: "03004445566" }), items: [{ variantId: p.variants[0].id, quantity: 1 }], userId: null, ip: null });
+    for (const contact of ["03004445566", "+923004445566", "923004445566"]) {
       const r = await trackRoute.POST(jsonRequest("/api/orders/track", "POST", { orderNumber: o.orderNumber.toLowerCase(), contact }), undefined as never);
       expect(r.status).toBe(200);
       expect((await r.json()).data.url).toContain(`/order/${o.orderNumber}?t=`);
     }
-    const bad = await trackRoute.POST(jsonRequest("/api/orders/track", "POST", { orderNumber: o.orderNumber, contact: "0509999999" }), undefined as never);
+    const bad = await trackRoute.POST(jsonRequest("/api/orders/track", "POST", { orderNumber: o.orderNumber, contact: "03009999999" }), undefined as never);
     expect(bad.status).toBe(404);
     // an order without email can never be matched by an email
     const noMail = await trackRoute.POST(jsonRequest("/api/orders/track", "POST", { orderNumber: o.orderNumber, contact: "x@example.test" }), undefined as never);
@@ -72,8 +72,8 @@ describe("guest checkout without an account", () => {
     const p = await makeProduct({ price: 10000, stock: 10 });
     const item = [{ variantId: p.variants[0].id, quantity: 1 }];
     const input = (phone: string) => noEmail({ phone, couponCode: `GUEST-${RUN}` });
-    await createOrder({ input: input("0507770001"), items: item, userId: null, ip: null });
-    await expect(createOrder({ input: input("0507770001"), items: item, userId: null, ip: null })).rejects.toMatchObject({ code: "COUPON_INVALID" });
-    await expect(createOrder({ input: input("0507770002"), items: item, userId: null, ip: null })).resolves.toBeTruthy();
+    await createOrder({ input: input("03007770001"), items: item, userId: null, ip: null });
+    await expect(createOrder({ input: input("03007770001"), items: item, userId: null, ip: null })).rejects.toMatchObject({ code: "COUPON_INVALID" });
+    await expect(createOrder({ input: input("03007770002"), items: item, userId: null, ip: null })).resolves.toBeTruthy();
   });
 });

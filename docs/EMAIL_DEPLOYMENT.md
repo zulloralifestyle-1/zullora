@@ -13,7 +13,7 @@ This guide covers turning on the order emails on the live site. The code is alre
 | When | Who gets it | Subject |
 |---|---|---|
 | A customer places an order (Cash on Delivery / pay later) | Customer | We Have Received Your Order – Malakand Threads |
-| A customer places an order | **You (admin), once per order** | New Order MT-… – AED … (payment method) |
+| A customer places an order | **You (admin), once per order** | New Order MT-… – PKR … (payment method) |
 | Online card payment confirmed | Customer | Payment Received – Your Order Is Confirmed – Malakand Threads |
 | Online card payment confirmed | **You (admin), once per order** | New Order MT-… |
 | Admin sets the status to **Confirmed** | Customer | Your Order Has Been Confirmed – Malakand Threads |

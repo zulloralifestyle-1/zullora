@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────
-   MALAKAND THREADS — design tokens
+   ZULLORA — design tokens
    ───────────────────────────────────────────── */
 @theme {
-  /* Brand: black, white and gold. */
-  --color-charcoal: #0a0a0a; /* primary ink & dark surfaces */
-  --color-charcoal-soft: #262626;
-  --color-ink: #000000; /* photo/video overlays */
-  --color-ivory: #ffffff;
-  --color-gold: #c6a15b; /* brand gold: accents, lines, text on black */
-  --color-gold-dark: #7d5f27; /* AA gold for text on white (>= 5.5:1) */
-  --color-beige: #e8e8e8;
-  --color-sand: #f5f5f5;
-  --color-muted: #6b6b6b;
-  --color-line: #e5e5e5;
+  /* Brand: ZULLORA logo palette — deep black, antique gold, warm ivory. */
+  --color-charcoal: #0d0c0a; /* primary ink & dark surfaces */
+  --color-charcoal-soft: #26231e;
+  --color-ink: #070605; /* photo/video overlays */
+  --color-ivory: #fbf8f2;
+  --color-gold: #c2a25a; /* brand gold: accents, lines, text on black */
+  --color-gold-dark: #7a5d22; /* AA gold for text on white (>= 5.5:1) */
+  --color-beige: #e9e2d3;
+  --color-sand: #f4efe4;
+  --color-muted: #6b665c;
+  --color-line: #e7dfce;
   --color-success: #2f6b4f;
   --color-danger: #a3271f;
   --color-warning: #8a5a00;
 
   /* Admin panel only (used via the .admin-ui scope below; never on the storefront) */
-  --color-primary: #7b2cff;
-  --color-primary-dark: #6420d6;
-  --color-primary-soft: #f3ecff;
-  --color-navy: #050a24;
+  --color-primary: #8a6a22;
+  --color-primary-dark: #6e5419;
+  --color-primary-soft: #f7f0de;
+  --color-navy: #0d0c0a;
 
   --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-jost), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -66,6 +66,8 @@
   body {
     @apply bg-ivory text-charcoal font-sans antialiased;
     overflow-x: hidden;
+    background-image: radial-gradient(900px 480px at 85% -8%, rgba(194, 162, 90, 0.13), transparent 70%), radial-gradient(700px 400px at -5% 40%, rgba(194, 162, 90, 0.07), transparent 70%);
+    background-attachment: fixed;
   }
   h1, h2, h3, .font-display {
     @apply font-serif font-medium;
@@ -96,11 +98,13 @@
     @apply text-[11px] font-medium uppercase tracking-[0.32em] text-gold-dark;
   }
   .btn-primary {
-    @apply btn bg-charcoal text-ivory hover:bg-gold hover:text-charcoal;
+    @apply btn border border-charcoal bg-charcoal text-ivory hover:border-gold hover:bg-gold hover:text-charcoal;
   }
   .btn-gold {
-    @apply btn bg-gold text-charcoal hover:bg-ivory;
+    @apply btn text-charcoal shadow-[0_8px_24px_-10px_rgba(194,162,90,0.8)] hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-10px_rgba(194,162,90,0.95)];
+    background-image: linear-gradient(120deg, #e6cd90 0%, #c2a25a 45%, #9c7a34 100%);
   }
+  .btn-gold:hover { filter: brightness(1.08); }
   .btn-outline {
     @apply btn border border-charcoal text-charcoal hover:bg-charcoal hover:text-ivory;
   }
@@ -201,17 +205,17 @@
 
 /* ─────────────────────────────────────────────
    ADMIN PANEL theme — scoped to .admin-ui so the storefront is untouched.
-   Re-maps the shared tokens: navy ink, purple accent, cool light-grey surfaces, Inter.
+   Re-maps the shared tokens: black ink, antique-gold accent, warm surfaces, Inter.
    ───────────────────────────────────────────── */
 .admin-ui {
-  --color-charcoal: #050a24;
-  --color-charcoal-soft: #1b2140;
-  --color-gold: #7b2cff;
-  --color-gold-dark: #6420d6;
-  --color-sand: #f4f5f9;
-  --color-beige: #eceef4;
-  --color-line: #e4e6ee;
-  --color-muted: #5e6479;
+  --color-charcoal: #0d0c0a;
+  --color-charcoal-soft: #2a261e;
+  --color-gold: #8a6a22;
+  --color-gold-dark: #6e5419;
+  --color-sand: #f6f3ec;
+  --color-beige: #eee9dc;
+  --color-line: #e8e3d6;
+  --color-muted: #66624f;
   --font-sans: var(--font-admin), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-serif: var(--font-admin), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   font-family: var(--font-sans);

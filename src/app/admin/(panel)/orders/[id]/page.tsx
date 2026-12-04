@@ -11,13 +11,8 @@ import { formatDateTime } from "@/lib/utils";
 import { isHomeCountry, countryName, deliveryCityLine, emirateLabel, ADMIN_ORDER_STATUS_LABELS, PAYMENT_METHOD_LABELS, type OrderStatusValue } from "@/lib/constants";
 import { whatsappLink } from "@/lib/whatsapp";
 import { adminBtnOutline, Card, NoAccess, PageHeader, StatusBadge } from "@/components/admin/ui";
-import { CodPaymentButtons, ConfirmOrderPanel, IntlShippingFeeForm, OrderNoteForm, OrderStatusForm, RevertToPackingButton } from "@/components/admin/order-actions";
+import { CodPaymentButtons, ConfirmOrderPanel, IntlShippingFeeForm, OrderNoteForm, OrderStatusForm } from "@/components/admin/order-actions";
 import { WhatsAppIcon } from "@/components/ui/icons";
-import { CenturyShipmentPanel, type CenturyPanelShipment } from "@/components/admin/century-shipment";
-import { EmailRetryButton } from "@/components/admin/email-history";
-import { AUDIENCE_LABELS, EMAIL_STATUS_LABELS, EMAIL_STATUS_TONE, emailAudience, emailTypeLabel, isRetryable } from "@/lib/email/labels";
-import { centuryConfig } from "@/lib/courier/century";
-import { bookingDefaults, CENTURY, COURIER_ELIGIBLE_STATUSES } from "@/lib/services/courier";
 
 export const metadata = { title: "Order" };
 
@@ -30,13 +25,6 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
     include: { items: true, shipment: true, payments: { orderBy: { createdAt: "asc" } }, history: { orderBy: { createdAt: "asc" } }, notes: { orderBy: { createdAt: "desc" } }, user: { select: { id: true, name: true } } },
   });
   if (!o) notFound();
-  // Notification history (no message bodies or credentials — just what was sent, to whom and the outcome).
-  const emails = await prisma.emailLog.findMany({
-    where: { orderId: o.id },
-    orderBy: { createdAt: "desc" },
-    take: 50,
-    select: { id: true, to: true, subject: true, template: true, status: true, error: true, attempts: true, createdAt: true, sentAt: true },
-  });
   const canWrite = admin.permissions.includes(PERMISSIONS.ORDERS_WRITE);
   const status = o.status as OrderStatusValue;
   const onlinePending = o.paymentMethod === "STRIPE" && o.paymentStatus !== "PAID";
@@ -44,39 +32,8 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
   const waPhone = o.phone.replace(/[^0-9]/g, "");
   const international = !isHomeCountry(o.country);
 
-  // ── Century Express courier panel (all secrets stay server-side; only display data is passed down) ──
-  const cfg = centuryConfig();
-  const sh = o.shipment;
-  const isCentury = sh?.provider === CENTURY;
-  const courierEligible = international
-    ? { ok: false, reason: "International order — Century Express delivers inside the UAE only. Arrange international shipping separately and add the tracking details under Update order." }
-    : !COURIER_ELIGIBLE_STATUSES.includes(status)
-    ? { ok: false, reason: status === "PENDING" ? "Confirm the order first. A courier is booked only after the order is marked Packing Complete." : ["CONFIRMED", "PROCESSING"].includes(status) ? "Pack the parcel, then set the order status to Packing Complete. Book Century Express becomes available at that point." : status === "SHIPPED" || status === "OUT_FOR_DELIVERY" || status === "DELIVERED" ? "This order has already moved past packing, so it cannot be booked from here." : `Orders that are ${ADMIN_ORDER_STATUS_LABELS[status].toLowerCase()} cannot be booked with the courier.` }
-    : onlinePending
-      ? { ok: false, reason: "Online payment has not been confirmed for this order." }
-      : { ok: true };
-  const tracking = isCentury && sh?.trackingData && typeof sh.trackingData === "object" ? (sh.trackingData as unknown as CenturyPanelShipment["tracking"]) : null;
-  const panelShipment: CenturyPanelShipment | null = sh
-    ? {
-        bookingStatus: isCentury ? sh.bookingStatus : null,
-        consignmentNumber: isCentury ? sh.consignmentNumber : null,
-        providerEnv: sh.providerEnv,
-        bookedAt: sh.bookedAt?.toISOString() ?? null,
-        bookingAttempts: sh.bookingAttempts,
-        courierStatus: sh.courierStatus,
-        courierStatusRemark: sh.courierStatusRemark,
-        lastTrackedAt: sh.lastTrackedAt?.toISOString() ?? null,
-        lastError: sh.lastError,
-        lastErrorAt: sh.lastErrorAt?.toISOString() ?? null,
-        payload: isCentury && sh.bookingPayload && typeof sh.bookingPayload === "object" ? (sh.bookingPayload as Record<string, unknown>) : null,
-        tracking,
-        manualTrackingNumber: !isCentury && sh.trackingNumber ? sh.trackingNumber : null,
-      }
-    : null;
-  const defaults = (await bookingDefaults(o.id)) ?? { weightKg: null, city: o.emirate ? emirateLabel(o.emirate) : o.city, specialInstruction: "", codDue: null };
-
   const pendingConfirm = canWrite && status === "PENDING" && allowed.includes("CONFIRMED");
-  // Confirming happens only through the panel above and never books a courier.
+  // Confirming happens only through the panel above.
   const statusOptions = pendingConfirm ? allowed.filter((x) => x !== "CONFIRMED") : allowed;
 
   return (
@@ -88,7 +45,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
         actions={
           <>
             <a href={`/api/orders/${o.orderNumber}/invoice?t=${o.accessToken}`} target="_blank" rel="noopener" className={adminBtnOutline}><FileText className="h-4 w-4" aria-hidden /> Invoice PDF</a>
-            <a href={whatsappLink(waPhone, `Hello ${o.fullName.split(" ")[0]}, this is MALAKAND THREADS regarding your order ${o.orderNumber}.`)} target="_blank" rel="noopener noreferrer" className={adminBtnOutline}><WhatsAppIcon className="h-4 w-4" /> WhatsApp customer</a>
+            <a href={whatsappLink(waPhone, `Hello ${o.fullName.split(" ")[0]}, this is ZULLORA regarding your order ${o.orderNumber}.`)} target="_blank" rel="noopener noreferrer" className={adminBtnOutline}><WhatsAppIcon className="h-4 w-4" /> WhatsApp customer</a>
           </>
         }
       />
@@ -99,8 +56,8 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
         <div><p className="text-[12px] text-muted">Payment</p><div className="mt-1 flex flex-wrap items-center gap-2 text-[13px]">{PAYMENT_METHOD_LABELS[o.paymentMethod]} <StatusBadge status={o.paymentStatus} /></div></div>
         <div><p className="text-[12px] text-muted">Total</p><p className="mt-0.5 text-[18px] font-semibold tabular-nums">{formatAED(o.total)}</p></div>
         <div>
-          <p className="text-[12px] text-muted">Courier</p>
-          <p className="mt-0.5 text-[13px] font-medium">{panelShipment?.consignmentNumber ? `Century Express · ${panelShipment.consignmentNumber}` : o.shipment?.trackingNumber ? `${o.shipment.courier ?? "Courier"} · ${o.shipment.trackingNumber}` : <span className="text-muted">Not booked</span>}{panelShipment?.consignmentNumber && panelShipment.providerEnv && <span className={`ml-2 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase ${panelShipment.providerEnv === "live" ? "bg-success/15 text-success" : "bg-warning/15 text-warning"}`}>{panelShipment.providerEnv === "live" ? "Live" : "UAT test"}</span>}</p>
+          <p className="text-[12px] text-muted">Delivery</p>
+          <p className="mt-0.5 text-[13px] font-medium">{o.shipment?.trackingNumber ? `${o.shipment.courier ?? "Courier"} · ${o.shipment.trackingNumber}` : <span className="font-normal text-muted">Not shipped yet</span>}</p>
         </div>
         {(o.couponCode || international) && (
           <div className="flex flex-wrap gap-2 sm:col-span-2 lg:col-span-4">
@@ -153,12 +110,12 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
             </dl>
           </Card>
 
-          <Card title="Order status" description="Change the status here. The customer is emailed when “Notify customer” is ticked.">
+          <Card title="Order status" description="Change the status here. Add tracking details when you hand the parcel to a courier.">
             {canWrite && (
               <div className="mb-5 border-b border-line pb-5">
-                {admin.role.key === "super_admin" && status === "SHIPPED" && !o.shipment?.consignmentNumber && !o.shipment?.bookedAt && (!o.shipment?.bookingStatus || o.shipment.bookingStatus === "FAILED") && !o.shipment?.trackingNumber?.trim() && !o.shipment?.trackingUrl?.trim() && <div className="mb-4"><RevertToPackingButton orderId={o.id} /></div>}
                 <OrderStatusForm
                   orderId={o.id}
+                  currentStatus={status}
                   allowed={statusOptions}
                   paymentMethod={o.paymentMethod}
                   paymentStatus={o.paymentStatus}
@@ -179,40 +136,6 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
                 </li>
               ))}
             </ol>
-          </Card>
-
-          <Card title="Century Express courier" description="Booking is manual: mark the order Packing Complete, then click Book Century Express (once per order). Confirming never books a courier.">
-            <CenturyShipmentPanel
-              orderId={o.id}
-              config={cfg.ok ? { ok: true, env: cfg.config.env } : { ok: false, reason: cfg.reason }}
-              eligible={courierEligible}
-              canWrite={canWrite}
-              canDiscardTest={admin.role.key === "super_admin"}
-              shipment={panelShipment}
-              defaults={defaults}
-            />
-          </Card>
-
-          <Card title="Email notification history" actions={<Link href="/admin/emails" className="text-[13px] font-medium text-primary hover:underline">Email Logs</Link>}>
-            {emails.length === 0 ? (
-              <p className="text-[13px] text-muted">No emails recorded for this order yet.</p>
-            ) : (
-              <ul className="divide-y divide-line text-[13px]">
-                {emails.map((e) => (
-                  <li key={e.id} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 py-2.5 first:pt-0">
-                    <div className="min-w-0">
-                      <p className="font-medium">{emailTypeLabel(e.template)} <span className="text-[12px] font-normal text-muted">({AUDIENCE_LABELS[emailAudience(e.template) ?? "admin-other"]})</span></p>
-                      <p className="break-all text-[12px] text-muted">To {e.to} · {formatDateTime(e.sentAt ?? e.createdAt)}{e.attempts > 1 ? ` · ${e.attempts} attempts` : ""}</p>
-                      {e.error && e.status !== "SENT" && e.status !== "LOGGED" && <p className="mt-0.5 text-[12px] text-danger">{e.error}</p>}
-                    </div>
-                    <span className="flex items-center gap-2">
-                      <span className={`rounded-full px-2.5 py-0.5 text-[11.5px] font-medium ${EMAIL_STATUS_TONE[e.status] ?? "bg-sand text-charcoal"}`}>{EMAIL_STATUS_LABELS[e.status] ?? e.status}</span>
-                      {canWrite && isRetryable(e.status, e.template) && <EmailRetryButton emailId={e.id} />}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
           </Card>
 
           <Card title="Internal notes" description="Only staff can see these.">

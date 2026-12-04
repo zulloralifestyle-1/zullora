@@ -19,7 +19,7 @@ export function CartDrawer() {
         <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
           <ShoppingBag className="h-10 w-10 text-gold" aria-hidden />
           <p className="mt-5 font-serif text-2xl">Your bag is empty</p>
-          <p className="mt-2 text-[14px] text-muted">Discover our latest dresses, shawls and bags.</p>
+          <p className="mt-2 text-[14px] text-muted">Discover our latest perfumes, cosmetics, gifts and watches.</p>
           <Link href="/shop" onClick={close} className="btn-primary mt-8">
             Start shopping
           </Link>

@@ -1,6 +1,6 @@
-# MALAKAND THREADS — Premium UAE Fashion E-commerce
+# ZULLORA — Premium UAE Fashion E-commerce
 
-Production-ready online store for **MALAKAND THREADS** (domain: `https://malakandthreadsuae.com`) — women's dresses, abayas, premium shawls and fashion bags for the UAE, priced in AED with Cash on Delivery and online card payment.
+Production-ready online store for **ZULLORA** (domain: `https://zullora.pk`) — women's dresses, abayas, premium shawls and fashion bags for the UAE, priced in AED with Cash on Delivery and online card payment.
 
 | Layer | Technology |
 |---|---|
@@ -67,5 +67,5 @@ All guides are in [`docs/`](docs):
 
 - The 27 seeded products are **demonstration products** using licensed Unsplash photography (`isDemo = true`, labelled "Demo product" on the site and excluded from the Google Merchant feed). Replace them with real inventory and photos.
 - Legal/policy pages contain `[bracketed]` placeholders and are flagged **needs review** in Admin → Pages.
-- Brand pages state that MALAKAND THREADS is an independent retailer. Do not claim authorised-reseller status unless verified.
+- Brand pages state that ZULLORA is an independent retailer. Do not claim authorised-reseller status unless verified.
 - Stripe, SMTP, the WhatsApp Channel URL and Google verification IDs require the owner's accounts — see the setup guides.

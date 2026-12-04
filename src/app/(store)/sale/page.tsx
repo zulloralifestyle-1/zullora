@@ -3,8 +3,8 @@ import { listingMetadata } from "@/lib/listing-meta";
 
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }) {
   return listingMetadata({
-    title: "Sale – Women's Dresses, Shawls & Bags on Offer in the UAE",
-    description: "Shop sale items at MALAKAND THREADS: reduced prices on selected dresses, abayas, shawls and bags. Prices in AED, Cash on Delivery available.",
+    title: "Sale – Perfumes, Cosmetics, Gifts & Watches on Offer in Pakistan",
+    description: "Shop sale items at ZULLORA: reduced prices on selected perfumes, cosmetics, gifts and watches. Prices in PKR, Cash on Delivery available.",
     path: "/sale",
     sp: await searchParams,
   });

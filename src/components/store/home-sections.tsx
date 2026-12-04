@@ -87,7 +87,7 @@ export function BrandStrip({ title, subtitle, brands }: { title: string; subtitl
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-center text-[12px] text-muted">MALAKAND THREADS is an independent retailer. Brand names describe the products offered and do not imply official partnership.</p>
+        <p className="mt-6 text-center text-[12px] text-muted">ZULLORA is an independent retailer. Brand names describe the products offered and do not imply official partnership.</p>
         <div className="mt-6 text-center">
           <Link href="/brands" className="btn-ghost">
             View all brands <ArrowRight className="h-4 w-4" aria-hidden />
@@ -136,7 +136,7 @@ export function WhatsAppBand({ title, subtitle, number, channelUrl }: { title: s
           {subtitle && <p className="mt-4 max-w-xl text-[16px] text-ivory/70">{subtitle}</p>}
         </Reveal>
         <Reveal delay={0.1} className="flex flex-col gap-3 sm:flex-row lg:justify-end">
-          <a href={whatsappLink(number, "Hello MALAKAND THREADS, I'd like some help choosing an outfit.")} target="_blank" rel="noopener noreferrer" className="btn-gold">
+          <a href={whatsappLink(number, "Hello ZULLORA, I'd like some help choosing an outfit.")} target="_blank" rel="noopener noreferrer" className="btn-gold">
             <WhatsAppIcon className="h-4 w-4" /> Chat on WhatsApp
           </a>
           {channelUrl ? (
@@ -173,7 +173,7 @@ export function NewsletterBand({ title, subtitle }: { title: string; subtitle?: 
 
 export function TrustBar({ freeThreshold, returnsDays }: { freeThreshold: number; returnsDays: number }) {
   const items = [
-    { Icon: Truck, title: "UAE & worldwide delivery", text: freeThreshold > 0 ? `Free on orders over ${formatAED(freeThreshold).replace(".00", "")}` : "AED 17 across the UAE (charges may vary according to your location" },
+    { Icon: Truck, title: "Nationwide & worldwide delivery", text: freeThreshold > 0 ? `Free on orders over ${formatAED(freeThreshold).replace(".00", "")}` : "Rs. 250 across Pakistan (charges may vary according to your location)" },
     { Icon: CreditCard, title: "Cash on Delivery", text: "Or pay securely by card" },
     { Icon: RotateCcw, title: "Easy returns", text: `Within ${returnsDays} days of delivery` },
     { Icon: MessageCircle, title: "WhatsApp support", text: "Styling & sizing help" },
@@ -199,12 +199,12 @@ export function ServicePromise() {
   const items = [
     { Icon: BadgeCheck, title: "Carefully curated", text: "Every piece is selected for fabric, finish and fit." },
     { Icon: ShieldCheck, title: "Secure checkout", text: "Card payments are processed by a PCI-compliant provider — we never see your card number." },
-    { Icon: Truck, title: "Delivered to your door", text: "Delivery charges 17 dirham across UAE (charges may vary according to your location) and worldwide delivery, with order updates by email." },
+    { Icon: Truck, title: "Delivered to your door", text: "Delivery charges Rs. 250 across Pakistan (charges may vary according to your location) and worldwide delivery, with order updates by email." },
   ];
   return (
     <section className="container-luxe py-20" aria-label="Why shop with us">
       <Reveal>
-        <SectionHeading eyebrow="Why MALAKAND THREADS" title="Shop with confidence" align="center" />
+        <SectionHeading eyebrow="Why ZULLORA" title="Shop with confidence" align="center" />
       </Reveal>
       <div className="grid gap-10 md:grid-cols-3">
         {items.map(({ Icon, title, text }, i) => (

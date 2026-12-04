@@ -21,10 +21,10 @@ export type HeroData = {
 };
 
 const CATEGORIES = [
-  { label: "Dresses", href: "/category/womens-dresses" },
-  { label: "Shawls", href: "/category/shawls" },
-  { label: "Bags", href: "/category/bags" },
-  { label: "Sale", href: "/sale" },
+  { label: "Perfumes", href: "/category/perfumes" },
+  { label: "Cosmetics", href: "/category/cosmetics" },
+  { label: "Gifts", href: "/category/gifts" },
+  { label: "Watches", href: "/category/watches" },
 ];
 
 /**
@@ -48,7 +48,7 @@ export function Hero({ hero }: { hero: HeroData }) {
     return () => window.clearTimeout(id);
   }, [hero.videoUrl]);
 
-  // "Elegance, Woven for the Emirates" → plain first clause, italic gold second clause.
+  // "Elegance, Crafted for Pakistan" → plain first clause, italic gold second clause.
   const comma = hero.title.indexOf(",");
   const lead = comma > 0 ? hero.title.slice(0, comma + 1) : hero.title;
   const accent = comma > 0 ? hero.title.slice(comma + 1).trim() : "";
@@ -112,7 +112,7 @@ export function Hero({ hero }: { hero: HeroData }) {
               {hero.eyebrow}
             </motion.p>
           )}
-          <h1 className="font-serif text-[44px] leading-[1.04] tracking-[-0.015em] sm:text-[60px] xl:text-[74px]">
+          <h1 className="font-serif text-[38px] leading-[1.08] tracking-[-0.01em] sm:text-[52px] xl:text-[64px]">
             {leadWords.map((w, i) => word(w, i, i === leadWords.length - 1 && !accentWords.length, false))}
             {accentWords.length > 0 && <br className="hidden sm:block" />}
             {accentWords.length > 0 && " "}

@@ -12,7 +12,7 @@ export const GET = handler(async (req) => {
   const where = adminOrderWhere(new URL(req.url).searchParams);
   const orders = await prisma.order.findMany({ where, include: { items: true, shipment: true }, orderBy: { createdAt: "desc" }, take: 20000 });
   const csv = toCsv(
-    ["order_number", "date", "status", "payment_method", "payment_status", "customer", "email", "phone", "country", "emirate_or_region", "postal_code", "city", "area", "items", "subtotal_aed", "discount_aed", "shipping_aed", "cod_fee_aed", "vat_aed", "total_aed", "coupon", "courier", "tracking"],
+    ["order_number", "date", "status", "payment_method", "payment_status", "customer", "email", "phone", "country", "emirate_or_region", "postal_code", "city", "area", "items", "subtotal_pkr", "discount_pkr", "shipping_pkr", "cod_fee_pkr", "vat_pkr", "total_pkr", "coupon", "courier", "tracking"],
     orders.map((o) => [
       o.orderNumber,
       o.createdAt,

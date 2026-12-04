@@ -48,7 +48,7 @@ export function calculateTotals(input: PricingInput): PricingResult {
   const c = input.coupon;
   if (c) {
     if (c.minSubtotal && subtotal < c.minSubtotal) {
-      couponError = `Minimum order of AED ${(c.minSubtotal / 100).toFixed(2)} required for this coupon`;
+      couponError = `Minimum order of PKR ${(c.minSubtotal / 100).toFixed(2)} required for this coupon`;
     } else {
       couponApplied = true;
       if (c.type === "PERCENTAGE") {

@@ -86,7 +86,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: SP 
         }))}
       />
       <AdminPagination basePath="/admin/products" params={sp} page={page} totalPages={Math.ceil(total / PER)} />
-      <p className="mt-6 text-[12px] text-muted">CSV columns: product_sku, name, slug, status, brand_slug, category_slug, regular_price_aed, sale_price_aed, cost_price_aed, short_description, description, material, is_featured, is_best_seller, is_new_arrival, is_demo, image_urls (separated by |), variant_sku, size, color, color_hex, stock, seo_title, seo_description. One row per variant.</p>
+      <p className="mt-6 text-[12px] text-muted">CSV columns: product_sku, name, slug, status, brand_slug, category_slug, regular_price_pkr, sale_price_pkr, cost_price_pkr, short_description, description, material, is_featured, is_best_seller, is_new_arrival, is_demo, image_urls (separated by |), variant_sku, size, color, color_hex, stock, seo_title, seo_description. One row per variant.</p>
     </div>
   );
 }

@@ -20,7 +20,7 @@ export function AdminLoginForm() {
   return (
     <div className="w-full max-w-sm">
       <div className="mb-7 flex flex-col items-center">
-        <Image src="/brand/logo-black.webp" alt="MALAKAND THREADS" width={180} height={41} className="h-auto w-[180px]" priority />
+        <Image src="/brand/logo-black.webp" alt="ZULLORA" width={150} height={68} className="h-auto w-[150px]" priority />
         <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary">Admin</p>
       </div>
       <form
@@ -58,7 +58,7 @@ export function AdminLoginForm() {
           <Link href="/admin/forgot-password" className="font-medium text-primary hover:underline">Forgot password?</Link>
         </p>
       </form>
-      <p className="mt-6 text-center text-[12px] text-muted">Access is restricted to authorised MALAKAND THREADS staff. All actions are logged.</p>
+      <p className="mt-6 text-center text-[12px] text-muted">Access is restricted to authorised ZULLORA staff. All actions are logged.</p>
     </div>
   );
 }
