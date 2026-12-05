@@ -101,7 +101,7 @@ export function SettingsForm({ initial, integrations, rates }: { initial: SiteSe
       </Card>
       <Card id="whatsapp" title="WhatsApp">
         <div className="grid gap-4 sm:grid-cols-2">
-          {text("whatsappNumber", "WhatsApp number", "International format, digits only, e.g. 923415219549")}
+          {text("whatsappNumber", "WhatsApp number", "International format, digits only, e.g. 923415219594")}
           {text("whatsappChannelUrl", "WhatsApp Channel URL", "Paste the official https://whatsapp.com/channel/… link when available. Leave empty to hide.")}
           <div className="sm:col-span-2">{text("whatsappWelcomeMessage", "Default pre-filled message")}</div>
         </div>

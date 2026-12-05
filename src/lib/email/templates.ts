@@ -16,7 +16,7 @@ function layout(title: string, bodyHtml: string, preheader = "") {
 <tr><td style="padding:32px 28px;font-size:15px;line-height:1.6">${bodyHtml}</td></tr>
 <tr><td style="padding:20px 28px;background:#FFFFFF;font-size:12px;color:#6b6b6b;text-align:center;line-height:1.6">
 ZULLORA · Luxury lifestyle in Pakistan<br>
-WhatsApp / Phone: +92 341 5219549 · <a href="mailto:contact@zullora.com" style="color:#0A0A0A">contact@zullora.com</a><br>
+WhatsApp / Phone: +92 341 5219594 · <a href="mailto:contact@zullora.com" style="color:#0A0A0A">contact@zullora.com</a><br>
 <a href="${absoluteUrl("/")}" style="color:#0A0A0A">${esc(absoluteUrl("/").replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a></td></tr>
 </table></td></tr></table></body></html>`;
 }
