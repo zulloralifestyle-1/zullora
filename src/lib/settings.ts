@@ -43,7 +43,7 @@ export type SiteSettings = {
 export const DEFAULT_SETTINGS: SiteSettings = {
   brandName: BRAND_NAME,
   tagline: "Every moment deserves elegance",
-  logoUrl: "/brand/logo-dark.webp",
+  logoUrl: "/brand/zullora-logo-v2.webp",
   siteDomain: PRODUCTION_URL,
   contactEmail: CONTACT_EMAIL,
   contactPhone: CONTACT_PHONE,

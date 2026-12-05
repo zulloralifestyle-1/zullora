@@ -153,7 +153,7 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
       <header
         className={cn(
           "sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow,color] duration-500",
-          clear ? "border-charcoal/15 bg-transparent text-charcoal" : "border-gold/25 bg-[#eeede9] text-charcoal",
+          clear ? "border-charcoal/15 bg-transparent text-charcoal" : "border-gold/25 bg-white text-charcoal",
           compact && !clear && "shadow-[0_10px_30px_-12px_rgba(0,0,0,0.15)]",
         )}
         onMouseLeave={leave}
@@ -169,7 +169,7 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
           </div>
 
           <Link href="/" className="shrink-0" title="ZULLORA — home">
-            <Logo priority />
+            <Logo priority raised className="h-[54px] sm:h-[66px] lg:h-[78px]" />
           </Link>
 
           <nav aria-label="Main" className="hidden h-full min-w-0 flex-1 justify-center lg:flex">

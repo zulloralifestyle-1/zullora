@@ -117,7 +117,7 @@ export function AdminShell({ user, children }: { user: { name: string; email: st
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-navy text-[13px] font-bold text-white">Z</span>
           ) : (
             <span className="leading-none">
-              <Image src="/brand/logo-dark.webp" alt="ZULLORA" width={96} height={51} className="h-auto w-[96px]" priority />
+              <Image src="/brand/zullora-logo-v2.webp" alt="ZULLORA" width={1260} height={590} className="h-auto w-[104px] rounded" priority />
               <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.22em] text-primary">Admin</span>
             </span>
           )}
@@ -210,7 +210,7 @@ export function AdminShell({ user, children }: { user: { name: string; email: st
           <button type="button" onClick={() => setOpen(true)} className="-ml-1 rounded-lg p-2 hover:bg-sand" aria-label="Open menu" aria-expanded={open}>
             <Menu className="h-5 w-5" />
           </button>
-          <Image src="/brand/logo-dark.webp" alt="ZULLORA admin" width={80} height={43} className="h-auto w-[80px]" />
+          <Image src="/brand/zullora-logo-v2.webp" alt="ZULLORA admin" width={1260} height={590} className="h-auto w-[84px] rounded" />
           <a href="/" target="_blank" rel="noopener" className="ml-auto flex items-center gap-1 rounded-lg px-2 py-1.5 text-[12.5px] text-muted hover:bg-sand">
             <ExternalLink className="h-4 w-4" aria-hidden /> Store
           </a>

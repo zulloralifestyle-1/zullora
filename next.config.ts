@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["pdfkit", "@node-rs/argon2", "sharp", "mariadb"],
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [60, 75, 85],
+    qualities: [60, 75, 85, 90],
     deviceSizes: [360, 480, 640, 768, 1024, 1280, 1600, 1920],
     minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [

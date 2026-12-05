@@ -8,6 +8,7 @@ import { useStore } from "@/components/providers/store";
 import { Price } from "@/components/ui/primitives";
 import { discountPercent, isComingSoonPrice } from "@/lib/money";
 import { cn } from "@/lib/utils";
+import { ShowcaseCard } from "./home-extra";
 import type { ProductCard as Card } from "@/lib/services/catalog";
 
 export function ProductCard({ product, priority = false, sizes = "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw", headingLevel = 3 }: { product: Card; priority?: boolean; sizes?: string; headingLevel?: 2 | 3 }) {
@@ -104,11 +105,11 @@ export function ProductCard({ product, priority = false, sizes = "(max-width: 64
   );
 }
 
-export function ProductGrid({ products, priorityCount = 0, cols = 4, headingLevel = 3 }: { products: Card[]; priorityCount?: number; cols?: 3 | 4; headingLevel?: 2 | 3 }) {
+export function ProductGrid({ products, cols = 4 }: { products: Card[]; priorityCount?: number; cols?: 3 | 4; headingLevel?: 2 | 3 }) {
   return (
     <div className={cn("grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3", cols === 4 && "lg:grid-cols-4")}>
       {products.map((p, i) => (
-        <ProductCard key={p.id} product={p} priority={i < priorityCount} headingLevel={headingLevel} sizes={cols === 3 ? "(max-width: 768px) 50vw, 30vw" : undefined} />
+        <ShowcaseCard key={p.id} product={p} index={i % 4} light />
       ))}
     </div>
   );

@@ -20,7 +20,7 @@ export function AdminLoginForm() {
   return (
     <div className="w-full max-w-sm">
       <div className="mb-7 flex flex-col items-center">
-        <Image src="/brand/logo-dark.webp" alt="ZULLORA" width={150} height={80} className="h-auto w-[150px]" priority />
+        <Image src="/brand/zullora-logo-v2.webp" alt="ZULLORA" width={1260} height={590} className="h-auto w-[190px] rounded-md" priority />
         <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary">Admin</p>
       </div>
       <form

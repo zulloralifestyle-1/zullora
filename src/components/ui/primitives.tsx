@@ -7,21 +7,22 @@ import { BackButton } from "./back-button";
 import { cn } from "@/lib/utils";
 
 /**
- * The official ZULLORA logo, used exactly as supplied (public/brand/zullora-logo.webp, lossless crop of the
+ * The official ZULLORA logo, used exactly as supplied (public/brand/zullora-logo-v2.webp, lossless crop of the
  * approved artwork - no recolouring or reshaping). It carries its own paper tone, so the header and footer use the matching tone and the
  * logo sits seamlessly on it.
  */
-export function Logo({ className, priority = false }: { light?: boolean; className?: string; priority?: boolean }) {
+/** `raised`: the same artwork cut out of its paper background, with a layered shadow so it stands off the bar (used in the header). */
+export function Logo({ className, priority = false, raised = false }: { light?: boolean; className?: string; priority?: boolean; raised?: boolean }) {
   return (
     <span className={cn("relative inline-block aspect-[1260/590] h-[50px] select-none sm:h-[62px] lg:h-[72px]", className)}>
       <Image
-        src="/brand/zullora-logo.webp"
+        src={raised ? "/brand/zullora-logo-cutout.webp" : "/brand/zullora-logo-v2.webp"}
         alt="ZULLORA Luxury Lifestyle"
         fill
         priority={priority}
         quality={90}
         sizes="140px"
-        className="object-contain"
+        className={cn("object-contain", raised && "[filter:drop-shadow(0_1px_1px_rgba(0,0,0,0.30))_drop-shadow(0_5px_6px_rgba(90,70,20,0.16))] contrast-[1.06] saturate-[1.08]")}
       />
     </span>
   );

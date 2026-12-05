@@ -54,7 +54,7 @@ export function Footer({ settings, categories, pages }: { settings: SiteSettings
   const payments = [...(settings.codEnabled ? ["Cash on Delivery"] : []), ...(cardsEnabled ? ["Visa", "Mastercard", "Apple Pay"] : [])];
 
   return (
-    <footer className="bg-[#eeede9] text-charcoal" aria-labelledby="footer-heading">
+    <footer className="bg-[#edece7] text-charcoal" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">Footer</h2>
 
       <div className="border-b border-charcoal/10">

@@ -11,8 +11,8 @@ function layout(title: string, bodyHtml: string, preheader = "") {
 <span style="display:none;max-height:0;overflow:hidden">${esc(preheader)}</span>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;padding:32px 12px"><tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #E5E5E5">
-<tr><td style="background:#0A0A0A;padding:28px;text-align:center">
-<img src="${absoluteUrl("/brand/logo-gold.png")}" width="170" alt="ZULLORA" style="display:inline-block;width:170px;height:auto;border:0;color:#FFFFFF;font-family:Helvetica,Arial,sans-serif;font-size:20px;letter-spacing:4px"></td></tr>
+<tr><td style="background:#edece7;padding:22px;text-align:center">
+<img src="${absoluteUrl("/brand/zullora-logo-email.jpg")}" width="260" alt="ZULLORA" style="display:inline-block;width:260px;max-width:100%;height:auto;border:0;color:#0A0A0A;font-family:Helvetica,Arial,sans-serif;font-size:20px;letter-spacing:4px"></td></tr>
 <tr><td style="padding:32px 28px;font-size:15px;line-height:1.6">${bodyHtml}</td></tr>
 <tr><td style="padding:20px 28px;background:#FFFFFF;font-size:12px;color:#6b6b6b;text-align:center;line-height:1.6">
 ZULLORA · Luxury lifestyle in Pakistan<br>

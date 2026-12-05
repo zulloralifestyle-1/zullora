@@ -14,6 +14,7 @@ import { toDriverConfig } from "../src/lib/db-url";
 import { seedRoles, seedShipping } from "./seed-lib";
 import { BLOG_CATEGORIES, BLOG_POSTS, PAGES } from "./seed-content";
 import { PK_BLOG_CATEGORIES, PK_BLOG_POSTS } from "./seed-blog-pk";
+import { WATCHES, WATCH_CATEGORY_IMAGES } from "./seed-watches";
 import { CATEGORIES as SEED_CATEGORIES, PRODUCTS as SEED_PRODUCTS, HOMEPAGE_SECTIONS, PROMO_BANNERS, CATEGORY_DISCOVER_SLUGS, OLD_DISCOVER_SLUGS } from "./seed-catalog";
 
 const url = process.env.DATABASE_URL;
@@ -151,6 +152,60 @@ async function main() {
     created++;
   }
   console.log(`✔ ${created} sample products created`);
+  }
+
+  if (process.env.SEED_DEMO_PRODUCTS !== "true") await seedWatchCollection(); // the e2e test database keeps its sample products
+
+  async function seedWatchCollection() {
+    console.log("Seeding watch collection…");
+    const cats = new Map((await prisma.category.findMany({ where: { slug: { in: ["watches", "mens-watches", "womens-watches"] } }, select: { id: true, slug: true, parentId: true } })).map((c) => [c.slug, c]));
+    const parent = cats.get("watches");
+    if (!parent) return;
+    // Remove the sample (demo) watches; products added by the owner are never touched.
+    const removed = await prisma.product.deleteMany({ where: { isDemo: true, OR: [{ categoryId: { in: [...cats.values()].map((c) => c.id) } }, { categories: { some: { categoryId: { in: [...cats.values()].map((c) => c.id) } } } }] } });
+    let created = 0;
+    for (const [idx, w] of WATCHES.entries()) {
+      if (await prisma.product.findUnique({ where: { slug: w.slug }, select: { id: true } })) continue;
+      const cat = cats.get(w.cat)!;
+      const regular = PKR(w.price);
+      const sale = w.sale ? PKR(w.sale) : null;
+      const base = `/images/products/watches/${w.slug}`;
+      const stock = 8 + ((idx * 5) % 9);
+      const product = await prisma.product.create({
+        data: {
+          name: w.name,
+          slug: w.slug,
+          sku: w.sku,
+          shortDescription: w.short,
+          description: w.desc,
+          categoryId: cat.id,
+          regularPrice: regular,
+          salePrice: sale,
+          price: sale ?? regular,
+          isOnSale: Boolean(sale),
+          material: w.material,
+          status: "ACTIVE",
+          isDemo: false,
+          createdAt: new Date(Date.now() - idx * 60_000), // listing is newest-first: watches first, then bracelets
+          isFeatured: Boolean(w.flags?.featured),
+          isBestSeller: Boolean(w.flags?.best),
+          isNewArrival: Boolean(w.flags?.isNew),
+          isTrending: Boolean(w.flags?.trending),
+          seoDescription: `${w.short} Shop online at ZULLORA with prices in PKR, Cash on Delivery and delivery across Pakistan.`.slice(0, 300),
+          images: { create: [{ url: `${base}.webp`, alt: w.name, sortOrder: 0 }, ...(w.second ? [{ url: `${base}-hover.webp`, alt: `${w.name} on the wrist`, sortOrder: 1 }] : [])] },
+          categories: { create: [cat.id, parent.id].filter((v, i, a) => a.indexOf(v) === i).map((categoryId) => ({ categoryId })) },
+          variants: { create: [{ sku: w.sku, size: null, color: null, colorHex: null, stock, sortOrder: 0 }] },
+        },
+        include: { variants: true },
+      });
+      await prisma.inventoryTransaction.createMany({ data: product.variants.map((v) => ({ variantId: v.id, change: v.stock, stockAfter: v.stock, reason: "INITIAL" as const, note: "Seed stock" })) });
+      created++;
+    }
+    // Cover photos: only replace the old sample-watch photos, never an image chosen in the admin panel.
+    for (const [slug, image] of Object.entries(WATCH_CATEGORY_IMAGES)) {
+      await prisma.category.updateMany({ where: { slug, OR: [{ image: null }, { image: { startsWith: "/images/products/watches/" } }] }, data: { image } });
+    }
+    console.log(`✔ Watches: ${removed.count} sample products removed, ${created} added`);
   }
 
   console.log("Seeding homepage, banners & settings…");
