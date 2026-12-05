@@ -76,7 +76,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   analytics: {
     ga4Id: "",
     gtmId: "",
-    googleSiteVerification: "txnHgs6tU8MCzYs7Rc-y6PYbdkzXH9_WbYvX9xHFQ5A", // Google Search Console (HTML tag method)
+    googleSiteVerification: "J31ImqhOpPK2CFQAMx-ohLY54wqeDbAW76sY1_FezhI", // Google Search Console (HTML tag method)
     bingSiteVerification: "",
     merchantCenterVerification: "",
     metaPixelId: "",
