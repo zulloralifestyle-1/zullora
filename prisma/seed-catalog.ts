@@ -13,6 +13,7 @@ export type SeedCategory = {
 };
 
 const img = (group: string, slug: string) => `/images/products/${group}/${slug}.webp`;
+const catImg = (slug: string) => `/images/categories/${slug}.webp`;
 
 export const CATEGORIES: SeedCategory[] = [
   {
@@ -33,6 +34,17 @@ Not sure what to choose? Read our guide: [How to choose a perfume that lasts](/b
       { name: "Unisex Perfumes", slug: "unisex-perfumes", image: img("perfumes", "santal-blanc"), description: "Fragrances to be shared." },
       { name: "Oud & Attar", slug: "oud-attar", image: img("perfumes", "musk-al-layl-attar"), description: "Traditional oud and concentrated attar oils." },
     ],
+  },
+  {
+    name: "Attars",
+    slug: "attars",
+    image: img("gifts", "attar-oud-hamper"),
+    description: "Concentrated, alcohol-free attar oils and traditional oud, made to last all day.",
+    seoTitle: "Buy Attars Online in Pakistan",
+    seoDescription: "Shop pure attars, oud oils and concentrated perfume oils online in Pakistan. Prices in PKR with Cash on Delivery and nationwide delivery.",
+    content: `## Attars & concentrated oils
+
+Alcohol-free attars with long, skin-close wear — a favourite for Pakistani weather and for gifting. Not sure how to wear one? Read [How to choose a perfume that lasts](/blog/choose-a-perfume-that-lasts).`,
   },
   {
     name: "Cosmetics",
@@ -75,6 +87,30 @@ Gift sets, hampers and curated boxes. Read our [gift ideas for every occasion](/
       { name: "Men's Watches", slug: "mens-watches", image: img("watches", "chronograph-black"), description: "Classic and sport watches for him." },
       { name: "Women's Watches", slug: "womens-watches", image: img("watches", "rose-gold-ladies-watch"), description: "Elegant watches for her." },
     ],
+  },
+  {
+    name: "Wallets",
+    slug: "wallets",
+    image: catImg("wallets"),
+    description: "Refined wallets and card holders for men and women.",
+    seoTitle: "Buy Wallets Online in Pakistan",
+    seoDescription: "Shop men's and women's wallets and card holders online in Pakistan. Prices in PKR with Cash on Delivery.",
+  },
+  {
+    name: "Bouquets",
+    slug: "bouquets",
+    image: catImg("bouquets"),
+    description: "Fresh and preserved bouquets, arranged for every occasion.",
+    seoTitle: "Order Bouquets Online in Pakistan",
+    seoDescription: "Order beautiful bouquets online in Pakistan for birthdays, weddings and celebrations. Prices in PKR with delivery across Pakistan.",
+  },
+  {
+    name: "Event Management",
+    slug: "event-management",
+    image: catImg("event-management"),
+    description: "Styling, décor and gifting for weddings, parties and corporate events.",
+    seoTitle: "Event Management & Decor in Pakistan",
+    seoDescription: "Event styling, décor and gifting packages for weddings, birthdays and corporate events in Pakistan. Message us on WhatsApp for a quote.",
   },
 ];
 
@@ -129,9 +165,13 @@ export const PRODUCTS: SeedProduct[] = [
   { name: "Gold Strap Dress Watch", slug: "roman-dial-gold-watch", sku: "ZL-WT-010", group: "watches", cat: "mens-watches", price: 33800, short: "Dark dial with a champagne-gold strap.", desc: "A refined dress watch with a dark dial and a champagne-gold strap.", material: "Stainless steel", flags: { isNew: true, featured: true } },
 ];
 
+/** "Discover" homepage section order: Attars sits right after Perfumes. */
+export const CATEGORY_DISCOVER_SLUGS = ["perfumes", "attars", "cosmetics", "gifts", "watches", "wallets", "bouquets", "event-management"];
+export const OLD_DISCOVER_SLUGS = ["perfumes", "cosmetics", "gifts", "watches"];
+
 export const HOMEPAGE_SECTIONS: { key: string; title: string; subtitle?: string; sortOrder: number; isEnabled?: boolean; config?: object }[] = [
   { key: "hero", title: "Hero", sortOrder: 0 },
-  { key: "categories", title: "Shop by Category", sortOrder: 2, config: { slugs: ["perfumes", "cosmetics", "gifts", "watches"] } },
+  { key: "categories", title: "Shop by Category", sortOrder: 2, config: { slugs: CATEGORY_DISCOVER_SLUGS } },
   { key: "trust_strip", title: "Why shop with us", sortOrder: 3 },
   { key: "product_tabs", title: "Shop the Latest", subtitle: "New arrivals, customer favourites and what's trending now", sortOrder: 4, config: { limit: 8 } },
   { key: "dresses", title: "Signature Perfumes", subtitle: "Oud, amber and florals made to last", sortOrder: 5, config: { category: "perfumes" } },

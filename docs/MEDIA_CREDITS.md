@@ -42,3 +42,7 @@ Replace them any time via Admin → Banners → Hero (*Background video*) and Ad
 
 ### Brand card photos
 The homepage / Brands page cards use stand-in images from `public/images/demo/` (Unsplash License, above), set by migration `20261128120000_brand_images`. They are generic fashion photos, not official brand imagery. Replace each one with your own photo in **Admin → Brands → Brand photo**.
+
+## Category photos — Unsplash
+
+`public/images/categories/` (Unsplash License, free for commercial use): `wallets.webp` — "Leather Wallet" by charlesdeluvio (photo-1512415073221-64c70eee25bc); `bouquets.webp` — "a bouquet of pink roses and baby's breath" by Natalie Kinnear (photo-1695309669006-990749c32224); `event-management.webp` — "Wedding reception tables with floral centerpieces" by Mathis Payet Descombes (photo-1763553113332-800519753e40). Replace any of them with your own photography via Admin → Categories → Image.

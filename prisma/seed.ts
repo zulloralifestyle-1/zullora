@@ -14,7 +14,7 @@ import { toDriverConfig } from "../src/lib/db-url";
 import { seedRoles, seedShipping } from "./seed-lib";
 import { BLOG_CATEGORIES, BLOG_POSTS, PAGES } from "./seed-content";
 import { PK_BLOG_CATEGORIES, PK_BLOG_POSTS } from "./seed-blog-pk";
-import { CATEGORIES as SEED_CATEGORIES, PRODUCTS as SEED_PRODUCTS, HOMEPAGE_SECTIONS, PROMO_BANNERS } from "./seed-catalog";
+import { CATEGORIES as SEED_CATEGORIES, PRODUCTS as SEED_PRODUCTS, HOMEPAGE_SECTIONS, PROMO_BANNERS, CATEGORY_DISCOVER_SLUGS, OLD_DISCOVER_SLUGS } from "./seed-catalog";
 
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error("DATABASE_URL is not set");
@@ -58,6 +58,7 @@ async function main() {
   await seedShipping(prisma);
 
   console.log("Seeding categories…");
+  const addedNewCategories = !(await prisma.category.findUnique({ where: { slug: "attars" }, select: { id: true } }));
   let order = 0;
   for (const c of CATEGORIES) {
     const parent = await prisma.category.upsert({
@@ -73,6 +74,19 @@ async function main() {
         update: {},
       });
     }
+  }
+
+  // Photos for categories that were created without one (never replaces an image set in the admin panel).
+  for (const c of SEED_CATEGORIES) if (c.image) await prisma.category.updateMany({ where: { slug: c.slug, image: null }, data: { image: c.image } });
+
+  // First run with the new categories (Attars, Wallets, Bouquets, Event Management): put them in the intended order
+  // (Attars right after Perfumes) and add them to the homepage "Discover" list — but only if that list is still the old default.
+  if (addedNewCategories) {
+    for (const [i, c] of SEED_CATEGORIES.entries()) await prisma.category.updateMany({ where: { slug: c.slug, parentId: null }, data: { sortOrder: i } });
+    const sec = await prisma.homepageSection.findUnique({ where: { key: "categories" } });
+    const cur = ((sec?.config ?? {}) as { slugs?: string[] }).slugs ?? [];
+    if (sec && cur.length === OLD_DISCOVER_SLUGS.length && OLD_DISCOVER_SLUGS.every((x) => cur.includes(x)))
+      await prisma.homepageSection.update({ where: { key: "categories" }, data: { config: { ...((sec.config ?? {}) as object), slugs: CATEGORY_DISCOVER_SLUGS } } });
   }
 
   // Demo products (stock photography) are NOT part of the real store. They are only created when
