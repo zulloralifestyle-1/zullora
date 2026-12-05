@@ -36,7 +36,7 @@
     "lucide-react": "^1.81.0",
     "motion": "^14.14.0",
     "next": "^16.4.6",
-    "nodemailer": "^10.6.1",
+    "nodemailer": "^10.6.3",
     "pdfkit": "^0.21.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -71,5 +71,11 @@
     "prisma@7.10.1": true,
     "@prisma/engines@7.10.1": true,
     "esbuild@0.28.2": true
+  },
+  "overrides": {
+    "undici": "^8.14.1",
+    "mysql2": "^3.26.0",
+    "flatted": "^3.5.0",
+    "effect": "^3.22.6"
   }
 }
