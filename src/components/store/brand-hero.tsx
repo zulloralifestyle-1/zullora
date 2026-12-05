@@ -46,7 +46,7 @@ export function BrandHero({ slides }: { slides: HeroBrandSlide[] }) {
   }, [n, hovering, reduced, active, next]);
 
   return (
-    <section aria-label="Shop by brand" className="relative isolate -mt-[73px] bg-ink text-ivory lg:-mt-[81px]">
+    <section aria-label="Shop by brand" className="relative isolate bg-ink text-ivory">
       <h1 className="sr-only">ZULLORA — shop luxury perfumes, cosmetics, gifts and watches in Pakistan</h1>
       {/* ───────── Desktop: expanding panels ───────── */}
       <div className="hidden h-[calc(100svh-36px)] min-h-[620px] flex-col pt-[81px] lg:flex">

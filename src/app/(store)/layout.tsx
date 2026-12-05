@@ -31,7 +31,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
           Skip to content
         </a>
         {settings.announcementEnabled && settings.announcement && (
-          <div className="bg-charcoal py-2 text-center text-[11px] leading-snug tracking-[0.02em] text-ivory/90 lg:hidden">
+          <div className="bg-sand py-2 text-center text-[11px] leading-snug tracking-[0.02em] text-charcoal/80 lg:hidden">
             <div className="container-luxe">
               <Link href="/shipping-policy" className="hover:text-gold">
                 {/* phones: first message only (e.g. the delivery note); desktop rotates all of them */}

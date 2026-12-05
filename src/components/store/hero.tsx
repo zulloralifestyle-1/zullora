@@ -46,9 +46,7 @@ export function Hero({ hero }: { hero: HeroData }) {
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     const slow = conn?.saveData || (conn?.effectiveType && /2g/.test(conn.effectiveType));
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Phones/small tablets keep the lightweight poster: the video is several MB and would compete with the page for bandwidth.
-    const small = !window.matchMedia("(min-width: 768px)").matches;
-    if (slow || reduced || small) return;
+    if (slow || reduced) return;
     // Attach the video only when the browser is idle, after the poster (LCP) has painted.
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
     if (w.requestIdleCallback) {
@@ -84,10 +82,10 @@ export function Hero({ hero }: { hero: HeroData }) {
       {/* Background video: fills the hero; its black studio backdrop melts into the page */}
       <div className="absolute inset-0 -z-20 overflow-hidden">
         <div className="absolute inset-y-0 right-0 w-full lg:w-full">
-          {hero.imageUrl && <Image src={hero.imageUrl} alt={hero.imageAlt ?? ""} fill priority sizes="(max-width: 1024px) 100vw, 100vw" quality={75} className="object-cover object-center" />}
+          {hero.imageUrl && <Image src={hero.imageUrl} alt={hero.imageAlt ?? ""} fill priority sizes="(max-width: 1024px) 100vw, 100vw" quality={75} className="object-cover object-[68%_center] lg:object-center" />}
           {showVideo && hero.videoUrl && (
             <video
-              className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-[1600ms] ${videoReady ? "opacity-100" : "opacity-0"}`}
+              className={`absolute inset-0 h-full w-full object-cover object-[68%_center] transition-opacity lg:object-center duration-[1600ms] ${videoReady ? "opacity-100" : "opacity-0"}`}
               autoPlay
               muted
               playsInline
@@ -109,7 +107,7 @@ export function Hero({ hero }: { hero: HeroData }) {
           <div className="absolute inset-y-0 left-0 hidden w-3/5 bg-gradient-to-r from-ivory via-ivory/70 to-transparent lg:block" aria-hidden />
         </div>
       </div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ivory/95 via-ivory/75 to-ivory/20 lg:from-ivory/85 lg:via-ivory/40 lg:to-transparent" aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ivory/80 via-ivory/55 to-ivory/25 lg:from-ivory/85 lg:via-ivory/40 lg:to-transparent" aria-hidden />
       <div className="absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-ivory/60 to-transparent" aria-hidden />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-ivory to-transparent" aria-hidden />
 
@@ -117,7 +115,7 @@ export function Hero({ hero }: { hero: HeroData }) {
       <div className="container-luxe relative py-32 lg:py-24">
         <div className="max-w-xl">
           {hero.eyebrow && (
-            <motion.p initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease }} className="mb-5 inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-gold sm:mb-6 sm:gap-4 sm:text-[11px] sm:tracking-[0.4em]">
+            <motion.p initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease }} className="mb-5 inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-gold-dark sm:mb-6 sm:gap-4 sm:text-[11px] sm:tracking-[0.4em]">
               <span aria-hidden className="h-px w-8 bg-gold/70 sm:w-10" />
               {hero.eyebrow}
             </motion.p>
