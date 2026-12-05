@@ -35,7 +35,7 @@ const FALLBACK_HERO: HeroData = {
   eyebrow: "Every moment deserves elegance",
   title: "Scent of Luxury, Crafted for Pakistan",
   subtitle: "Signature perfumes, radiant cosmetics, thoughtful gifts and timeless watches — delivered across Pakistan with Cash on Delivery.",
-  imageUrl: "/images/hero-woman-perfume.jpg",
+  imageUrl: "/images/hero-woman-perfume-poster.webp",
   mobileImageUrl: null,
   videoUrl: "/videos/hero-woman-perfume.mp4",
   imageAlt: "A woman spraying perfume on her wrist",

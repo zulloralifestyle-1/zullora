@@ -44,8 +44,6 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
   const { cart, setCartOpen, wishlist, customer, settings } = useStore();
   const pathname = usePathname();
   const [compact, setCompact] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [hovered, setHovered] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -63,7 +61,6 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
   useEffect(() => {
     const onScroll = () => {
       setCompact(window.scrollY > 80);
-      setScrolled(window.scrollY > 12);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -125,28 +122,28 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
   const openItem = nav.find((n) => n.key === openMenu);
   // On the homepage the header floats transparently over the hero video until
   // the visitor scrolls, hovers it, or opens a menu.
-  const clear = pathname === "/" && !scrolled && !hovered && !openMenu && !mobileOpen;
+  const clear = false;
 
-  const iconBtn = cn("relative flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 hover:-translate-y-px", "text-ivory hover:bg-white/10 hover:text-gold");
+  const iconBtn = cn("relative flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 hover:-translate-y-px", "text-charcoal hover:bg-charcoal/5 hover:text-gold-dark");
   const badge = "absolute right-0.5 top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full px-1 text-[10px] font-bold";
 
   return (
     <>
       {/* Announcement bar with rotating messages */}
-      <div className="hidden border-b border-gold/30 bg-charcoal text-[11.5px] tracking-[0.06em] text-ivory/80 lg:block">
+      <div className="hidden border-b border-gold/30 bg-sand text-[11.5px] tracking-[0.06em] text-charcoal/80 lg:block">
         <div className="container-luxe grid h-9 grid-cols-[1fr_auto_1fr] items-center">
-          <Link href="/track-order" className="justify-self-start transition-colors hover:text-gold">Track your order</Link>
+          <Link href="/track-order" className="justify-self-start transition-colors hover:text-gold-dark">Track your order</Link>
           <div className="relative flex h-9 w-[min(520px,46vw)] items-center justify-center overflow-hidden" aria-live="off">
             <p key={msg % messages.length} style={{ "--anim-from": "14px" } as React.CSSProperties} className="anim-fade-up flex items-center gap-3 truncate">
-                <Sparkles className="h-3 w-3 shrink-0 text-gold" aria-hidden />
+                <Sparkles className="h-3 w-3 shrink-0 text-gold-dark" aria-hidden />
                 {messages[msg % messages.length]}
-                <Sparkles className="h-3 w-3 shrink-0 text-gold" aria-hidden />
+                <Sparkles className="h-3 w-3 shrink-0 text-gold-dark" aria-hidden />
             </p>
           </div>
           <nav aria-label="Utility" className="flex items-center gap-6 justify-self-end">
-            <SocialLinks social={settings.social} className="gap-3.5" linkClassName="block text-ivory/75 transition-colors hover:text-gold" iconClassName="h-3.5 w-3.5" />
-            <Link href="/contact" className="transition-colors hover:text-gold">Contact</Link>
-            <a href={whatsappLink(settings.whatsappNumber, settings.whatsappWelcomeMessage)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-gold transition-colors hover:text-ivory">
+            <SocialLinks social={settings.social} className="gap-3.5" linkClassName="block text-charcoal/75 transition-colors hover:text-gold-dark" iconClassName="h-3.5 w-3.5" />
+            <Link href="/contact" className="transition-colors hover:text-gold-dark">Contact</Link>
+            <a href={whatsappLink(settings.whatsappNumber, settings.whatsappWelcomeMessage)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-gold-dark transition-colors hover:text-charcoal">
               <WhatsAppIcon className="h-3.5 w-3.5" /> {settings.contactPhone}
             </a>
           </nav>
@@ -156,19 +153,15 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
       <header
         className={cn(
           "sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow,color] duration-500",
-          clear ? "border-white/15 bg-transparent text-ivory" : "border-gold/25 bg-ink/90 text-ivory backdrop-blur-xl",
-          compact && !clear && "shadow-[0_10px_30px_-12px_rgba(0,0,0,0.6)]",
+          clear ? "border-charcoal/15 bg-transparent text-charcoal" : "border-gold/25 bg-[#eeede9] text-charcoal",
+          compact && !clear && "shadow-[0_10px_30px_-12px_rgba(0,0,0,0.15)]",
         )}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => {
-          setHovered(false);
-          leave();
-        }}
+        onMouseLeave={leave}
       >
         {/* Gold hairline once the header turns solid */}
         <span aria-hidden className={cn("pointer-events-none absolute inset-x-0 -bottom-px h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent transition-opacity duration-500", clear ? "opacity-0" : "opacity-100")} />
         {/* One clean row: logo · navigation · icons */}
-        <div className={cn("container-luxe flex items-center gap-4 transition-[height] duration-300", compact ? "h-16" : "h-[72px] lg:h-20")}>
+        <div className={cn("container-luxe flex items-center gap-4 transition-[height] duration-300", compact ? "h-[68px]" : "h-[76px] lg:h-[92px]")}>
           <div className="flex flex-1 items-center lg:hidden">
             <button type="button" onClick={() => setMobileOpen(true)} onPointerEnter={preloadChrome} onTouchStart={preloadChrome} onFocus={preloadChrome} className="-ml-2 p-2" aria-label="Open menu" aria-expanded={mobileOpen}>
               <Menu className="h-6 w-6" />
@@ -176,7 +169,7 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
           </div>
 
           <Link href="/" className="shrink-0" title="ZULLORA — home">
-            <Logo light priority />
+            <Logo priority />
           </Link>
 
           <nav aria-label="Main" className="hidden h-full min-w-0 flex-1 justify-center lg:flex">
@@ -198,10 +191,10 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
                         isSale
                           ? ""
                           : clear
-                            ? "text-ivory/85 hover:text-gold"
+                            ? "text-charcoal/85 hover:text-gold-dark"
                             : on
-                              ? "text-gold"
-                              : "text-ivory/75 hover:text-gold",
+                              ? "text-gold-dark"
+                              : "text-charcoal/75 hover:text-gold-dark",
                       )}
                     >
                       {item.key === "new" && (
@@ -211,7 +204,7 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
                         </span>
                       )}
                       {isSale ? (
-                        <span className={cn("border px-3 py-1 transition-colors duration-300", "border-gold text-gold hover:bg-gold hover:text-charcoal")}>{item.label}</span>
+                        <span className={cn("border px-3 py-1 transition-colors duration-300", "border-gold text-gold-dark hover:bg-gold hover:text-charcoal")}>{item.label}</span>
                       ) : (
                         item.label
                       )}
@@ -258,7 +251,7 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
               onMouseEnter={() => enter(openItem.key)}
               onMouseLeave={leave}
               style={{ "--anim-from": "-10px" } as React.CSSProperties}
-              className="anim-fade-up absolute inset-x-0 top-full hidden border-t border-gold/25 bg-[#0f0d09] text-ivory shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] lg:block"
+              className="anim-fade-up absolute inset-x-0 top-full hidden border-t border-gold/25 bg-white text-charcoal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.15)] lg:block"
             >
               <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
               <div className="container-luxe py-10">
@@ -287,13 +280,13 @@ function CategoryPanel({ category }: { category: MenuCategory }) {
         <PanelHeading>Shop {category.name}</PanelHeading>
         <ul className="space-y-1">
           <li>
-            <Link href={`/category/${category.slug}`} className="flex items-center justify-between rounded-sm px-3 py-2.5 text-[15px] font-medium hover:bg-white/5">
+            <Link href={`/category/${category.slug}`} className="flex items-center justify-between rounded-sm px-3 py-2.5 text-[15px] font-medium hover:bg-charcoal/5">
               View all <ArrowRight className="h-4 w-4 text-gold-dark" aria-hidden />
             </Link>
           </li>
           {category.children.map((ch) => (
             <li key={ch.slug}>
-              <Link href={`/category/${ch.slug}`} className="block rounded-sm px-3 py-2.5 text-[15px] text-ivory/75 hover:bg-white/5 hover:text-gold">
+              <Link href={`/category/${ch.slug}`} className="block rounded-sm px-3 py-2.5 text-[15px] text-charcoal/75 hover:bg-charcoal/5 hover:text-gold-dark">
                 {ch.name}
               </Link>
             </li>
@@ -310,14 +303,14 @@ function CategoryPanel({ category }: { category: MenuCategory }) {
             ["Under Rs. 5,000", `/category/${category.slug}?maxPrice=5000`],
           ].map(([l, h]) => (
             <li key={h}>
-              <Link href={h} className="block rounded-sm px-3 py-2.5 text-ivory/75 hover:bg-white/5 hover:text-gold">
+              <Link href={h} className="block rounded-sm px-3 py-2.5 text-charcoal/75 hover:bg-charcoal/5 hover:text-gold-dark">
                 {l}
               </Link>
             </li>
           ))}
         </ul>
       </div>
-      <Link href={`/category/${category.slug}`} className="group col-span-6 grid grid-cols-2 items-stretch overflow-hidden rounded-sm bg-white/5">
+      <Link href={`/category/${category.slug}`} className="group col-span-6 grid grid-cols-2 items-stretch overflow-hidden rounded-sm bg-charcoal/5">
         <div className="relative min-h-[260px]">{category.image && <Image src={category.image} alt={category.name} fill sizes="360px" className="object-cover transition-transform duration-700 group-hover:scale-105" />}</div>
         <div className="flex flex-col justify-center p-8">
           <p className="eyebrow">Featured</p>
@@ -337,7 +330,7 @@ function CollectionsPanel({ items }: { items: MenuCategory[] }) {
       <div className="grid grid-cols-4 gap-5">
         {items.map((c) => (
           <Link key={c.id} href={`/category/${c.slug}`} className="group block">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-white/5">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-charcoal/5">
               {c.image && <Image src={c.image} alt={c.name} fill sizes="300px" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
             </div>
             <p className="mt-3 flex items-center justify-between text-[15px] font-medium">
@@ -358,7 +351,7 @@ function BrandsPanel({ brands }: { brands: MenuBrand[] }) {
         <ul className="grid grid-cols-4 gap-3">
           {brands.map((b) => (
             <li key={b.slug}>
-              <Link href={`/brands/${b.slug}`} className="flex h-16 items-center justify-center rounded-sm border border-white/15 px-3 text-center font-serif text-[17px] tracking-[0.06em] transition hover:border-charcoal hover:bg-white/5">
+              <Link href={`/brands/${b.slug}`} className="flex h-16 items-center justify-center rounded-sm border border-charcoal/15 px-3 text-center font-serif text-[17px] tracking-[0.06em] transition hover:border-charcoal hover:bg-charcoal/5">
                 {b.name}
               </Link>
             </li>
@@ -367,7 +360,7 @@ function BrandsPanel({ brands }: { brands: MenuBrand[] }) {
       </div>
       <div className="col-span-3 flex flex-col justify-between rounded-sm bg-charcoal p-7 text-ivory">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">All labels</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-dark">All labels</p>
           <p className="mt-3 font-serif text-2xl">Explore every brand collection</p>
         </div>
         <Link href="/brands" className="btn-gold mt-6 px-5">View all brands</Link>

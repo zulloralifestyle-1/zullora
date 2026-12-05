@@ -28,7 +28,7 @@ export function parseListingParams(sp: Record<string, string | string[] | undefi
 }
 
 /** Used only when a page has fewer than three product photos of its own. */
-const HERO_FALLBACK = ["/images/hero-bg.jpg"];
+const HERO_FALLBACK = ["/images/hero-marble.webp"];
 
 const FILTER_KEYS =["q", "brand", "size", "color", "minPrice", "maxPrice", "inStock", "sale", "sort"];
 /** Filtered/sorted variations are noindex,follow; only the clean URL (and ?page=N) is indexable. */
@@ -184,7 +184,7 @@ export async function ProductListing({
             <nav aria-label="Categories" className="-mx-4 mt-8 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
               <ul className="flex w-max gap-5 sm:gap-7 lg:w-full lg:justify-center">
                 {[
-                  { name: "All", href: "/shop", image: "/images/hero-bg.jpg" as string | null, icon: null as string | null },
+                  { name: "All", href: "/shop", image: "/images/hero-marble.webp" as string | null, icon: null as string | null },
                   { name: "New In", href: "/new-arrivals", image: null, icon: "New" },
                   ...menu.map((c) => ({ name: c.name, href: `/category/${c.slug}`, image: c.image, icon: null })),
                   { name: "Sale", href: "/sale", image: null, icon: "%" },

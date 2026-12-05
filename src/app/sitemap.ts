@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/db";
 import { absoluteUrl } from "@/lib/utils";
 import { publishedPostWhere } from "@/lib/services/content";
+import { CITIES } from "@/lib/cities";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 3600;
@@ -21,6 +22,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/collections"), lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     { url: absoluteUrl("/brands"), lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     { url: absoluteUrl("/blog"), lastModified: now, changeFrequency: "weekly", priority: 0.6 },
+    { url: absoluteUrl("/delivery"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    ...CITIES.map((c) => ({ url: absoluteUrl(`/delivery/${c.slug}`), lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 })),
     { url: absoluteUrl("/contact"), changeFrequency: "yearly", priority: 0.4 },
     { url: absoluteUrl("/track-order"), changeFrequency: "yearly", priority: 0.3 },
   ];

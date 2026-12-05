@@ -13,6 +13,7 @@ import { PrismaClient } from "../src/generated/prisma/client";
 import { toDriverConfig } from "../src/lib/db-url";
 import { seedRoles, seedShipping } from "./seed-lib";
 import { BLOG_CATEGORIES, BLOG_POSTS, PAGES } from "./seed-content";
+import { PK_BLOG_CATEGORIES, PK_BLOG_POSTS } from "./seed-blog-pk";
 import { CATEGORIES as SEED_CATEGORIES, PRODUCTS as SEED_PRODUCTS, HOMEPAGE_SECTIONS, PROMO_BANNERS } from "./seed-catalog";
 
 const url = process.env.DATABASE_URL;
@@ -155,7 +156,7 @@ async function main() {
           title: "Scent of Luxury, Crafted for Pakistan",
           subtitle: "Signature perfumes, radiant cosmetics, thoughtful gifts and timeless watches — delivered across Pakistan with Cash on Delivery.",
           videoUrl: "/videos/hero-woman-perfume.mp4",
-          imageUrl: "/images/hero-woman-perfume.jpg",
+          imageUrl: "/images/hero-woman-perfume-poster.webp",
           mobileImageUrl: null,
           imageAlt: "A woman spraying perfume on her wrist",
           ctaLabel: "Shop Now",
@@ -177,11 +178,11 @@ async function main() {
       update: {},
     });
   }
-  for (const c of BLOG_CATEGORIES) {
+  for (const c of [...BLOG_CATEGORIES, ...PK_BLOG_CATEGORIES]) {
     await prisma.blogCategory.upsert({ where: { slug: c.slug }, create: c, update: {} });
   }
   const blogCats = new Map((await prisma.blogCategory.findMany()).map((c) => [c.slug, c.id]));
-  for (const b of BLOG_POSTS) {
+  for (const b of [...BLOG_POSTS, ...PK_BLOG_POSTS]) {
     await prisma.blogPost.upsert({
       where: { slug: b.slug },
       create: {

@@ -144,10 +144,10 @@ export function ProductTabs({ title, tabs }: { title: string; subtitle?: string 
   const items = tab ? tab.products.slice(0, LIMIT) : [];
   const more = tab ? Math.max(0, tab.products.length - items.length) : 0;
   return (
-    <section className="bg-ink py-16 text-ivory sm:py-24" aria-label={title}>
+    <section className="bg-sand py-16 text-charcoal sm:py-24" aria-label={title}>
       <div className="container-luxe">
         <div className="text-center">
-          <p className="inline-flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.4em] text-gold">
+          <p className="inline-flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.4em] text-gold-dark">
             <span aria-hidden className="h-px w-10 bg-gold/60" /> New season <span aria-hidden className="h-px w-10 bg-gold/60" />
           </p>
           <h2 className="mt-4 text-[34px] leading-[1.1] sm:text-[52px]">{title}</h2>
@@ -155,17 +155,17 @@ export function ProductTabs({ title, tabs }: { title: string; subtitle?: string 
 
         {tab && (
           <div className="mt-8 flex flex-col items-center gap-5">
-            <div role="tablist" aria-label="Product groups" className="inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-white/15 bg-white/[0.03] p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div role="tablist" aria-label="Product groups" className="inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-charcoal/15 bg-white p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {usable.map((t) => {
                 const on = t.key === tab.key;
                 return (
-                  <button key={t.key} role="tab" type="button" aria-selected={on} onClick={() => setActive(t.key)} className={cn("whitespace-nowrap rounded-full px-3 py-2.5 text-[10px] font-medium uppercase tracking-[0.12em] sm:px-5 sm:text-[11px] sm:tracking-[0.2em] transition-all duration-500", on ? "bg-gold text-ink shadow-[0_8px_20px_-8px_rgba(194,162,90,0.8)]" : "text-ivory/60 hover:text-ivory")}>
+                  <button key={t.key} role="tab" type="button" aria-selected={on} onClick={() => setActive(t.key)} className={cn("whitespace-nowrap rounded-full px-3 py-2.5 text-[10px] font-medium uppercase tracking-[0.12em] sm:px-5 sm:text-[11px] sm:tracking-[0.2em] transition-all duration-500", on ? "bg-charcoal text-ivory shadow-[0_8px_20px_-8px_rgba(0,0,0,0.4)]" : "text-charcoal/60 hover:text-charcoal")}>
                     {t.label}
                   </button>
                 );
               })}
             </div>
-            <Link href={tab.href} className="group inline-flex items-center gap-2 border-b border-gold/60 pb-1 text-[11px] font-medium uppercase tracking-[0.22em] text-gold transition-colors hover:border-ivory hover:text-ivory">
+            <Link href={tab.href} className="group inline-flex items-center gap-2 border-b border-gold-dark/60 pb-1 text-[11px] font-medium uppercase tracking-[0.22em] text-gold-dark transition-colors hover:border-charcoal hover:text-charcoal">
               View all <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
             </Link>
           </div>
@@ -177,13 +177,13 @@ export function ProductTabs({ title, tabs }: { title: string; subtitle?: string 
           <ul key={tab.key} className={cn(tab.key !== usable[0]?.key && "anim-fade-up", "mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6")}>
             {items.map((p, i) => (
               <li key={p.id}>
-                <ShowcaseCard product={p} index={i} />
+                <ShowcaseCard product={p} index={i} light />
               </li>
             ))}
             <li>
-              <Link href={tab.href} className="group flex aspect-[4/5] h-auto flex-col items-center justify-center gap-4 border border-gold/30 bg-[#0f0d09] text-center transition-all duration-500 hover:border-gold hover:bg-gold/10">
-                <span className="font-serif text-[22px] text-ivory sm:text-[26px]">{more > 0 ? `Discover ${more} more` : "See the full collection"}</span>
-                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold text-gold transition-all duration-500 group-hover:bg-gold group-hover:text-ink">
+              <Link href={tab.href} className="group flex aspect-[4/5] h-auto flex-col items-center justify-center gap-4 border border-gold-dark/30 bg-white text-center transition-all duration-500 hover:border-gold hover:bg-gold/10">
+                <span className="font-serif text-[22px] text-charcoal sm:text-[26px]">{more > 0 ? `Discover ${more} more` : "See the full collection"}</span>
+                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold-dark text-gold-dark transition-all duration-500 group-hover:bg-gold-dark group-hover:text-white">
                   <ArrowRight className="h-5 w-5 transition-transform duration-500 group-hover:translate-x-1" aria-hidden />
                 </span>
               </Link>
@@ -201,12 +201,12 @@ const MARQUEE = ["Authentic Fragrances", "Luxury Cosmetics", "Gifts Worth Giving
 export function MarqueeBand() {
   const items = [...MARQUEE, ...MARQUEE];
   return (
-    <div aria-hidden className="overflow-hidden border-y border-gold/25 bg-ink py-4 text-ivory">
+    <div aria-hidden className="overflow-hidden border-y border-gold-dark/25 bg-white py-4 text-charcoal">
       <div className="flex w-max animate-marquee items-center gap-10 whitespace-nowrap">
         {items.map((t, i) => (
-          <span key={i} className="flex items-center gap-10 font-serif text-[18px] italic tracking-wide text-ivory/80">
+          <span key={i} className="flex items-center gap-10 font-serif text-[18px] italic tracking-wide text-charcoal/80">
             {t}
-            <span className="h-1.5 w-1.5 rotate-45 bg-gold" />
+            <span className="h-1.5 w-1.5 rotate-45 bg-gold-dark" />
           </span>
         ))}
       </div>

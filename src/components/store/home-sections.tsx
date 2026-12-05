@@ -128,23 +128,23 @@ export function Gallery({ title, subtitle, images, instagramUrl }: { title: stri
 
 export function WhatsAppBand({ title, subtitle, number, channelUrl }: { title: string; subtitle?: string | null; number: string; channelUrl: string }) {
   return (
-    <section className="bg-charcoal py-20 text-ivory" aria-labelledby="wa-heading">
+    <section className="bg-sand py-20 text-charcoal" aria-labelledby="wa-heading">
       <div className="container-luxe grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
         <Reveal>
-          <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.3em] text-gold">Personal Shopping</p>
+          <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.3em] text-gold-dark">Personal Shopping</p>
           <h2 id="wa-heading" className="font-serif text-4xl sm:text-5xl">{title}</h2>
-          {subtitle && <p className="mt-4 max-w-xl text-[16px] text-ivory/70">{subtitle}</p>}
+          {subtitle && <p className="mt-4 max-w-xl text-[16px] text-charcoal/70">{subtitle}</p>}
         </Reveal>
         <Reveal delay={0.1} className="flex flex-col gap-3 sm:flex-row lg:justify-end">
           <a href={whatsappLink(number, "Hello ZULLORA, I'd like some help choosing an outfit.")} target="_blank" rel="noopener noreferrer" className="btn-gold">
             <WhatsAppIcon className="h-4 w-4" /> Chat on WhatsApp
           </a>
           {channelUrl ? (
-            <a href={channelUrl} target="_blank" rel="noopener noreferrer" className="btn-outline-light">
+            <a href={channelUrl} target="_blank" rel="noopener noreferrer" className="btn-outline">
               <MessageCircle className="h-4 w-4" aria-hidden /> Join our WhatsApp Channel
             </a>
           ) : (
-            <Link href="/contact" className="btn-outline-light">
+            <Link href="/contact" className="btn-outline">
               Contact us
             </Link>
           )}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { absoluteUrl, truncate } from "./utils";
 import { filsToDecimalString } from "./money";
 import { BRAND_NAME } from "./constants";
+import { CITIES } from "./cities";
 
 const TITLE_SUFFIX = ` | ${BRAND_NAME}`;
 
@@ -45,7 +46,7 @@ export function buildMetadata(m: MetaInput): Metadata {
       siteName: BRAND_NAME,
       title: m.title,
       description,
-      locale: "en_AE",
+      locale: "en_PK",
       images: [{ url: image, alt: m.imageAlt || m.title }],
       ...(m.publishedTime ? { publishedTime: m.publishedTime } : {}),
       ...(m.modifiedTime ? { modifiedTime: m.modifiedTime } : {}),
@@ -70,7 +71,12 @@ export function organizationLd(s: { brandName: string; contactEmail: string; con
     image: absoluteUrl("/brand/og-image.jpg"),
     email: s.contactEmail,
     telephone: s.contactPhone,
-    areaServed: { "@type": "Country", name: "Pakistan" },
+    areaServed: [
+      { "@type": "Country", name: "Pakistan" },
+      ...CITIES.map((c) => ({ "@type": "City", name: c.name, containedInPlace: { "@type": "Country", name: "Pakistan" } })),
+    ],
+    address: { "@type": "PostalAddress", addressCountry: "PK" },
+    knowsLanguage: ["en", "ur"],
     currenciesAccepted: "PKR",
     paymentAccepted: "Cash, Credit Card",
     contactPoint: [
@@ -242,6 +248,28 @@ export function articleLd(a: { title: string; slug: string; description: string;
     author: { "@type": "Organization", name: a.authorName, url: absoluteUrl("/about") },
     publisher: { "@id": absoluteUrl("/#organization") },
     inLanguage: "en-PK",
+  };
+}
+
+export function faqLd(items: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
+  };
+}
+
+/** Home-delivery service for one Pakistani city (local SEO). */
+export function cityServiceLd(city: { name: string; province: string }, path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `Luxury perfume, cosmetics and gift delivery in ${city.name}`,
+    serviceType: "Home delivery",
+    url: absoluteUrl(path),
+    provider: { "@id": absoluteUrl("/#organization") },
+    areaServed: { "@type": "City", name: city.name, containedInPlace: { "@type": "AdministrativeArea", name: city.province, containedInPlace: { "@type": "Country", name: "Pakistan" } } },
+    availableChannel: { "@type": "ServiceChannel", serviceUrl: absoluteUrl("/shop") },
   };
 }
 
