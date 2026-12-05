@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/ui/primitives";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { NewsletterForm } from "./newsletter-form";
 import { whatsappLink } from "@/lib/whatsapp";
-import { formatAED } from "@/lib/money";
+import { formatPKR } from "@/lib/money";
 
 type Cat = { name: string; slug: string; image: string | null; description: string | null };
 
@@ -173,7 +173,7 @@ export function NewsletterBand({ title, subtitle }: { title: string; subtitle?: 
 
 export function TrustBar({ freeThreshold, returnsDays }: { freeThreshold: number; returnsDays: number }) {
   const items = [
-    { Icon: Truck, title: "Nationwide & worldwide delivery", text: freeThreshold > 0 ? `Free on orders over ${formatAED(freeThreshold).replace(".00", "")}` : "Rs. 250 across Pakistan" },
+    { Icon: Truck, title: "Nationwide & worldwide delivery", text: freeThreshold > 0 ? `Free on orders over ${formatPKR(freeThreshold).replace(".00", "")}` : "Rs. 250 across Pakistan" },
     { Icon: CreditCard, title: "Cash on Delivery", text: "Or pay securely by card" },
     { Icon: RotateCcw, title: "Easy returns", text: `Within ${returnsDays} days of delivery` },
     { Icon: MessageCircle, title: "WhatsApp support", text: "Styling & sizing help" },

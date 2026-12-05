@@ -42,6 +42,18 @@ export function SettingsForm({ initial, integrations, rates }: { initial: SiteSe
   const check = (k: keyof SiteSettings, label: string) => (
     <label className="flex items-center gap-2 text-[14px]"><input type="checkbox" checked={Boolean(s[k])} onChange={(e) => set(k, e.target.checked as never)} className="h-4 w-4 accent-charcoal" /> {label}</label>
   );
+  const [test, setTest] = useState<{ busy: boolean; text: string; ok: boolean } | null>(null);
+  const sendTest = async () => {
+    setTest({ busy: true, text: "Sending…", ok: true });
+    try {
+      const r = await api<{ result: string; error: string | null; to: string }>("/api/admin/settings/test-email", { method: "POST", body: {} });
+      if (r.result === "SENT") setTest({ busy: false, ok: true, text: `SENT — test email delivered to ${r.to}. Check that inbox (and spam).` });
+      else if (r.result === "LOGGED") setTest({ busy: false, ok: false, text: "LOGGED — SMTP is not configured on the server, so nothing was sent. Set SMTP_HOST, SMTP_USER and SMTP_PASSWORD." });
+      else setTest({ busy: false, ok: false, text: `${r.result} — ${r.error ?? "the mail server rejected the message"}` });
+    } catch (e) {
+      setTest({ busy: false, ok: false, text: e instanceof ClientApiError ? e.message : "Could not send the test email." });
+    }
+  };
   const status = (ok: boolean, label: string) => (
     <li className="flex items-center gap-2 text-[13px]">{ok ? <CheckCircle2 className="h-4 w-4 text-success" aria-hidden /> : <XCircle className="h-4 w-4 text-danger" aria-hidden />} {label}: {ok ? "configured" : "not configured"}</li>
   );
@@ -85,6 +97,12 @@ export function SettingsForm({ initial, integrations, rates }: { initial: SiteSe
           {status(integrations.stripe, "Stripe secret key")}
           {status(integrations.stripeWebhook, "Stripe webhook secret")}
         </ul>
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <button type="button" onClick={sendTest} disabled={test?.busy} className={adminBtn}>
+            {test?.busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null} Send test email
+          </button>
+          {test && <p role="status" className={`text-[13px] ${test.busy ? "text-muted" : test.ok ? "text-success" : "text-danger"}`}>{test.text}</p>}
+        </div>
         <p className="mt-2 text-[12px] text-muted">Secrets are set as environment variables on the server (never in this dashboard). See ENVIRONMENT_SETUP.md.</p>
       </Card>
       <Card id="brand" title="Brand & contact">

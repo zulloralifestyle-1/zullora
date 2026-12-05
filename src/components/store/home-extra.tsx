@@ -7,7 +7,7 @@ export { CategoryCircles } from "./category-circles";
 import Image from "next/image";
 import { ArrowRight, Check, Heart, Plus } from "lucide-react";
 import { useStore } from "@/components/providers/store";
-import { formatAED, isComingSoonPrice } from "@/lib/money";
+import { formatPKR, isComingSoonPrice } from "@/lib/money";
 import type { ProductCard } from "@/lib/services/catalog";
 import { cn } from "@/lib/utils";
 
@@ -127,8 +127,8 @@ export function ShowcaseCard({ product, index, light = false }: { product: Produ
         </h3>
         <span aria-hidden className={cn("my-2.5 block h-px w-8 transition-all duration-700 group-hover:w-16", light ? "bg-gold-dark/40 group-hover:bg-gold-dark" : "bg-gold/40 group-hover:bg-gold")} />
         <p className={cn("flex items-baseline justify-center gap-2.5 text-[15px] font-medium tracking-wide", light ? "text-charcoal" : "text-ivory")}>
-          {soon ? "Coming soon" : formatAED(product.price)}
-          {!soon && product.onSale && <span className={cn("text-[12px] font-normal line-through", light ? "text-charcoal/40" : "text-ivory/40")}>{formatAED(product.regularPrice)}</span>}
+          {soon ? "Coming soon" : formatPKR(product.price)}
+          {!soon && product.onSale && <span className={cn("text-[12px] font-normal line-through", light ? "text-charcoal/40" : "text-ivory/40")}>{formatPKR(product.regularPrice)}</span>}
         </p>
       </div>
     </article>

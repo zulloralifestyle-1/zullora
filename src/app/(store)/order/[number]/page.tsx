@@ -7,7 +7,7 @@ import { markOrderPaid } from "@/lib/services/orders";
 import { stripe, stripeConfigured } from "@/lib/payments/stripe";
 import { getSettings } from "@/lib/settings";
 import { PRIVATE_ROBOTS } from "@/lib/seo";
-import { formatAED } from "@/lib/money";
+import { formatPKR } from "@/lib/money";
 import { formatDateTime } from "@/lib/utils";
 import { deliveryCityLine, ORDER_STATUS_LABELS, PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, type OrderStatusValue } from "@/lib/constants";
 import { whatsappLink, orderInquiryMessage } from "@/lib/whatsapp";
@@ -70,9 +70,9 @@ export default async function OrderPage({ params, searchParams }: Props) {
                 ? "Your international order is received. We'll contact you shortly with the delivery fee and final total, then share how to pay — nothing is charged yet."
                 : order.paymentStatus === "PAID"
                   ? "Payment received — thank you. We'll update you when your order ships."
-                  : `Your final total including international delivery is ${formatAED(order.total)}. We'll share how to pay — contact us on WhatsApp if you haven't heard from us.`
+                  : `Your final total including international delivery is ${formatPKR(order.total)}. We'll share how to pay — contact us on WhatsApp if you haven't heard from us.`
               : order.paymentMethod === "COD" && !cancelled
-              ? `Please keep ${formatAED(order.total)} ready for the delivery rider.`
+              ? `Please keep ${formatPKR(order.total)} ready for the delivery rider.`
               : order.email
                 ? `A confirmation has been sent to ${order.email}.`
                 : ""}
@@ -127,17 +127,17 @@ export default async function OrderPage({ params, searchParams }: Props) {
                   <p className="text-[12px] text-muted">{[it.size && `Size ${it.size}`, it.color, `Qty ${it.quantity}`].filter(Boolean).join(" · ")}</p>
                   <p className="text-[12px] text-muted">SKU {it.sku}</p>
                 </div>
-                <p className="text-[14px] tabular-nums">{formatAED(it.lineTotal)}</p>
+                <p className="text-[14px] tabular-nums">{formatPKR(it.lineTotal)}</p>
               </li>
             ))}
           </ul>
           <dl className="mt-4 space-y-1.5 border-t border-line pt-4 text-[14px]">
-            <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatAED(order.subtotal)}</dd></div>
-            {order.discountTotal > 0 && <div className="flex justify-between text-success"><dt>Discount {order.couponCode && `(${order.couponCode})`}</dt><dd>−{formatAED(order.discountTotal)}</dd></div>}
-            <div className="flex justify-between"><dt>Delivery</dt><dd>{order.shippingPending ? <span className="text-muted">To be confirmed</span> : order.shippingFee ? formatAED(order.shippingFee) : "Free"}</dd></div>
-            {order.codFee > 0 && <div className="flex justify-between"><dt>COD fee</dt><dd>{formatAED(order.codFee)}</dd></div>}
-            <div className="flex justify-between text-muted"><dt>VAT ({order.vatRateBps / 100}%){order.vatInclusive ? " included" : ""}</dt><dd>{formatAED(order.vatAmount)}</dd></div>
-            <div className="flex justify-between border-t border-line pt-3 text-[17px] font-medium"><dt>Total</dt><dd>{formatAED(order.total)}</dd></div>
+            <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatPKR(order.subtotal)}</dd></div>
+            {order.discountTotal > 0 && <div className="flex justify-between text-success"><dt>Discount {order.couponCode && `(${order.couponCode})`}</dt><dd>−{formatPKR(order.discountTotal)}</dd></div>}
+            <div className="flex justify-between"><dt>Delivery</dt><dd>{order.shippingPending ? <span className="text-muted">To be confirmed</span> : order.shippingFee ? formatPKR(order.shippingFee) : "Free"}</dd></div>
+            {order.codFee > 0 && <div className="flex justify-between"><dt>COD fee</dt><dd>{formatPKR(order.codFee)}</dd></div>}
+            <div className="flex justify-between text-muted"><dt>VAT ({order.vatRateBps / 100}%){order.vatInclusive ? " included" : ""}</dt><dd>{formatPKR(order.vatAmount)}</dd></div>
+            <div className="flex justify-between border-t border-line pt-3 text-[17px] font-medium"><dt>Total</dt><dd>{formatPKR(order.total)}</dd></div>
           </dl>
         </section>
         <aside className="space-y-6">

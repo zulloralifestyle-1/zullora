@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { Search, X, ArrowRight } from "lucide-react";
 import { Drawer } from "@/components/ui/drawer";
 import { api } from "@/lib/client-api";
-import { formatAED, isComingSoonPrice } from "@/lib/money";
+import { formatPKR, isComingSoonPrice } from "@/lib/money";
 
 type Suggestions = {
   products: { name: string; slug: string; price: number; image: string | null; brand: string | null }[];
@@ -106,7 +106,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                         <div className="min-w-0">
                           {p.brand && <p className="text-[11px] uppercase tracking-[0.18em] text-muted">{p.brand}</p>}
                           <p className="truncate text-[15px]">{p.name}</p>
-                          <p className="text-[13px] text-muted">{isComingSoonPrice(p.price) ? "Coming soon" : formatAED(p.price)}</p>
+                          <p className="text-[13px] text-muted">{isComingSoonPrice(p.price) ? "Coming soon" : formatPKR(p.price)}</p>
                         </div>
                       </Link>
                     </li>

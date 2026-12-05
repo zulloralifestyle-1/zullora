@@ -5,14 +5,14 @@ import { ArrowRight, Banknote, MessageCircle, RotateCcw, Truck } from "lucide-re
 import { Reveal } from "@/components/ui/reveal";
 import { ShowcaseCard } from "./home-extra";
 import type { BrandCardData, ProductCard as Card } from "@/lib/services/catalog";
-import { formatAED } from "@/lib/money";
+import { formatPKR } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { BrandName } from "@/components/store/brand-name";
 
 /** Compact trust strip directly under the hero — answers "can I trust / how do I pay" instantly. */
 export function TrustStrip({ freeThreshold, returnsDays, cod }: { freeThreshold: number; returnsDays: number; cod: boolean }) {
   const items = [
-    { Icon: Truck, title: freeThreshold > 0 ? `Free delivery over ${formatAED(freeThreshold).replace(".00", "")}` : "Pakistan & worldwide delivery", text: "Rs. 250 flat rate across Pakistan" },
+    { Icon: Truck, title: freeThreshold > 0 ? `Free delivery over ${formatPKR(freeThreshold).replace(".00", "")}` : "Pakistan & worldwide delivery", text: "Rs. 250 flat rate across Pakistan" },
     { Icon: Banknote, title: cod ? "Cash on Delivery" : "Secure payment", text: "Or pay by card" },
     { Icon: RotateCcw, title: `${returnsDays}-day returns`, text: "Simple & hassle-free" },
     { Icon: MessageCircle, title: "WhatsApp styling help", text: "Real people, quick replies" },

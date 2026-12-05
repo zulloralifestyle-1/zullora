@@ -72,7 +72,7 @@ docs/
 
 | Decision | Reason |
 |---|---|
-| **Money as integer fils** (1 PKR = 100 fils) | No floating-point rounding errors in totals/VAT. Formatting only at the edge (`formatAED`). |
+| **Money as integer fils** (1 PKR = 100 fils) | No floating-point rounding errors in totals/VAT. Formatting only at the edge (`formatPKR`). |
 | **Server is the source of truth for prices** | Cart and checkout re-price every line from MySQL (`buildQuote`). Client totals are ignored. |
 | **Stock on variants** + conditional decrement | `UPDATE … WHERE stock >= qty` inside a transaction prevents overselling under concurrency (tested). |
 | **Every product has ≥ 1 variant** | Uniform cart/stock logic; size/colour optional. |

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { Loader2, Upload } from "lucide-react";
 import { api } from "@/lib/client-api";
-import { formatAED } from "@/lib/money";
+import { formatPKR } from "@/lib/money";
 import { adminBtnOutline, StatusBadge } from "./ui";
 
 type Row = { id: string; name: string; sku: string; status: string; price: number; regularPrice: number; isDemo: boolean; isFeatured: boolean; brand: string | null; category: string | null; image: string | null; stock: number };
@@ -83,7 +83,7 @@ export function ProductsTable({ rows, canWrite, canDelete }: { rows: Row[]; canW
                   </div>
                 </td>
                 <td className="px-4 py-2 text-[12.5px]">{r.brand ?? "—"}<br /><span className="text-muted">{r.category ?? "—"}</span></td>
-                <td className="px-4 py-2 tabular-nums">{formatAED(r.price)}{r.price < r.regularPrice && <span className="block text-[11px] text-muted line-through">{formatAED(r.regularPrice)}</span>}</td>
+                <td className="px-4 py-2 tabular-nums">{formatPKR(r.price)}{r.price < r.regularPrice && <span className="block text-[11px] text-muted line-through">{formatPKR(r.regularPrice)}</span>}</td>
                 <td className={`px-4 py-2 tabular-nums ${r.stock <= 0 ? "text-danger" : r.stock <= 3 ? "text-warning" : ""}`}>{r.stock}</td>
                 <td className="px-4 py-2"><StatusBadge status={r.status} /></td>
               </tr>

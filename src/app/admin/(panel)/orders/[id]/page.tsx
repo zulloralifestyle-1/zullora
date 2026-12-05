@@ -6,7 +6,7 @@ import { pageAdmin } from "@/lib/admin-page";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import { prisma } from "@/lib/db";
 import { TRANSITIONS } from "@/lib/services/orders";
-import { formatAED } from "@/lib/money";
+import { formatPKR } from "@/lib/money";
 import { formatDateTime } from "@/lib/utils";
 import { isHomeCountry, countryName, deliveryCityLine, ADMIN_ORDER_STATUS_LABELS, PAYMENT_METHOD_LABELS, type OrderStatusValue } from "@/lib/constants";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -54,7 +54,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
       <div className="mb-6 grid gap-3 rounded-xl border border-line bg-white p-4 shadow-[0_1px_2px_rgba(5,10,36,0.04)] sm:grid-cols-2 lg:grid-cols-4">
         <div><p className="text-[12px] text-muted">Order status</p><div className="mt-1"><StatusBadge status={o.status} /></div></div>
         <div><p className="text-[12px] text-muted">Payment</p><div className="mt-1 flex flex-wrap items-center gap-2 text-[13px]">{PAYMENT_METHOD_LABELS[o.paymentMethod]} <StatusBadge status={o.paymentStatus} /></div></div>
-        <div><p className="text-[12px] text-muted">Total</p><p className="mt-0.5 text-[18px] font-semibold tabular-nums">{formatAED(o.total)}</p></div>
+        <div><p className="text-[12px] text-muted">Total</p><p className="mt-0.5 text-[18px] font-semibold tabular-nums">{formatPKR(o.total)}</p></div>
         <div>
           <p className="text-[12px] text-muted">Delivery</p>
           <p className="mt-0.5 text-[13px] font-medium">{o.shipment?.trackingNumber ? `${o.shipment.courier ?? "Courier"} · ${o.shipment.trackingNumber}` : <span className="font-normal text-muted">Not shipped yet</span>}</p>
@@ -96,17 +96,17 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
                     {it.productId ? <Link href={`/admin/products/${it.productId}`} className="font-medium text-navy hover:text-primary">{it.productName}</Link> : <span className="font-medium">{it.productName}</span>}
                     <p className="text-[12px] text-muted">SKU {it.sku}{it.size ? ` · Size ${it.size}` : ""}{it.color ? ` · ${it.color}` : ""}</p>
                   </div>
-                  <p className="shrink-0 text-right tabular-nums">{it.quantity} × {formatAED(it.unitPrice)}<br /><strong>{formatAED(it.lineTotal)}</strong></p>
+                  <p className="shrink-0 text-right tabular-nums">{it.quantity} × {formatPKR(it.unitPrice)}<br /><strong>{formatPKR(it.lineTotal)}</strong></p>
                 </li>
               ))}
             </ul>
             <dl className="mt-3 space-y-1.5 rounded-lg bg-sand p-3 text-[13.5px]">
-              <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd className="tabular-nums">{formatAED(o.subtotal)}</dd></div>
-              {o.discountTotal > 0 && <div className="flex justify-between"><dt className="text-muted">Discount</dt><dd className="tabular-nums">−{formatAED(o.discountTotal)}</dd></div>}
-              <div className="flex justify-between"><dt className="text-muted">Delivery{international ? " (international)" : ""}</dt><dd className="tabular-nums">{o.shippingPending ? <span className="text-warning">To be confirmed</span> : formatAED(o.shippingFee)}</dd></div>
-              {o.codFee > 0 && <div className="flex justify-between"><dt className="text-muted">COD fee</dt><dd className="tabular-nums">{formatAED(o.codFee)}</dd></div>}
-              <div className="flex justify-between text-muted"><dt>VAT {o.vatRateBps / 100}% {o.vatInclusive ? "(included)" : ""}</dt><dd className="tabular-nums">{formatAED(o.vatAmount)}</dd></div>
-              <div className="flex justify-between border-t border-line pt-1.5 text-[16px] font-semibold"><dt>Total</dt><dd className="tabular-nums">{formatAED(o.total)}</dd></div>
+              <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd className="tabular-nums">{formatPKR(o.subtotal)}</dd></div>
+              {o.discountTotal > 0 && <div className="flex justify-between"><dt className="text-muted">Discount</dt><dd className="tabular-nums">−{formatPKR(o.discountTotal)}</dd></div>}
+              <div className="flex justify-between"><dt className="text-muted">Delivery{international ? " (international)" : ""}</dt><dd className="tabular-nums">{o.shippingPending ? <span className="text-warning">To be confirmed</span> : formatPKR(o.shippingFee)}</dd></div>
+              {o.codFee > 0 && <div className="flex justify-between"><dt className="text-muted">COD fee</dt><dd className="tabular-nums">{formatPKR(o.codFee)}</dd></div>}
+              <div className="flex justify-between text-muted"><dt>VAT {o.vatRateBps / 100}% {o.vatInclusive ? "(included)" : ""}</dt><dd className="tabular-nums">{formatPKR(o.vatAmount)}</dd></div>
+              <div className="flex justify-between border-t border-line pt-1.5 text-[16px] font-semibold"><dt>Total</dt><dd className="tabular-nums">{formatPKR(o.total)}</dd></div>
             </dl>
           </Card>
 
@@ -178,7 +178,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
             <ul className="space-y-2 text-[13px]">
               {o.payments.map((p) => (
                 <li key={p.id} className="flex justify-between gap-2 rounded-lg bg-sand px-3 py-2">
-                  <span>{PAYMENT_METHOD_LABELS[p.provider] ?? p.provider} · {formatAED(p.amount)}{p.providerRef ? <span className="block break-all text-[12px] text-muted">{p.providerRef}</span> : null}</span>
+                  <span>{PAYMENT_METHOD_LABELS[p.provider] ?? p.provider} · {formatPKR(p.amount)}{p.providerRef ? <span className="block break-all text-[12px] text-muted">{p.providerRef}</span> : null}</span>
                   <StatusBadge status={p.status} />
                 </li>
               ))}

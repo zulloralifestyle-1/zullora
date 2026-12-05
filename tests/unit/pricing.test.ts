@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { calculateTotals, unitPriceFor } from "@/lib/pricing";
-import { aedToFils, discountPercent, formatAED } from "@/lib/money";
+import { aedToFils, discountPercent, formatPKR } from "@/lib/money";
 
 const base = { shipping: { fee: 2500, freeThreshold: 30000 }, vat: { rateBps: 500, inclusive: true } };
 
 describe("money helpers", () => {
   it("formats fils as PKR", () => {
-    expect(formatAED(123450)).toBe("Rs. 1,234.50");
+    expect(formatPKR(123450)).toBe("Rs. 1,234.50");
     expect(aedToFils("199.99")).toBe(19999);
   });
   it("computes discount percent", () => {

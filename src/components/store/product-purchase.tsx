@@ -9,7 +9,7 @@ import { QuantityStepper } from "./cart-parts";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { Price } from "@/components/ui/primitives";
 import { whatsappLink, productInquiryMessage } from "@/lib/whatsapp";
-import { formatAED, isComingSoonPrice } from "@/lib/money";
+import { formatPKR, isComingSoonPrice } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
 type Variant = { id: string; sku: string; size: string | null; color: string | null; colorHex: string | null; stock: number; priceOverride: number | null };
@@ -152,7 +152,7 @@ export function ProductPurchase({
       {error && <p className="field-error" role="alert">{error}</p>}
 
       <a
-        href={whatsappLink(settings.whatsappNumber, productInquiryMessage({ name: product.name, sku: variant?.sku ?? product.sku, url: productUrl, size, color, price: formatAED(price) }))}
+        href={whatsappLink(settings.whatsappNumber, productInquiryMessage({ name: product.name, sku: variant?.sku ?? product.sku, url: productUrl, size, color, price: formatPKR(price) }))}
         target="_blank"
         rel="noopener noreferrer"
         className="mt-3 flex w-full items-center justify-center gap-2 border border-charcoal py-3.5 text-[12px] font-medium uppercase tracking-[0.18em] text-charcoal transition hover:bg-charcoal hover:text-ivory"
@@ -171,7 +171,7 @@ export function ProductPurchase({
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="truncate text-[13px]">{product.name}</p>
-            <p className="text-[14px] font-semibold tabular-nums">{formatAED(price)}{size ? <span className="ml-2 text-[12px] font-normal text-muted">Size {size}</span> : null}</p>
+            <p className="text-[14px] font-semibold tabular-nums">{formatPKR(price)}{size ? <span className="ml-2 text-[12px] font-normal text-muted">Size {size}</span> : null}</p>
           </div>
           <button
             type="button"

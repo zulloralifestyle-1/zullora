@@ -11,7 +11,7 @@ export const POST = handler<{ params: Promise<{ id: string }> }>(async (req, { p
   const { id } = await params;
   const order = await prisma.order.findUnique({ where: { id }, select: { status: true } });
   const alreadyConfirmed = !!order && order.status !== "PENDING";
-  if (!alreadyConfirmed) await updateOrderStatus(id, { status: "CONFIRMED", note: "Order confirmed", notifyCustomer: false }, { id: admin.id, name: admin.name });
+  if (!alreadyConfirmed) await updateOrderStatus(id, { status: "CONFIRMED", note: "Order confirmed", notifyCustomer: true }, { id: admin.id, name: admin.name });
   await audit(admin.id, "order.confirm", "order", id, { alreadyConfirmed });
   return ok({ alreadyConfirmed });
 });

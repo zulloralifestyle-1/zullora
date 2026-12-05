@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Tag, X } from "lucide-react";
 import { useStore, type CartData } from "@/components/providers/store";
-import { formatAED } from "@/lib/money";
+import { formatPKR } from "@/lib/money";
 
 export function CouponBox() {
   const { cart, applyCoupon, removeCoupon } = useStore();
@@ -69,33 +69,33 @@ export function TotalsTable({ cart, showShipping = true }: { cart: CartData; sho
     <dl>
       <div className={row}>
         <dt>Subtotal</dt>
-        <dd className="tabular-nums">{formatAED(t.subtotal)}</dd>
+        <dd className="tabular-nums">{formatPKR(t.subtotal)}</dd>
       </div>
       {t.discount > 0 && (
         <div className={`${row} text-success`}>
           <dt>Discount{cart.coupon ? ` (${cart.coupon.code})` : ""}</dt>
-          <dd className="tabular-nums">−{formatAED(t.discount)}</dd>
+          <dd className="tabular-nums">−{formatPKR(t.discount)}</dd>
         </div>
       )}
       {showShipping && (
         <div className={row}>
           <dt>Delivery</dt>
-          <dd className="text-right tabular-nums">{cart.shippingPending ? <span className="text-[13px] text-muted">Confirmed after ordering</span> : t.shippingFee === 0 ? "Free" : formatAED(t.shippingFee)}</dd>
+          <dd className="text-right tabular-nums">{cart.shippingPending ? <span className="text-[13px] text-muted">Confirmed after ordering</span> : t.shippingFee === 0 ? "Free" : formatPKR(t.shippingFee)}</dd>
         </div>
       )}
       {t.codFee > 0 && (
         <div className={row}>
           <dt>Cash on Delivery fee</dt>
-          <dd className="tabular-nums">{formatAED(t.codFee)}</dd>
+          <dd className="tabular-nums">{formatPKR(t.codFee)}</dd>
         </div>
       )}
       <div className={`${row} text-muted`}>
         <dt>VAT ({cart.vatRatePercent}%){cart.vatInclusive ? " included" : ""}</dt>
-        <dd className="tabular-nums">{formatAED(t.vatAmount)}</dd>
+        <dd className="tabular-nums">{formatPKR(t.vatAmount)}</dd>
       </div>
       <div className="mt-3 flex justify-between border-t border-line pt-4 text-[17px] font-medium">
         <dt>Total{cart.shippingPending ? <span className="block text-[12px] font-normal text-muted">excl. international delivery</span> : null}</dt>
-        <dd className="tabular-nums">{formatAED(t.total)}</dd>
+        <dd className="tabular-nums">{formatPKR(t.total)}</dd>
       </div>
     </dl>
   );

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatAED } from "@/lib/money";
+import { formatPKR } from "@/lib/money";
 import { formatDate } from "@/lib/utils";
 import { ORDER_STATUS_LABELS, PAYMENT_STATUS_LABELS, type OrderStatusValue } from "@/lib/constants";
 
@@ -33,7 +33,7 @@ export function OrdersTable({ orders }: { orders: { orderNumber: string; created
               <td className="px-4 py-3">{formatDate(o.createdAt)}</td>
               <td className="px-4 py-3">{ORDER_STATUS_LABELS[o.status as OrderStatusValue]}</td>
               <td className="px-4 py-3 text-muted">{PAYMENT_STATUS_LABELS[o.paymentStatus]}</td>
-              <td className="px-4 py-3 text-right tabular-nums">{formatAED(o.total)}</td>
+              <td className="px-4 py-3 text-right tabular-nums">{formatPKR(o.total)}</td>
             </tr>
           ))}
         </tbody>

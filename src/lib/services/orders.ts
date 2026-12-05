@@ -5,6 +5,7 @@ import { ApiError } from "@/lib/api";
 import { randomToken } from "@/lib/auth/crypto";
 import { buildQuote } from "./commerce";
 import { getSettings } from "@/lib/settings";
+import { notifyOrderPaid, notifyOrderPlaced, notifyStatusChange } from "./order-emails";
 import { isHomeCountry, type OrderStatusValue } from "@/lib/constants";
 import type { z } from "zod";
 import type { checkoutSchema } from "@/lib/validation";
@@ -210,6 +211,9 @@ export async function createOrder(params: {
     { timeout: 20_000, maxWait: 10_000 },
   );
 
+  // The order is committed. Cash on Delivery and international (pay-later) orders are announced now; a card order is
+  // announced only once its payment is verified (markOrderPaid), so unpaid/abandoned attempts never email anyone.
+  if (input.paymentMethod !== "STRIPE") await notifyOrderPlaced(order.id);
   return order;
 }
 
@@ -442,8 +446,9 @@ export async function updateOrderStatusDetailed(orderId: string, upd: StatusUpda
     throw e;
   });
 
-  const notificationFailed = false; // order e-mails are disabled in this store
-  return { ...result, notificationFailed };
+  // Transaction committed: tell the customer once per real status change. Never throws and never waits on SMTP.
+  if (upd.notifyCustomer !== false && result.from !== upd.status) await notifyStatusChange(orderId, upd.status, upd.note);
+  return { ...result, notificationFailed: false };
 }
 
 /**
@@ -481,6 +486,8 @@ export async function markOrderPaid(params: { orderId: string; providerRef: stri
     await tx.orderStatusHistory.create({ data: { orderId: order.id, status: order.status === "PENDING" ? "CONFIRMED" : order.status, note: "Online payment confirmed" } });
     return true;
   });
+  // Verified online payment: "payment received" to the customer and the new-order alert to the store.
+  if (changed) await notifyOrderPaid(params.orderId);
   return changed;
 }
 
@@ -489,7 +496,7 @@ export async function markOnlinePaymentFailed(orderId: string, reason: string) {
   const order = await prisma.order.findUnique({ where: { id: orderId } });
   if (!order || order.paymentStatus === "PAID" || order.status !== "PENDING") return false;
   await prisma.payment.updateMany({ where: { orderId, provider: "STRIPE", status: "PENDING" }, data: { status: "FAILED", failureReason: reason.slice(0, 255) } });
-  await updateOrderStatus(orderId, { status: "CANCELLED", note: `Online payment not completed (${reason})`, notifyCustomer: true }, { id: null });
+  await updateOrderStatus(orderId, { status: "CANCELLED", note: `Online payment not completed (${reason})`, notifyCustomer: false }, { id: null });
   await prisma.order.update({ where: { id: orderId }, data: { paymentStatus: "FAILED" } });
   return true;
 }

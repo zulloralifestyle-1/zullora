@@ -95,3 +95,11 @@ Fix `DATABASE_URL`, then redeploy.
 ## 8. After launch
 
 Follow [SEO_LAUNCH_CHECKLIST.md](SEO_LAUNCH_CHECKLIST.md) (Search Console, sitemap, Merchant Center) and [SECURITY_CHECKLIST.md](SECURITY_CHECKLIST.md). Remove `ADMIN_INITIAL_PASSWORD` from the environment once the admin account exists.
+
+## Order emails
+
+Order emails (order received, payment received, status updates, new-order alert to the owner) are sent through the SMTP settings in the environment variables (`SMTP_*`, `EMAIL_FROM`, `ADMIN_NOTIFICATION_EMAIL`). They are sent after the page response, never block checkout, and every attempt is recorded in Admin → Email log.
+
+- **Test SMTP:** Admin → Settings → Integrations status → **Send test email** (goes to `ADMIN_NOTIFICATION_EMAIL`).
+- **Retry failed emails:** set `CRON_SECRET` and add a Hostinger cron job (every 5 minutes):
+  `curl -s -X POST -H "Authorization: Bearer YOUR_CRON_SECRET" https://zullora.com/api/cron/email-retry`

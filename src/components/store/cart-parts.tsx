@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Minus, Plus, Trash2, Truck } from "lucide-react";
 import { useStore, type CartLine } from "@/components/providers/store";
-import { formatAED } from "@/lib/money";
+import { formatPKR } from "@/lib/money";
 
 /** Cart building blocks shared by the cart page, product page and the (lazy) cart drawer — no animation library. */
 export function QuantityStepper({ value, onChange, max, label, small }: { value: number; onChange: (v: number) => void; max: number; label: string; small?: boolean }) {
@@ -40,7 +40,7 @@ export function CartLineRow({ line, onClose, compact }: { line: CartLine; onClos
             </Link>
             <p className="mt-1 text-[12px] text-muted">{[line.size && `Size ${line.size}`, line.color].filter(Boolean).join(" · ")}</p>
           </div>
-          <p className="shrink-0 text-[14px] tabular-nums">{formatAED(line.lineTotal)}</p>
+          <p className="shrink-0 text-[14px] tabular-nums">{formatPKR(line.lineTotal)}</p>
         </div>
         {line.problem && <p className="mt-1 text-[12px] font-medium text-danger">{line.problem}</p>}
         <div className="mt-auto flex items-center justify-between pt-3">
@@ -64,7 +64,7 @@ export function FreeShippingMeter({ subtotal, threshold }: { subtotal: number; t
         <Truck className="h-4 w-4 text-gold-dark" aria-hidden />
         {remaining > 0 ? (
           <span>
-            Add <strong>{formatAED(remaining)}</strong> more for free Pakistan delivery
+            Add <strong>{formatPKR(remaining)}</strong> more for free Pakistan delivery
           </span>
         ) : (
           <span>You qualify for free delivery</span>

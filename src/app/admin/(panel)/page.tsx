@@ -4,7 +4,7 @@ import { AlertTriangle, ArrowRight, ExternalLink, Plus } from "lucide-react";
 import { pageAdmin } from "@/lib/admin-page";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import { prisma } from "@/lib/db";
-import { formatAED } from "@/lib/money";
+import { formatPKR } from "@/lib/money";
 import { formatDateTime } from "@/lib/utils";
 import { ORDER_STATUSES, ADMIN_ORDER_STATUS_LABELS, PAYMENT_METHOD_LABELS, type OrderStatusValue } from "@/lib/constants";
 import { emailConfigured } from "@/lib/email/mailer";
@@ -113,7 +113,7 @@ export default async function Dashboard() {
                     <p className="whitespace-nowrap text-[12px] text-muted">{formatDateTime(o.createdAt)}</p>
                   </td>
                   <td className="px-4 py-3">{o.fullName}<p className="text-[12px] text-muted">{PAYMENT_METHOD_LABELS[o.paymentMethod] ?? o.paymentMethod}</p></td>
-                  <td className="whitespace-nowrap px-4 py-3 tabular-nums">{formatAED(o.total)}</td>
+                  <td className="whitespace-nowrap px-4 py-3 tabular-nums">{formatPKR(o.total)}</td>
                   <td className="px-4 py-3"><StatusBadge status={o.status} /></td>
                   <td className="px-4 py-3"><Link href={`/admin/orders/${o.id}`} aria-label={`View order ${o.orderNumber}`} className="text-muted hover:text-primary"><ArrowRight className="h-4 w-4" /></Link></td>
                 </tr>
@@ -134,7 +134,7 @@ export default async function Dashboard() {
                     </div>
                     <div className="mt-2 flex items-center justify-between text-[13px]">
                       <span className="text-muted">{formatDateTime(o.createdAt)}</span>
-                      <span className="font-medium tabular-nums">{formatAED(o.total)}</span>
+                      <span className="font-medium tabular-nums">{formatPKR(o.total)}</span>
                     </div>
                   </MobileCard>
                 </Link>

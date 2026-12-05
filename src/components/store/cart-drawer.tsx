@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ShoppingBag, Truck } from "lucide-react";
 import { Drawer } from "@/components/ui/drawer";
 import { useStore } from "@/components/providers/store";
-import { formatAED } from "@/lib/money";
+import { formatPKR } from "@/lib/money";
 import { deliveryNote } from "@/lib/delivery";
 import { CartLineRow, FreeShippingMeter } from "./cart-parts";
 export { CartLineRow, FreeShippingMeter, QuantityStepper } from "./cart-parts";
@@ -38,12 +38,12 @@ export function CartDrawer() {
           <div className="border-t border-line bg-white px-6 py-5">
             <div className="flex justify-between text-[15px]">
               <span>Subtotal</span>
-              <span className="tabular-nums">{formatAED(cart!.totals.subtotal)}</span>
+              <span className="tabular-nums">{formatPKR(cart!.totals.subtotal)}</span>
             </div>
             {cart!.totals.discount > 0 && (
               <div className="mt-1 flex justify-between text-[14px] text-success">
                 <span>Discount</span>
-                <span>−{formatAED(cart!.totals.discount)}</span>
+                <span>−{formatPKR(cart!.totals.discount)}</span>
               </div>
             )}
             <p className="mt-1 text-[12px] text-muted">Delivery and VAT details are calculated at checkout{cart!.vatInclusive ? " · prices include VAT" : ""}.</p>

@@ -312,6 +312,7 @@ describe("a failed conditional CANCELLED update rolls everything back", () => {
       notes: await prisma.orderNote.count({ where: { orderId: o.id } }),
     });
     const before = await snap();
+    sendMail.mockClear(); // the order set-up above legitimately emailed; only the failed cancel below must stay silent
 
     // Make ONLY the final status-conditional update report "nothing matched", after all the cancel side effects have run.
     let stockRestoreRan = 0;

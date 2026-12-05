@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Banknote, MapPin, Truck } from "lucide-react";
 import { buildMetadata, breadcrumbLd, faqLd, webPageLd } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
-import { formatAED } from "@/lib/money";
+import { formatPKR } from "@/lib/money";
 import { CITIES } from "@/lib/cities";
 import { Breadcrumbs, JsonLd } from "@/components/ui/primitives";
 
@@ -19,7 +19,7 @@ const PROVINCES = ["Punjab", "Sindh", "Islamabad Capital Territory", "Khyber Pak
 
 export default async function DeliveryIndexPage() {
   const s = await getSettings();
-  const fee = formatAED(s.defaultShippingFee);
+  const fee = formatPKR(s.defaultShippingFee);
   const faqs = [
     { q: "Which cities in Pakistan does ZULLORA deliver to?", a: `ZULLORA delivers across Pakistan, including ${CITIES.map((c) => c.name).join(", ")} and many more cities and towns.` },
     { q: "How much is delivery in Pakistan?", a: `Delivery is a flat ${fee} across Pakistan. The exact charge is shown at checkout before you pay.` },

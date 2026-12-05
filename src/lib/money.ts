@@ -14,7 +14,7 @@ const whole = new Intl.NumberFormat("en-PK", { maximumFractionDigits: 0 });
 const fractional = new Intl.NumberFormat("en-PK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /** "Rs. 12,500" (paisa shown only when the amount has them). Name kept from the original codebase. */
-export function formatAED(fils: number): string {
+export function formatPKR(fils: number): string {
   const v = fils / 100;
   return `Rs. ${Number.isInteger(v) ? whole.format(v) : fractional.format(v)}`;
 }

@@ -10,7 +10,7 @@ import { useStore, type CartData } from "@/components/providers/store";
 import { CouponBox, TotalsTable } from "@/components/store/order-summary";
 import { EmptyState, Logo } from "@/components/ui/primitives";
 import { COUNTRIES, EMIRATES, HOME_COUNTRY } from "@/lib/constants";
-import { formatAED } from "@/lib/money";
+import { formatPKR } from "@/lib/money";
 import type { PublicSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 
@@ -328,7 +328,7 @@ export function CheckoutClient({ user, addresses, settings }: { user: { name: st
                       <p className="text-muted">{[l.size, l.color].filter(Boolean).join(" · ")}</p>
                       {l.problem && <p className="text-danger">{l.problem}</p>}
                     </div>
-                    <p className="text-[13px] tabular-nums">{formatAED(l.lineTotal)}</p>
+                    <p className="text-[13px] tabular-nums">{formatPKR(l.lineTotal)}</p>
                   </li>
                 ))}
               </ul>
@@ -340,7 +340,7 @@ export function CheckoutClient({ user, addresses, settings }: { user: { name: st
               {international && <p className="mt-2 text-[12px] text-muted">International delivery fee is confirmed with you after ordering, before payment.</p>}
               {cart.shippingEstimate && <p className="mt-2 text-[12px] text-muted">Estimated delivery: {cart.shippingEstimate}</p>}
               <button type="submit" disabled={submitting || cart.hasProblems || (!international && !settings.codEnabled && !settings.stripeEnabled)} className="btn-primary mt-6 w-full">
-                {submitting ? "Placing order…" : effectivePayment === "STRIPE" ? `Pay ${formatAED(cart.totals.total)}` : international ? "Place order" : `Place order · ${formatAED(cart.totals.total)}`}
+                {submitting ? "Placing order…" : effectivePayment === "STRIPE" ? `Pay ${formatPKR(cart.totals.total)}` : international ? "Place order" : `Place order · ${formatPKR(cart.totals.total)}`}
               </button>
               <p className="mt-3 text-center text-[12px] text-muted">Totals are verified securely on our server.</p>
             </>

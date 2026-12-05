@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Banknote, MapPin, Truck } from "lucide-react";
 import { buildMetadata, breadcrumbLd, cityServiceLd, faqLd, webPageLd } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
-import { formatAED } from "@/lib/money";
+import { formatPKR } from "@/lib/money";
 import { CITIES, CITY_BY_SLUG, CITY_GUIDE_POSTS, cityFaqs } from "@/lib/cities";
 import { getMenuCategories, getProductsByFlag } from "@/lib/services/catalog";
 import { Breadcrumbs, JsonLd } from "@/components/ui/primitives";
@@ -33,7 +33,7 @@ export default async function CityPage({ params }: Props) {
   const c = CITY_BY_SLUG.get(slug);
   if (!c) notFound();
   const [s, products, cats] = await Promise.all([getSettings(), getProductsByFlag("featured", 4).catch(() => []), getMenuCategories().catch(() => [])]);
-  const fee = formatAED(s.defaultShippingFee);
+  const fee = formatPKR(s.defaultShippingFee);
   const faqs = cityFaqs(c, fee, s.codEnabled);
   const path = `/delivery/${c.slug}`;
   const desc = `Luxury perfumes, cosmetics, gifts and watches delivered in ${c.name}.`;

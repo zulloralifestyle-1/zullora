@@ -17,6 +17,7 @@ export const EMAIL_TYPES: Record<string, { label: string; audience: EmailAudienc
   order_refunded: { label: "Status: Refunded", audience: "customer-status" },
   order_status: { label: "Status update", audience: "customer-status" },
   admin_contact: { label: "Contact form message", audience: "admin-other" },
+  admin_test: { label: "Test email", audience: "admin-other" },
   admin_data_request: { label: "Data deletion request", audience: "admin-other" },
   welcome: { label: "Welcome / verify email", audience: "account" },
   verify_email: { label: "Verify email", audience: "account" },

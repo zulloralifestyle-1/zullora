@@ -5,7 +5,7 @@ import { pageAdmin, type SP } from "@/lib/admin-page";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import { prisma } from "@/lib/db";
 import { adminOrderWhere } from "@/lib/services/admin-orders";
-import { formatAED } from "@/lib/money";
+import { formatPKR } from "@/lib/money";
 import { formatDateTime } from "@/lib/utils";
 import { EMIRATES, ORDER_STATUSES, ADMIN_ORDER_STATUS_LABELS, PAYMENT_METHOD_LABELS } from "@/lib/constants";
 import { AdminPagination, adminBtn, adminBtnOutline, adminInput, MobileCard, MobileCards, NoAccess, PageHeader, PillTabs, StatusBadge, Table } from "@/components/admin/ui";
@@ -120,7 +120,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: SP })
               <span className="block max-w-[200px] truncate">{o.fullName}</span>
               <span className="text-[12px] text-muted">{o.phone}</span>
             </td>
-            <td className="whitespace-nowrap px-4 py-3 text-right font-medium tabular-nums">{formatAED(o.total)}</td>
+            <td className="whitespace-nowrap px-4 py-3 text-right font-medium tabular-nums">{formatPKR(o.total)}</td>
             <td className="px-4 py-3">
               <span className="block whitespace-nowrap text-[13px]">{PAYMENT_METHOD_LABELS[o.paymentMethod] ?? o.paymentMethod}</span>
               <StatusBadge status={o.paymentStatus} />
@@ -152,7 +152,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: SP })
                 <span className="block truncate text-muted">{PAYMENT_METHOD_LABELS[o.paymentMethod] ?? o.paymentMethod}</span>
                 <StatusBadge status={o.paymentStatus} />
               </span>
-              <span className="text-[16px] font-semibold tabular-nums">{formatAED(o.total)}</span>
+              <span className="text-[16px] font-semibold tabular-nums">{formatPKR(o.total)}</span>
             </div>
             <Link href={`/admin/orders/${o.id}`} className={`${adminBtnOutline} mt-3 w-full`}>
               View order <ArrowRight className="h-4 w-4" aria-hidden />

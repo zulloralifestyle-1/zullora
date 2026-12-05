@@ -159,3 +159,54 @@ async function attempt(id: string, msg: EmailMessage): Promise<SendResult> {
   await prisma.emailLog.update({ where: { id }, data: { status: "FAILED", error: res.error, attempts: { increment: res.attempts } } });
   return "FAILED";
 }
+
+/** Total delivery attempts (each send already retries up to MAX_ATTEMPTS times) after which the cron stops trying a row. */
+export const MAX_TOTAL_ATTEMPTS = 9;
+/** Rows younger than this may still be in flight in the request that created them. */
+const RETRY_MIN_AGE_MS = 2 * 60_000;
+
+/**
+ * Re-sends FAILED notifications (and PENDING ones left behind by a crash) that are older than 2 minutes, oldest first.
+ * Only rows that still hold a copy of the message and have attempts left are touched; each is claimed atomically so
+ * two overlapping runs can never send the same row twice. Returns what happened, for the cron response.
+ */
+export async function retryFailedEmails(limit = 25) {
+  const cutoff = new Date(Date.now() - RETRY_MIN_AGE_MS);
+  const rows = await prisma.emailLog.findMany({
+    where: {
+      status: { in: ["FAILED", "PENDING"] },
+      updatedAt: { lt: cutoff },
+      attempts: { lt: MAX_TOTAL_ATTEMPTS },
+      html: { not: null },
+    },
+    orderBy: { updatedAt: "asc" },
+    take: limit,
+  });
+  const out = { checked: rows.length, sent: 0, failed: 0, skipped: 0 };
+  for (const r of rows) {
+    const taken = await prisma.emailLog.updateMany({ where: { id: r.id, status: r.status, updatedAt: r.updatedAt }, data: { status: "PENDING", error: null } });
+    if (!taken.count) {
+      out.skipped++;
+      continue;
+    }
+    const res = await attempt(r.id, { to: r.to, subject: r.subject, html: r.html ?? "", text: r.text ?? "", template: r.template });
+    if (res === "SENT") out.sent++;
+    else out.failed++;
+  }
+  return out;
+}
+
+/** Admin "Send test email": sends one short message right now (no dedupe) and reports the real outcome. */
+export async function sendTestEmail(to: string): Promise<{ result: SendResult; error: string | null }> {
+  const msg: EmailMessage = {
+    to,
+    subject: "ZULLORA test email",
+    template: "admin_test",
+    html: `<p style="font-family:Helvetica,Arial,sans-serif">This is a test email from your ZULLORA store admin panel. If you can read this, your SMTP settings work and order emails will be delivered.</p>`,
+    text: "This is a test email from your ZULLORA store admin panel. If you can read this, your SMTP settings work and order emails will be delivered.",
+  };
+  const result = await sendEmail(msg);
+  if (result === "SENT" || result === "DUPLICATE") return { result, error: null };
+  const row = await prisma.emailLog.findFirst({ where: { to: to.trim().slice(0, 191), template: "admin_test" }, orderBy: { createdAt: "desc" }, select: { error: true } });
+  return { result, error: row?.error ?? null };
+}

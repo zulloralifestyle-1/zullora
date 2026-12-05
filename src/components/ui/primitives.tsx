@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight, Star } from "lucide-react";
-import { formatAED, discountPercent, isComingSoonPrice } from "@/lib/money";
+import { formatPKR, discountPercent, isComingSoonPrice } from "@/lib/money";
 import { jsonLdString, breadcrumbLd } from "@/lib/seo";
 import { BackButton } from "./back-button";
 import { cn } from "@/lib/utils";
@@ -68,13 +68,13 @@ export function Price({ price, regular, className, size = "md" }: { price: numbe
   return (
     <span className={cn("inline-flex flex-wrap items-baseline gap-x-2", className)}>
       <span className={cn("font-medium", size === "lg" ? "text-2xl" : size === "sm" ? "text-[13px]" : "text-[15px]", onSale && "text-charcoal")}>
-        {formatAED(price)}
+        {formatPKR(price)}
       </span>
       {onSale && (
         <>
           <span className={cn("text-muted line-through", size === "lg" ? "text-base" : "text-[12px]")}>
             <span className="sr-only">Was </span>
-            {formatAED(regular!)}
+            {formatPKR(regular!)}
           </span>
           {size === "lg" && <span className="badge bg-gold text-charcoal">Save {pct}%</span>}
         </>

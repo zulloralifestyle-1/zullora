@@ -2,7 +2,7 @@ import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 import PDFDocument from "pdfkit";
-import { formatAED } from "./money";
+import { formatPKR } from "./money";
 import { deliveryCityLine, PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, ORDER_STATUS_LABELS, type OrderStatusValue } from "./constants";
 import { formatDate } from "./utils";
 import type { SiteSettings } from "./settings";
@@ -119,8 +119,8 @@ export function renderInvoicePdf(o: InvoiceOrder, s: SiteSettings): Promise<Buff
       doc.fillColor(MUTED).fontSize(8).text(meta, cols.item + 8, y + h + 2, { width: width * 0.58 - 8 });
       doc.fillColor(CHARCOAL).fontSize(9.5);
       doc.text(String(it.quantity), cols.qty, y, { width: width * 0.1, align: "center" });
-      doc.text(formatAED(it.unitPrice), cols.unit, y, { width: width * 0.15, align: "right" });
-      doc.text(formatAED(it.lineTotal), cols.total, y, { width: width * 0.15 - 8, align: "right" });
+      doc.text(formatPKR(it.unitPrice), cols.unit, y, { width: width * 0.15, align: "right" });
+      doc.text(formatPKR(it.lineTotal), cols.total, y, { width: width * 0.15 - 8, align: "right" });
       y += h + 22;
       doc.moveTo(left, y - 8).lineTo(right, y - 8).strokeColor("#E9E1D6").lineWidth(0.5).stroke();
     }
@@ -133,14 +133,14 @@ export function renderInvoicePdf(o: InvoiceOrder, s: SiteSettings): Promise<Buff
       doc.fillColor(CHARCOAL).text(value, left + width * 0.8, y, { width: width * 0.2 - 8, align: "right" });
       y += bold ? 22 : 17;
     };
-    row("Subtotal", formatAED(o.subtotal));
-    if (o.discountTotal) row(`Discount${o.couponCode ? ` (${o.couponCode})` : ""}`, `-${formatAED(o.discountTotal)}`);
-    row("Delivery", o.shippingPending ? "To be confirmed" : o.shippingFee ? formatAED(o.shippingFee) : "Free");
-    if (o.codFee) row("Cash on Delivery fee", formatAED(o.codFee));
-    row(`VAT ${(o.vatRateBps / 100).toFixed(0)}%${o.vatInclusive ? " (included)" : ""}`, formatAED(o.vatAmount));
+    row("Subtotal", formatPKR(o.subtotal));
+    if (o.discountTotal) row(`Discount${o.couponCode ? ` (${o.couponCode})` : ""}`, `-${formatPKR(o.discountTotal)}`);
+    row("Delivery", o.shippingPending ? "To be confirmed" : o.shippingFee ? formatPKR(o.shippingFee) : "Free");
+    if (o.codFee) row("Cash on Delivery fee", formatPKR(o.codFee));
+    row(`VAT ${(o.vatRateBps / 100).toFixed(0)}%${o.vatInclusive ? " (included)" : ""}`, formatPKR(o.vatAmount));
     doc.moveTo(left + width * 0.5, y).lineTo(right, y).strokeColor(GOLD).lineWidth(1).stroke();
     y += 8;
-    row("Total (PKR)", formatAED(o.total), true);
+    row("Total (PKR)", formatPKR(o.total), true);
 
     // Footer
     doc.font("Helvetica").fontSize(8).fillColor(MUTED);

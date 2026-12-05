@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { pageAdmin } from "@/lib/admin-page";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import { prisma } from "@/lib/db";
-import { formatAED } from "@/lib/money";
+import { formatPKR } from "@/lib/money";
 import { formatDate, formatDateTime } from "@/lib/utils";
 import { emirateLabel } from "@/lib/constants";
 import { Card, NoAccess, PageHeader, StatusBadge, Table } from "@/components/admin/ui";
@@ -33,14 +33,14 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
         )}
       />
       <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
-        <Card title={`Orders (${u.orders.length}) · lifetime spend ${formatAED(spend)}`}>
+        <Card title={`Orders (${u.orders.length}) · lifetime spend ${formatPKR(spend)}`}>
           <Table headers={["Order", "Date", "Status", { label: "Total", className: "text-right" }]} empty={!u.orders.length}>
             {u.orders.map((o) => (
               <tr key={o.id}>
                 <td className="px-4 py-2.5"><Link href={`/admin/orders/${o.id}`} className="hover:underline">{o.orderNumber}</Link></td>
                 <td className="px-4 py-2.5 text-[12px]">{formatDateTime(o.createdAt)}</td>
                 <td className="px-4 py-2.5"><StatusBadge status={o.status} /></td>
-                <td className="px-4 py-2.5 text-right">{formatAED(o.total)}</td>
+                <td className="px-4 py-2.5 text-right">{formatPKR(o.total)}</td>
               </tr>
             ))}
           </Table>

@@ -1,4 +1,4 @@
-import { formatAED } from "@/lib/money";
+import { formatPKR } from "@/lib/money";
 import { absoluteUrl } from "@/lib/utils";
 import { deliveryCityLine, ORDER_STATUS_LABELS, PAYMENT_METHOD_LABELS, PAYMENT_STATUS_LABELS, type OrderStatusValue } from "@/lib/constants";
 
@@ -90,8 +90,8 @@ function orderTable(o: OrderEmailData, opts: { showAddress?: boolean } = {}) {
       const img = imgUrl(i.image);
       return `<tr>
 <td style="padding:12px 0;border-bottom:1px solid #eee;width:64px;vertical-align:top">${img ? `<img src="${esc(img)}" width="56" height="75" alt="" style="display:block;width:56px;height:75px;object-fit:cover;border:0;background:#f2f2f2">` : ""}</td>
-<td style="padding:12px 10px;border-bottom:1px solid #eee;vertical-align:top;font-size:14px">${esc(i.productName)}<div style="font-size:12px;color:#777;margin-top:3px">${[i.size && `Size: ${esc(i.size)}`, i.color && `Colour: ${esc(i.color)}`, `Qty: ${i.quantity}`, `${formatAED(i.unitPrice)} each`].filter(Boolean).join(" · ")}</div></td>
-<td style="padding:12px 0;border-bottom:1px solid #eee;text-align:right;white-space:nowrap;vertical-align:top;font-size:14px">${formatAED(i.lineTotal)}</td></tr>`;
+<td style="padding:12px 10px;border-bottom:1px solid #eee;vertical-align:top;font-size:14px">${esc(i.productName)}<div style="font-size:12px;color:#777;margin-top:3px">${[i.size && `Size: ${esc(i.size)}`, i.color && `Colour: ${esc(i.color)}`, `Qty: ${i.quantity}`, `${formatPKR(i.unitPrice)} each`].filter(Boolean).join(" · ")}</div></td>
+<td style="padding:12px 0;border-bottom:1px solid #eee;text-align:right;white-space:nowrap;vertical-align:top;font-size:14px">${formatPKR(i.lineTotal)}</td></tr>`;
     })
     .join("");
   const line = (label: string, value: string, bold = false) => {
@@ -99,12 +99,12 @@ function orderTable(o: OrderEmailData, opts: { showAddress?: boolean } = {}) {
     return `<tr><td colspan="2" style="${st}">${label}</td><td style="${st};text-align:right;white-space:nowrap">${value}</td></tr>`;
   };
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:16px 0">${rows}
-${line("Subtotal", formatAED(o.subtotal))}
-${o.discountTotal ? line("Discount", "−" + formatAED(o.discountTotal)) : ""}
-${line("Delivery", o.shippingPending ? "To be confirmed" : o.shippingFee ? formatAED(o.shippingFee) : "Free")}
-${o.codFee ? line("Cash on Delivery fee", formatAED(o.codFee)) : ""}
-${line(o.vatInclusive ? "VAT (included)" : "VAT", formatAED(o.vatAmount))}
-${line("Total (PKR)", formatAED(o.total), true)}</table>
+${line("Subtotal", formatPKR(o.subtotal))}
+${o.discountTotal ? line("Discount", "−" + formatPKR(o.discountTotal)) : ""}
+${line("Delivery", o.shippingPending ? "To be confirmed" : o.shippingFee ? formatPKR(o.shippingFee) : "Free")}
+${o.codFee ? line("Cash on Delivery fee", formatPKR(o.codFee)) : ""}
+${o.vatAmount ? line(o.vatInclusive ? "Sales tax (included)" : "Sales tax", formatPKR(o.vatAmount)) : ""}
+${line("Total (PKR)", formatPKR(o.total), true)}</table>
 ${opts.showAddress === false ? "" : `<p style="font-size:14px;color:#333;margin:18px 0 0;line-height:1.6"><strong>Delivery address</strong><br>${addressText(o)}<br>${esc(o.phone)}</p>`}`;
 }
 
@@ -170,7 +170,7 @@ export function orderConfirmationEmail(o: OrderEmailData) {
     `${h1("We have received your order")}<p>Hi ${esc(o.fullName)},</p>
 <p>Thank you for shopping with ${BRAND}. We have successfully received your order. Our team will review and confirm your order shortly.</p>
 ${infoBox([["Order number", esc(o.orderNumber)], ["Order date", esc(fmtDate(o.createdAt))], ["Order status", esc(statusLabel(o.status))], ["Payment method", esc(payLabel(o.paymentMethod))]])}
-${intl ? `<p>Thank you for your international order. <strong>Nothing has been charged yet.</strong> We will contact you on ${esc(o.phone)} or by email with the international delivery fee and your final total, then share how to pay.</p>` : cod ? `<p>You chose <strong>Cash on Delivery</strong>. Please keep <strong>${formatAED(o.total)}</strong> ready for the courier. Our team may call you on ${esc(o.phone)} to confirm your order.</p>` : ""}
+${intl ? `<p>Thank you for your international order. <strong>Nothing has been charged yet.</strong> We will contact you on ${esc(o.phone)} or by email with the international delivery fee and your final total, then share how to pay.</p>` : cod ? `<p>You chose <strong>Cash on Delivery</strong>. Please keep <strong>${formatPKR(o.total)}</strong> ready for the courier. Our team may call you on ${esc(o.phone)} to confirm your order.</p>` : ""}
 ${orderTable(o)}${button(orderLink(o), "View & track your order")}`,
     `Order ${o.orderNumber} received — we'll confirm it shortly`,
   );
@@ -182,7 +182,7 @@ export function paymentConfirmedEmail(o: OrderEmailData) {
     "payment_confirmed",
     o.email,
     `Payment Received – Your Order Is Confirmed – ${BRAND}`,
-    `${h1("Payment received")}<p>Hi ${esc(o.fullName)}, thank you for shopping with ${BRAND}. Your payment of <strong>${formatAED(o.total)}</strong> for order <strong>${esc(o.orderNumber)}</strong> has been received and your order is confirmed.</p>
+    `${h1("Payment received")}<p>Hi ${esc(o.fullName)}, thank you for shopping with ${BRAND}. Your payment of <strong>${formatPKR(o.total)}</strong> for order <strong>${esc(o.orderNumber)}</strong> has been received and your order is confirmed.</p>
 ${infoBox([["Order number", esc(o.orderNumber)], ["Order status", esc(statusLabel(o.status))], ["Payment", `${esc(payLabel(o.paymentMethod))} · Paid`]])}${orderTable(o)}${button(orderLink(o), "View & track your order")}`,
   );
 }
@@ -252,7 +252,7 @@ export function adminNewOrderEmail(to: string, o: OrderEmailData) {
   return build(
     "admin_new_order",
     to,
-    `New Order ${o.orderNumber} – ${formatAED(o.total)} (${payLabel(o.paymentMethod)})`,
+    `New Order ${o.orderNumber} – ${formatPKR(o.total)} (${payLabel(o.paymentMethod)})`,
     `${h1("New order received")}
 ${infoBox([
   ["Order number", esc(o.orderNumber)],
@@ -266,7 +266,7 @@ ${infoBox([
   ["Order status", esc(statusLabel(o.status))],
 ])}
 ${orderTable(o)}${button(absoluteUrl(`/admin/orders/${encodeURIComponent(o.id)}`), "Open order in admin panel")}`,
-    `${o.fullName} · ${formatAED(o.total)}`,
+    `${o.fullName} · ${formatPKR(o.total)}`,
   );
 }
 
