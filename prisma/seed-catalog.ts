@@ -59,6 +59,7 @@ Lipsticks, foundation, eye makeup and skincare essentials. New to skincare? Read
     children: [
       { name: "Makeup", slug: "makeup", image: img("cosmetics", "radiance-palette"), description: "Lips, face and eyes." },
       { name: "Skincare", slug: "skincare", image: img("cosmetics", "glow-serum"), description: "Serums, creams and daily care." },
+      { name: "Hair Care", slug: "haircare", image: "/images/products/cosmetics/anagrow-hair-growth-serum.webp", description: "Shampoos, serums and treatments for healthy hair." },
     ],
   },
   {

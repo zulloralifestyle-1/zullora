@@ -15,6 +15,10 @@ import { seedRoles, seedShipping } from "./seed-lib";
 import { BLOG_CATEGORIES, BLOG_POSTS, PAGES } from "./seed-content";
 import { PK_BLOG_CATEGORIES, PK_BLOG_POSTS } from "./seed-blog-pk";
 import { WATCHES, WATCH_CATEGORY_IMAGES } from "./seed-watches";
+import { WALLETS, WALLET_CATEGORY_IMAGE } from "./seed-wallets";
+import { BOUQUETS, BOUQUET_CATEGORY_IMAGE } from "./seed-bouquets";
+import { COSMETICS } from "./seed-cosmetics";
+import { GIFTS } from "./seed-gifts";
 import { CATEGORIES as SEED_CATEGORIES, PRODUCTS as SEED_PRODUCTS, HOMEPAGE_SECTIONS, PROMO_BANNERS, CATEGORY_DISCOVER_SLUGS, OLD_DISCOVER_SLUGS } from "./seed-catalog";
 
 const url = process.env.DATABASE_URL;
@@ -155,6 +159,68 @@ async function main() {
   }
 
   if (process.env.SEED_DEMO_PRODUCTS !== "true") await seedWatchCollection(); // the e2e test database keeps its sample products
+
+  if (process.env.SEED_DEMO_PRODUCTS !== "true") {
+    await seedSimpleCollection("wallets", "wallets", WALLETS, WALLET_CATEGORY_IMAGE);
+    await seedSimpleCollection("bouquets", "bouquets", BOUQUETS, BOUQUET_CATEGORY_IMAGE);
+    await seedSimpleCollection("cosmetics", "cosmetics", COSMETICS, undefined, true);
+    await seedSimpleCollection("gifts", "gifts", GIFTS);
+  }
+
+  async function seedSimpleCollection(catSlug: string, dir: string, items: ((typeof WALLETS)[number] & { sub?: string })[], coverImage?: string, removeSamples = false) {
+    console.log(`Seeding ${catSlug}…`);
+    const cat = await prisma.category.findUnique({ where: { slug: catSlug }, select: { id: true } });
+    if (!cat) return;
+    const subs = new Map((await prisma.category.findMany({ where: { parentId: cat.id }, select: { id: true, slug: true } })).map((c) => [c.slug, c.id]));
+    let removed = 0;
+    if (removeSamples) {
+      // Remove the sample (demo) products in this category and its sub-categories; products added by the owner are never touched.
+      const ids = [cat.id, ...subs.values()];
+      removed = (await prisma.product.deleteMany({ where: { isDemo: true, OR: [{ categoryId: { in: ids } }, { categories: { some: { categoryId: { in: ids } } } }] } })).count;
+    }
+    let created = 0;
+    for (const [idx, w] of items.entries()) {
+      if (await prisma.product.findUnique({ where: { slug: w.slug }, select: { id: true } })) continue;
+      const regular = PKR(w.price);
+      const own = (w.sub && subs.get(w.sub)) || cat.id;
+      const base = `/images/products/${dir}/${w.slug}`;
+      const stock = 10 + ((idx * 4) % 7);
+      const product = await prisma.product.create({
+        data: {
+          name: w.name,
+          slug: w.slug,
+          sku: w.sku,
+          shortDescription: w.short,
+          description: w.desc,
+          categoryId: own,
+          regularPrice: regular,
+          price: regular,
+          material: w.material,
+          status: "ACTIVE",
+          isDemo: false,
+          createdAt: new Date(Date.now() - idx * 60_000),
+          isFeatured: Boolean(w.flags?.featured),
+          isBestSeller: Boolean(w.flags?.best),
+          isNewArrival: Boolean(w.flags?.isNew),
+          isTrending: Boolean(w.flags?.trending),
+          seoDescription: `${w.short} Shop online at ZULLORA with prices in PKR, Cash on Delivery and delivery across Pakistan.`.slice(0, 300),
+          images: { create: [{ url: `${base}.webp`, alt: w.name, sortOrder: 0 }, ...(w.single ? [] : [{ url: `${base}-hover.webp`, alt: `${w.name} styled`, sortOrder: 1 }])] },
+          categories: { create: [...new Set([own, cat.id])].map((categoryId) => ({ categoryId })) },
+          variants: { create: [{ sku: w.sku, size: null, color: null, colorHex: null, stock, sortOrder: 0 }] },
+        },
+        include: { variants: true },
+      });
+      await prisma.inventoryTransaction.createMany({ data: product.variants.map((v) => ({ variantId: v.id, change: v.stock, stockAfter: v.stock, reason: "INITIAL" as const, note: "Seed stock" })) });
+      created++;
+    }
+    if (coverImage) await prisma.category.updateMany({ where: { slug: catSlug, OR: [{ image: null }, { image: { startsWith: "/images/categories/" } }] }, data: { image: coverImage } });
+    if (catSlug === "cosmetics") {
+      // Category cover photos: only replace the old sample photos, never an image chosen in the admin panel.
+      const covers: Record<string, [string, string]> = { cosmetics: ["velvet-matte-lipstick", "white-cover-beauty-cream"], skincare: ["glow-serum", "white-cover-all-white-skin-polisher"] };
+      for (const [slug, [oldImg, newImg]] of Object.entries(covers)) await prisma.category.updateMany({ where: { slug, image: `/images/products/cosmetics/${oldImg}.webp` }, data: { image: `/images/products/cosmetics/${newImg}.webp` } });
+    }
+    console.log(`✔ ${catSlug}: ${removed} sample products removed, ${created} added`);
+  }
 
   async function seedWatchCollection() {
     console.log("Seeding watch collection…");
