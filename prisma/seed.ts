@@ -323,16 +323,18 @@ async function main() {
     });
   }
   // Homepage category banners play a short looping video (set when no video is configured yet; later admin changes are kept).
-  const BANNER_VIDEOS: Record<string, { video: string; old?: string }> = {
-    shawls: { video: "/videos/beauty-glow.webm", old: "/videos/beauty-skincare.webm" },
-    dresses: { video: "/videos/perfume-mist.webm", old: "/videos/perfume-press.webm" },
-    bags: { video: "/videos/watch-gold.webm", old: "/videos/watch-showcase.webm" },
+  const BANNER_VIDEOS: Record<string, { video: string; old: string[] }> = {
+    shawls: { video: "/videos/beauty-zl.webm", old: ["/videos/beauty-glow.webm", "/videos/beauty-skincare.webm"] },
+    dresses: { video: "/videos/perfume-zl.webm", old: ["/videos/perfume-mist.webm", "/videos/perfume-press.webm", "/videos/perfume-sun.webm", "/videos/perfume-drops.webm"] },
+    bags: { video: "/videos/watch-zl.webm", old: ["/videos/watch-gold.webm", "/videos/watch-showcase.webm"] },
   };
   for (const [key, v] of Object.entries(BANNER_VIDEOS)) {
     const sec = await prisma.homepageSection.findUnique({ where: { key } });
     const cfg = (sec?.config ?? {}) as { video?: string };
-    if (sec && (!cfg.video || cfg.video === v.old)) await prisma.homepageSection.update({ where: { key }, data: { config: { ...(cfg as object), video: v.video } } });
+    if (sec && (!cfg.video || v.old.includes(cfg.video))) await prisma.homepageSection.update({ where: { key }, data: { config: { ...(cfg as object), video: v.video } } });
   }
+  // The hero video is now a WebM with the ZULLORA logo (the old MP4 file was removed).
+  await prisma.banner.updateMany({ where: { videoUrl: "/videos/hero-woman-perfume.mp4" }, data: { videoUrl: "/videos/hero-zl.webm" } });
   if ((await prisma.banner.count()) === 0) {
     await prisma.banner.createMany({
       data: [
@@ -341,7 +343,7 @@ async function main() {
           eyebrow: "Every moment deserves elegance",
           title: "Scent of Luxury, Crafted for Pakistan",
           subtitle: "Signature perfumes, radiant cosmetics, thoughtful gifts and timeless watches — delivered across Pakistan with Cash on Delivery.",
-          videoUrl: "/videos/hero-woman-perfume.mp4",
+          videoUrl: "/videos/hero-zl.webm",
           imageUrl: "/images/hero-woman-perfume-poster.webp",
           mobileImageUrl: null,
           imageAlt: "A woman spraying perfume on her wrist",

@@ -37,7 +37,7 @@ const FALLBACK_HERO: HeroData = {
   subtitle: "Signature perfumes, radiant cosmetics, thoughtful gifts and timeless watches — delivered across Pakistan with Cash on Delivery.",
   imageUrl: "/images/hero-woman-perfume-poster.webp",
   mobileImageUrl: null,
-  videoUrl: "/videos/hero-woman-perfume.mp4",
+  videoUrl: "/videos/hero-zl.webm",
   imageAlt: "A woman spraying perfume on her wrist",
   ctaLabel: "Shop Now",
   ctaHref: "/shop",
