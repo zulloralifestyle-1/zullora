@@ -325,7 +325,7 @@ async function main() {
   // Homepage category banners play a short looping video (set when no video is configured yet; later admin changes are kept).
   const BANNER_VIDEOS: Record<string, { video: string; old?: string }> = {
     shawls: { video: "/videos/beauty-glow.webm", old: "/videos/beauty-skincare.webm" },
-    dresses: { video: "/videos/perfume-press.webm", old: "/videos/perfume-sun.webm" },
+    dresses: { video: "/videos/perfume-mist.webm", old: "/videos/perfume-press.webm" },
     bags: { video: "/videos/watch-gold.webm", old: "/videos/watch-showcase.webm" },
   };
   for (const [key, v] of Object.entries(BANNER_VIDEOS)) {
