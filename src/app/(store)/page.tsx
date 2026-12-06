@@ -113,7 +113,7 @@ export default async function HomePage() {
             prisma.category.findUnique({ where: { slug: cfg.category }, select: { image: true } }),
           ]);
           const reverse = false; // text card always on the left (the wide category covers keep their photos on the right)
-          return <CategorySpotlight key={s.key} title={s.title} subtitle={s.subtitle} slug={cfg.category} image={cat?.image?.startsWith("/images/categories/") ? cat.image.replace(/\.webp$/, "-wide.webp") : (cat?.image ?? null)} products={products} reverse={reverse} />;
+          return <CategorySpotlight key={s.key} title={s.title} subtitle={s.subtitle} slug={cfg.category} video={typeof cfg.video === "string" ? cfg.video : null} image={cat?.image?.startsWith("/images/categories/") ? cat.image.replace(/\.webp$/, "-wide.webp") : (cat?.image ?? null)} products={products} reverse={reverse} />;
         }
         case "video_story":
           return <VideoStory key={s.key} title={s.title} subtitle={s.subtitle} video={cfg.video} poster={cfg.poster} href={cfg.href} cta={cfg.cta} />;

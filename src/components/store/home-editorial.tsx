@@ -35,7 +35,7 @@ export function TrustStrip({ freeThreshold, returnsDays, cod }: { freeThreshold:
 }
 
 /** Light editorial spotlight: wide photo banner with an overlapping text panel, then a row of product cards. Panel alternates sides. */
-export function CategorySpotlight({ title, subtitle, slug, image, products, reverse }: { title: string; subtitle?: string | null; slug: string; image: string | null; products: Card[]; reverse?: boolean }) {
+export function CategorySpotlight({ title, subtitle, slug, image, video, products, reverse }: { title: string; subtitle?: string | null; slug: string; image: string | null; video?: string | null; products: Card[]; reverse?: boolean }) {
   return (
     <section className="relative isolate overflow-hidden bg-sand/60 py-16 text-charcoal sm:py-24" aria-label={title}>
       <div aria-hidden className={cn("pointer-events-none absolute -z-10 h-[420px] w-[420px] rounded-full bg-gold/15 blur-[120px]", reverse ? "-left-32 bottom-10" : "-right-32 bottom-10")} />
@@ -44,6 +44,7 @@ export function CategorySpotlight({ title, subtitle, slug, image, products, reve
           <div className="relative">
             <Link href={`/category/${slug}`} aria-label={`Shop ${title}`} className="group relative block aspect-[4/3] overflow-hidden bg-sand sm:aspect-[16/8] lg:aspect-[21/8]">
               {image && <Image src={image} alt={`${title} collection`} fill sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover transition-transform duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />}
+              {video && (<video aria-hidden className="absolute inset-0 h-full w-full object-cover" src={video} poster={image ?? undefined} autoPlay muted loop playsInline preload="metadata" />)}
               <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-charcoal/25 to-transparent" />
             </Link>
             <div className={cn("relative z-10 -mt-14 mx-4 bg-white p-7 shadow-[0_30px_60px_-30px_rgba(60,45,15,0.45)] sm:mx-8 sm:-mt-20 sm:p-10 lg:absolute lg:bottom-10 lg:mx-0 lg:mt-0 lg:w-[440px]", reverse ? "lg:right-10" : "lg:left-10")}>
