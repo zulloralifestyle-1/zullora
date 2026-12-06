@@ -325,7 +325,7 @@ async function main() {
   // Homepage category banners play a short looping video (set when no video is configured yet; later admin changes are kept).
   const BANNER_VIDEOS: Record<string, { video: string; old?: string }> = {
     shawls: { video: "/videos/beauty-glow.webm", old: "/videos/beauty-skincare.webm" },
-    dresses: { video: "/videos/perfume-sun.webm", old: "/videos/perfume-drops.webm" },
+    dresses: { video: "/videos/perfume-press.webm", old: "/videos/perfume-sun.webm" },
   };
   for (const [key, v] of Object.entries(BANNER_VIDEOS)) {
     const sec = await prisma.homepageSection.findUnique({ where: { key } });
