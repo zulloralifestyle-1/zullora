@@ -20,7 +20,7 @@ export function Logo({ className, priority = false, raised = false }: { light?: 
         alt="ZULLORA Luxury Lifestyle"
         fill
         priority={priority}
-        quality={90}
+        quality={75}
         sizes="140px"
         className={cn("object-contain", raised && "[filter:drop-shadow(0_1px_1px_rgba(0,0,0,0.30))_drop-shadow(0_5px_6px_rgba(90,70,20,0.16))] contrast-[1.06] saturate-[1.08]")}
       />

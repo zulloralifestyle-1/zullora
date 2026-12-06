@@ -39,7 +39,7 @@ async function piece(url, w, h) {
     } else await add(urls[0], 780, 1200, 210, 130);
     await sharp(bg).composite(layers).webp({ quality: 86 }).toFile(`public/images/categories/${slug}.webp`);
     // Wide variant (21:8) for the homepage spotlight banners; the text card covers the left side.
-    const WW = 2100, WH = 800;
+    const WW = 1400, WH = 533;
     const wbg = Buffer.from(`<svg width="${WW}" height="${WH}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf7f0"/><stop offset="1" stop-color="#e6d6bd"/></linearGradient></defs><rect width="${WW}" height="${WH}" fill="url(#g)"/><rect x="24" y="24" width="${WW - 48}" height="${WH - 48}" fill="none" stroke="#b8935a" stroke-width="2" opacity=".7"/></svg>`);
     const wl = [];
     const wadd = async (url, w, h, x, y) => {
@@ -47,9 +47,9 @@ async function piece(url, w, h) {
       wl.push({ input: pc, left: x, top: y }, { input: archStroke(w, h, "#b8935a", 3), left: x - 3, top: y - 3 });
     };
     const list = urls.slice(0, 4);
-    const n = list.length, aw = 330, gap = 40, total = n * aw + (n - 1) * gap, x0 = WW - 90 - total;
-    for (let i = 0; i < n; i++) await wadd(list[i], aw, 650 + (i % 2) * 40, x0 + i * (aw + gap), WH - 60 - (650 + (i % 2) * 40));
-    await sharp(wbg).composite(wl).webp({ quality: 86 }).toFile(`public/images/categories/${slug}-wide.webp`);
+    const n = list.length, aw = 220, gap = 27, total = n * aw + (n - 1) * gap, x0 = WW - 60 - total;
+    for (let i = 0; i < n; i++) await wadd(list[i], aw, 433 + (i % 2) * 27, x0 + i * (aw + gap), WH - 40 - (433 + (i % 2) * 27));
+    await sharp(wbg).composite(wl).webp({ quality: 78 }).toFile(`public/images/categories/${slug}-wide.webp`);
     console.log(slug, urls.length);
   }
 })();

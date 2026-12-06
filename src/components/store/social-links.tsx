@@ -14,8 +14,9 @@ export function SocialLinks({ className, linkClassName, iconClassName = "h-4 w-4
     <ul className={cn("flex items-center", className)}>
       {icons.map(({ label, Icon }) => (
         <li key={label}>
-          <span title={label} aria-label={label} className={linkClassName}>
-            <Icon className={iconClassName} />
+          <span title={label} className={linkClassName}>
+            <Icon className={iconClassName} aria-hidden="true" />
+            <span className="sr-only">{label}</span>
           </span>
         </li>
       ))}

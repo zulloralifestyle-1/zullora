@@ -28,5 +28,5 @@ export function LazyVideo({ src, poster, className }: { src: string; poster?: st
     return () => io.disconnect();
   }, []);
 
-  return <video ref={ref} aria-hidden className={className} src={load ? src : undefined} poster={poster ?? undefined} autoPlay muted loop playsInline preload="none" tabIndex={-1} />;
+  return <video ref={ref} aria-hidden className={className} src={load ? src : undefined} autoPlay muted loop playsInline preload="none" tabIndex={-1} />;
 }
