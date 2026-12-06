@@ -29,6 +29,11 @@ export type ProductFormValue = {
   material: string;
   careInstructions: string;
   weightGrams: string;
+  productType: string;
+  sizeInfo: string;
+  contents: string;
+  isCustomizable: boolean;
+  customNote: string;
   videoUrl: string;
   isFeatured: boolean;
   isBestSeller: boolean;
@@ -42,6 +47,8 @@ export type ProductFormValue = {
   variants: Variant[];
 };
 
+const PRODUCT_TYPES = ["Bouquet", "Gift box", "Gift basket", "Skincare", "Hair care", "Sun care", "Wallet", "Watch", "Bracelet", "Perfume / Attar", "Other"];
+
 const label = "mb-1 block text-[12px] font-medium uppercase tracking-[0.1em] text-charcoal/80";
 const hint = "mt-1 text-[12px] text-muted";
 
@@ -51,10 +58,10 @@ const STATUS: Record<ProductFormValue["status"], { label: string; note: string; 
   INACTIVE: { label: "Hidden", note: "Removed from the store. Past orders keep their details.", tone: "bg-sand text-muted" },
 };
 
-/** Short readable product code, e.g. "Beige Embroidered Abaya" → "MT-BEA-7K2Q". */
+/** Short readable product code, e.g. "Crimson Rose Bouquet" → "ZL-CRB-7K2Q". */
 function autoSku(name: string) {
   const letters = name.replace(/[^A-Za-z\s]/g, " ").split(/\s+/).filter(Boolean).slice(0, 3).map((w) => w[0]!.toUpperCase()).join("") || "P";
-  return `MT-${letters}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+  return `ZL-${letters}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
 }
 const code = (s: string, n: number) => s.replace(/[^A-Za-z0-9]/g, "").slice(0, n).toUpperCase();
 
@@ -66,7 +73,7 @@ export function ProductForm({ initial, brands, categories, canDelete }: { initia
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState<{ done: number; total: number } | null>(null);
   const [dragOver, setDragOver] = useState(false);
-  const [gen, setGen] = useState({ sizes: "S, M, L, XL", colors: "", stock: "5" });
+  const [gen, setGen] = useState({ sizes: "", colors: "", stock: "5" });
   const [preview, setPreview] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const set = <K extends keyof ProductFormValue>(k: K, val: ProductFormValue[K]) => setV((s) => ({ ...s, [k]: val }));
@@ -208,16 +215,37 @@ export function ProductForm({ initial, brands, categories, canDelete }: { initia
           <div className="grid gap-4">
             <div>
               <label htmlFor="p-name" className={label}>Product name *</label>
-              <input id="p-name" className={adminInput} value={v.name} onChange={(e) => set("name", e.target.value)} onBlur={() => !v.slug && set("slug", slugify(v.name))} maxLength={200} placeholder="e.g. Beige Embroidered Abaya" />
+              <input id="p-name" className={adminInput} value={v.name} onChange={(e) => set("name", e.target.value)} onBlur={() => !v.slug && set("slug", slugify(v.name))} maxLength={200} placeholder="e.g. Crimson Rose Bouquet" />
               {err("name")}
             </div>
             <div>
               <label htmlFor="p-short" className={label}>Short description</label>
               <textarea id="p-short" className={adminInput} rows={2} maxLength={500} value={v.shortDescription} onChange={(e) => set("shortDescription", e.target.value)} placeholder="One or two lines shown next to the price" />
             </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="p-type" className={label}>Product type</label>
+                <input id="p-type" list="p-type-list" className={adminInput} value={v.productType} onChange={(e) => set("productType", e.target.value)} maxLength={40} placeholder="e.g. Bouquet, Skincare, Wallet" />
+                <datalist id="p-type-list">{PRODUCT_TYPES.map((t) => <option key={t} value={t} />)}</datalist>
+              </div>
+              <div>
+                <label htmlFor="p-size" className={label}>Size / volume</label>
+                <input id="p-size" className={adminInput} value={v.sizeInfo} onChange={(e) => set("sizeInfo", e.target.value)} maxLength={80} placeholder="e.g. 100 ml, 500 ml, Medium" />
+              </div>
+              <div className="sm:col-span-2">
+                <label htmlFor="p-contents" className={label}>What&apos;s included</label>
+                <textarea id="p-contents" className={adminInput} rows={2} maxLength={500} value={v.contents} onChange={(e) => set("contents", e.target.value)} placeholder="e.g. 12 Dairy Milk bars, red roses, ribbon bow, gift wrap" />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="flex items-center gap-3 text-[14px]">
+                  <input type="checkbox" checked={v.isCustomizable} onChange={(e) => set("isCustomizable", e.target.checked)} className="h-4 w-4 accent-charcoal" /> Can be customised (notes, colours, name or message)
+                </label>
+                {v.isCustomizable && <input aria-label="Customisation note" className={`${adminInput} mt-2`} value={v.customNote} onChange={(e) => set("customNote", e.target.value)} maxLength={300} placeholder="e.g. Notes are added by the customer. Colours and message can be changed." />}
+              </div>
+            </div>
             <div>
               <label htmlFor="p-desc" className={label}>Full description</label>
-              <textarea id="p-desc" className={adminInput} rows={6} value={v.description} onChange={(e) => set("description", e.target.value)} placeholder="Fabric, fit, embroidery, what's included…" />
+              <textarea id="p-desc" className={adminInput} rows={6} value={v.description} onChange={(e) => set("description", e.target.value)} placeholder="What it is, what's inside, who it's for…" />
               <button type="button" className="mt-1 text-[12px] underline" onClick={() => setPreview(!preview)}>{preview ? "Hide preview" : "Preview"}</button>
               {preview && <div className="prose-luxe mt-2 rounded border border-line bg-ivory p-4" dangerouslySetInnerHTML={{ __html: renderMarkdown(v.description) }} />}
             </div>
@@ -225,15 +253,15 @@ export function ProductForm({ initial, brands, categories, canDelete }: { initia
         </Card>
 
         {/* 3. Sizes, colours & stock */}
-        <Card title="3 · Sizes, colours & stock">
+        <Card title="3 · Stock & options">
           <div className="mb-4 grid gap-3 rounded bg-sand/60 p-3 sm:grid-cols-[1fr_1fr_90px_auto]">
             <div>
-              <label htmlFor="g-sizes" className={label}>Sizes</label>
-              <input id="g-sizes" className={adminInput} value={gen.sizes} onChange={(e) => setGen({ ...gen, sizes: e.target.value })} placeholder="S, M, L, XL (or leave empty)" />
+              <label htmlFor="g-sizes" className={label}>Sizes / volumes</label>
+              <input id="g-sizes" className={adminInput} value={gen.sizes} onChange={(e) => setGen({ ...gen, sizes: e.target.value })} placeholder="e.g. 50 ml, 100 ml (or leave empty)" />
             </div>
             <div>
               <label htmlFor="g-colors" className={label}>Colours</label>
-              <input id="g-colors" className={adminInput} value={gen.colors} onChange={(e) => setGen({ ...gen, colors: e.target.value })} placeholder="Black, Beige (or leave empty)" />
+              <input id="g-colors" className={adminInput} value={gen.colors} onChange={(e) => setGen({ ...gen, colors: e.target.value })} placeholder="e.g. Black, Brown (or leave empty)" />
             </div>
             <div>
               <label htmlFor="g-stock" className={label}>Stock each</label>
@@ -243,7 +271,7 @@ export function ProductForm({ initial, brands, categories, canDelete }: { initia
               <Wand2 className="h-4 w-4" aria-hidden /> Create rows
             </button>
           </div>
-          <p className="mb-3 text-[12px] text-muted">One size and no colours? Just set the stock in the row below. Codes (SKU) fill in automatically if left empty.</p>
+          <p className="mb-3 text-[12px] text-muted">Most products have one option: just set the stock in the row below. Codes (SKU) fill in automatically if left empty.</p>
           {err("variants")}
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-[13px]">
@@ -291,21 +319,17 @@ export function ProductForm({ initial, brands, categories, canDelete }: { initia
         {/* Advanced — folded away */}
         <details className="group rounded-lg border border-line bg-white">
           <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-[13px] font-medium uppercase tracking-[0.12em] [&::-webkit-details-marker]:hidden">
-            More details (optional): material, care, web address, video, Google search text
+            More details (optional): material, weight, web address, video, Google search text
             <span className="text-muted transition-transform group-open:rotate-45">+</span>
           </summary>
           <div className="grid gap-4 border-t border-line p-5 sm:grid-cols-2">
             <div>
               <label htmlFor="p-material" className={label}>Material</label>
-              <input id="p-material" className={adminInput} value={v.material} onChange={(e) => set("material", e.target.value)} placeholder="e.g. Chiffon, Lawn, Pashmina" />
+              <input id="p-material" className={adminInput} value={v.material} onChange={(e) => set("material", e.target.value)} placeholder="e.g. Leather, Stainless steel, Artificial flowers" />
             </div>
             <div>
               <label htmlFor="p-weight" className={label}>Weight (grams)</label>
               <input id="p-weight" type="number" className={adminInput} value={v.weightGrams} onChange={(e) => set("weightGrams", e.target.value)} />
-            </div>
-            <div className="sm:col-span-2">
-              <label htmlFor="p-care" className={label}>Care instructions</label>
-              <input id="p-care" className={adminInput} value={v.careInstructions} onChange={(e) => set("careInstructions", e.target.value)} placeholder="e.g. Dry clean only" />
             </div>
             <div>
               <label htmlFor="p-sku" className={label}>Product code (SKU)</label>

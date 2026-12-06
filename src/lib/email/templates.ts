@@ -55,7 +55,6 @@ export type OrderEmailData = {
   total: number;
   createdAt: Date;
   items: { productName: string; size: string | null; color: string | null; quantity: number; unitPrice: number; lineTotal: number; image?: string | null; sku?: string | null }[];
-  shipment?: { courier: string | null; trackingNumber: string | null; trackingUrl: string | null } | null;
 };
 
 export function orderLink(o: { orderNumber: string; accessToken: string }) {
@@ -170,7 +169,7 @@ export function orderConfirmationEmail(o: OrderEmailData) {
     `${h1("We have received your order")}<p>Hi ${esc(o.fullName)},</p>
 <p>Thank you for shopping with ${BRAND}. We have successfully received your order. Our team will review and confirm your order shortly.</p>
 ${infoBox([["Order number", esc(o.orderNumber)], ["Order date", esc(fmtDate(o.createdAt))], ["Order status", esc(statusLabel(o.status))], ["Payment method", esc(payLabel(o.paymentMethod))]])}
-${intl ? `<p>Thank you for your international order. <strong>Nothing has been charged yet.</strong> We will contact you on ${esc(o.phone)} or by email with the international delivery fee and your final total, then share how to pay.</p>` : cod ? `<p>You chose <strong>Cash on Delivery</strong>. Please keep <strong>${formatPKR(o.total)}</strong> ready for the courier. Our team may call you on ${esc(o.phone)} to confirm your order.</p>` : ""}
+${intl ? `<p>Thank you for your international order. <strong>Nothing has been charged yet.</strong> We will contact you on ${esc(o.phone)} or by email with the international delivery fee and your final total, then share how to pay.</p>` : cod ? `<p>You chose <strong>Cash on Delivery</strong>. Please keep <strong>${formatPKR(o.total)}</strong> ready for delivery. Our team may call you on ${esc(o.phone)} to confirm your order.</p>` : ""}
 ${orderTable(o)}${button(orderLink(o), "View & track your order")}`,
     `Order ${o.orderNumber} received — we'll confirm it shortly`,
   );
@@ -191,8 +190,8 @@ type StatusCopy = { template: string; subject: string; heading: string; body: (o
 const STATUS_COPY: Partial<Record<OrderStatusValue, StatusCopy>> = {
   CONFIRMED: { template: "order_confirmed", subject: "Your Order Has Been Confirmed", heading: "Your order is confirmed", body: () => "Good news — your order has been confirmed. We will start preparing it for delivery shortly." },
   PROCESSING: { template: "order_processing", subject: "Your Order Is Being Prepared", heading: "We're preparing your order", body: () => "Our team is now carefully preparing your order for dispatch." },
-  PACKED: { template: "order_packed", subject: "Your Order Has Been Packed", heading: "Your order is packed", body: () => "Your order has been packed and will be handed to the courier soon." },
-  SHIPPED: { template: "order_shipped", subject: "Your Order Has Been Shipped", heading: "Your order is on its way", body: () => "Your order has been dispatched and handed over to our courier." },
+  PACKED: { template: "order_packed", subject: "Your Order Has Been Packed", heading: "Your order is packed", body: () => "Your order has been packed and will be dispatched soon." },
+  SHIPPED: { template: "order_shipped", subject: "Your Order Has Been Shipped", heading: "Your order is on its way", body: () => "Your order has been dispatched and is on its way to you." },
   OUT_FOR_DELIVERY: { template: "order_out_for_delivery", subject: "Your Order Is Out for Delivery", heading: "Out for delivery", body: (o) => `Your order is out for delivery. Please keep your phone (${esc(o.phone)}) reachable.` },
   DELIVERED: { template: "order_delivered", subject: "Your Order Has Been Delivered", heading: "Your order has been delivered", body: () => `Your order has been successfully delivered. We hope you love it — thank you for shopping with ${BRAND}.` },
   CANCELLED: {
@@ -216,10 +215,10 @@ const STATUS_COPY: Partial<Record<OrderStatusValue, StatusCopy>> = {
 /**
  * Shown (instead of the usual line) on the shipping notice that follows a Super Admin recovery, and only when the customer
  * really received the earlier one. It states only what is known: the earlier notice was premature and the order is now
- * marked as shipped — it does not claim a courier handover.
+ * marked as shipped — it makes no claim about delivery.
  */
 export const PREMATURE_SHIPPING_NOTICE =
-  "Please disregard the earlier shipping notification we sent for this order — it was sent before your order was ready to ship. We apologise for the confusion. Your order is now marked as shipped; any courier and tracking details are shown below.";
+  "Please disregard the earlier shipping notification we sent for this order — it was sent before your order was ready to ship. We apologise for the confusion. Your order is now marked as shipped.";
 
 export function orderStatusEmail(o: OrderEmailData, status: OrderStatusValue, note?: string | null, opts: { afterRecovery?: boolean } = {}) {
   const base: StatusCopy = STATUS_COPY[status] ?? { template: "order_status", subject: `Order Update: ${statusLabel(status)}`, heading: statusLabel(status), body: () => "" };
@@ -227,20 +226,12 @@ export function orderStatusEmail(o: OrderEmailData, status: OrderStatusValue, no
     opts.afterRecovery && status === "SHIPPED"
       ? { ...base, subject: "Update: Your Order Has Been Shipped", heading: "Your order has been shipped", body: () => esc(PREMATURE_SHIPPING_NOTICE) }
       : base;
-  const s = o.shipment;
-  // Real courier data only (a Century Express consignment number is stored as the tracking number).
-  const trackRows: [string, string][] = [];
-  if ((status === "SHIPPED" || status === "OUT_FOR_DELIVERY") && s) {
-    if (s.courier) trackRows.push(["Courier", esc(s.courier)]);
-    if (s.trackingNumber) trackRows.push(["Tracking number / AWB", esc(s.trackingNumber)]);
-    if (s.trackingUrl) trackRows.push(["Track with courier", `<a href="${esc(s.trackingUrl)}" style="color:#0A0A0A">${esc(s.trackingUrl.replace(/^https?:\/\//, "").slice(0, 60))}</a>`]);
-  }
   return build(
     copy.template,
     o.email,
     `${copy.subject} – ${BRAND}`,
     `${h1(copy.heading)}<p>Hi ${esc(o.fullName)},</p><p>${copy.body(o)}</p>
-${infoBox([["Order number", esc(o.orderNumber)], ["Order status", esc(statusLabel(status))], ["Payment method", esc(payLabel(o.paymentMethod))]])}${trackRows.length ? infoBox(trackRows) : ""}
+${infoBox([["Order number", esc(o.orderNumber)], ["Order status", esc(statusLabel(status))], ["Payment method", esc(payLabel(o.paymentMethod))]])}
 ${note ? `<p style="font-size:14px;color:#555;border-left:3px solid #C5A059;padding-left:12px">${esc(note)}</p>` : ""}
 ${orderTable(o, { showAddress: status !== "CANCELLED" })}${button(orderLink(o), status === "SHIPPED" || status === "OUT_FOR_DELIVERY" ? "Track your order" : "View your order")}`,
     `Order ${o.orderNumber}: ${statusLabel(status)}`,

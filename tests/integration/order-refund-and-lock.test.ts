@@ -334,7 +334,7 @@ describe("a failed conditional CANCELLED update rolls everything back", () => {
         opts,
       )) as never);
     try {
-      const r = await patch(o.id, { status: "CANCELLED", note: "customer asked", shipment: { courier: "Aramex", trackingNumber: "ARX1", trackingUrl: "", estimatedDelivery: "" } });
+      const r = await patch(o.id, { status: "CANCELLED", note: "customer asked", shipment: { estimatedDelivery: "" } });
       expect([r.status, await errCode(r)]).toEqual([409, "CONFLICT"]);
     } finally {
       spy.mockRestore();

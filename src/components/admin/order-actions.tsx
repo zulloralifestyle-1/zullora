@@ -23,7 +23,7 @@ export function OrderStatusForm({
   paymentMethod: string;
   paymentStatus: string;
   canRefund: boolean;
-  shipment: { courier: string; trackingNumber: string; trackingUrl: string; estimatedDelivery: string };
+  shipment: { estimatedDelivery: string };
 }) {
   const router = useRouter();
   const options = allowed.filter((s) => s !== "REFUNDED" || canRefund);
@@ -59,7 +59,7 @@ export function OrderStatusForm({
     }
   };
 
-  const showShipment = ["SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED"].includes(status) || Boolean(shipment.trackingNumber);
+  const showShipment = ["SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED"].includes(status) || Boolean(shipment.estimatedDelivery);
 
   return (
     <div className="space-y-4 text-[14px]">
@@ -90,10 +90,7 @@ export function OrderStatusForm({
       )}
       {showShipment && (
         <fieldset className="grid gap-2 rounded border border-line p-3">
-          <legend className="px-1 text-[12px] font-medium uppercase tracking-[0.1em]">Delivery / tracking</legend>
-          <input aria-label="Courier" placeholder="Courier (e.g. Aramex)" className={adminInput} value={ship.courier} onChange={(e) => setShip({ ...ship, courier: e.target.value })} />
-          <input aria-label="Tracking number" placeholder="Tracking number" className={adminInput} value={ship.trackingNumber} onChange={(e) => setShip({ ...ship, trackingNumber: e.target.value })} />
-          <input aria-label="Tracking URL" placeholder="Tracking URL (https://…)" className={adminInput} value={ship.trackingUrl} onChange={(e) => setShip({ ...ship, trackingUrl: e.target.value })} />
+          <legend className="px-1 text-[12px] font-medium uppercase tracking-[0.1em]">Delivery</legend>
           <input aria-label="Estimated delivery" placeholder="Estimated delivery (only if confirmed)" className={adminInput} value={ship.estimatedDelivery} onChange={(e) => setShip({ ...ship, estimatedDelivery: e.target.value })} />
         </fieldset>
       )}
@@ -214,7 +211,7 @@ export function ConfirmOrderPanel({ orderId, orderNumber }: { orderId: string; o
     setError(null);
     try {
       await api(`/api/admin/orders/${orderId}/confirm`, { method: "POST", body: {} });
-      toast("Order confirmed. Pack it, then mark it Shipped with the courier tracking details.", "success");
+      toast("Order confirmed. Pack it, then mark it Shipped.", "success");
       router.refresh();
     } catch (e) {
       setError((e as Error).message || "Could not confirm the order");
@@ -231,7 +228,7 @@ export function ConfirmOrderPanel({ orderId, orderNumber }: { orderId: string; o
         void submit();
       }}
     >
-      <p className="text-[13px] text-muted">Next steps: pack the parcel, then set the status to <strong className="text-navy">Shipped</strong> and add the courier name and tracking number.</p>
+      <p className="text-[13px] text-muted">Next steps: pack the parcel, then set the status to <strong className="text-navy">Shipped</strong>.</p>
       <div className="flex flex-wrap items-center gap-4">
         <button type="submit" className={adminBtn} disabled={busy}>
           {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}

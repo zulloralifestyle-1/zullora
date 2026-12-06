@@ -193,7 +193,7 @@ export function cityFaqs(city: City, fee: string, cod: boolean) {
     },
     {
       q: `Can I pay Cash on Delivery in ${city.name}?`,
-      a: cod ? `Yes — Cash on Delivery is available for ${city.name}. You pay the courier when your order arrives.` : `Online payment options are shown at checkout for ${city.name}. See the shipping policy for the latest payment methods.`,
+      a: cod ? `Yes — Cash on Delivery is available for ${city.name}. You pay when your order arrives.` : `Online payment options are shown at checkout for ${city.name}. See the shipping policy for the latest payment methods.`,
     },
     {
       q: `How can I track my order in ${city.name}?`,

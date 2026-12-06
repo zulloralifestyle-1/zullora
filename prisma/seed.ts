@@ -167,6 +167,9 @@ async function main() {
     await seedSimpleCollection("gifts", "gifts", GIFTS, undefined, true);
   }
 
+  const productTypeFor = (cat: string, sub?: string) =>
+    sub === "haircare" ? "Hair care" : sub === "skincare" ? "Skincare" : cat === "bouquets" ? "Bouquet" : cat === "wallets" ? "Wallet" : cat === "gifts" ? "Gift box" : cat === "cosmetics" ? "Cosmetics" : null;
+
   async function seedSimpleCollection(catSlug: string, dir: string, items: ((typeof WALLETS)[number] & { sub?: string })[], coverImage?: string, removeSamples = false) {
     console.log(`Seeding ${catSlug}…`);
     const cat = await prisma.category.findUnique({ where: { slug: catSlug }, select: { id: true } });
@@ -196,6 +199,9 @@ async function main() {
           regularPrice: regular,
           price: regular,
           material: w.material,
+          productType: productTypeFor(catSlug, w.sub),
+          isCustomizable: /customis|notes are added/i.test(w.desc + " " + w.short),
+          customNote: /customis|notes are added/i.test(w.desc + " " + w.short) ? (/notes are added/i.test(w.desc) ? "Notes are added by the customer. Flowers, colours and message can be customised." : "Can be customised to your own choice.") : null,
           status: "ACTIVE",
           isDemo: false,
           createdAt: new Date(Date.now() - idx * 60_000),
@@ -250,6 +256,7 @@ async function main() {
           price: sale ?? regular,
           isOnSale: Boolean(sale),
           material: w.material,
+          productType: w.sku.startsWith("ZL-BR") ? "Bracelet" : "Watch",
           status: "ACTIVE",
           isDemo: false,
           createdAt: new Date(Date.now() - idx * 60_000), // listing is newest-first: watches first, then bracelets

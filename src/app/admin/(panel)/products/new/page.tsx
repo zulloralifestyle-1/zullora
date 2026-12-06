@@ -19,7 +19,7 @@ export default async function NewProductPage() {
         canDelete={false}
         initial={{
           name: "", slug: "", sku: "", status: "ACTIVE", brandId: "", categoryId: "", categoryIds: [], regularPrice: "", salePrice: "", costPrice: "",
-          shortDescription: "", description: "", material: "", careInstructions: "", weightGrams: "", videoUrl: "",
+          shortDescription: "", description: "", material: "", careInstructions: "", weightGrams: "", productType: "", sizeInfo: "", contents: "", isCustomizable: false, customNote: "", videoUrl: "",
           isFeatured: false, isBestSeller: false, isNewArrival: true, isTrending: false, isDemo: false, seoTitle: "", seoDescription: "", seoKeywords: "",
           images: [],
           variants: [{ sku: "", size: "", color: "", colorHex: "", priceOverride: "", stock: "0", lowStockThreshold: "3", isActive: true }],

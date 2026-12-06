@@ -101,17 +101,10 @@ export default async function OrderPage({ params, searchParams }: Props) {
         </ol>
       )}
 
-      {order.shipment && (order.shipment.trackingNumber || order.shipment.courier) && (order.shipment.trackingNumber || order.shipment.courier) && (
+      {order.shipment?.estimatedDelivery && (
         <div className="mx-auto mt-10 max-w-3xl border border-line bg-white p-5 text-[14px]">
           <p className="font-medium">Delivery details</p>
-          {order.shipment.courier && <p className="mt-1">Courier: {order.shipment.courier}</p>}
-          {order.shipment.trackingNumber && <p>Tracking number: {order.shipment.trackingNumber}</p>}
-          {order.shipment.estimatedDelivery && <p>Estimated delivery: {order.shipment.estimatedDelivery}</p>}
-          {order.shipment.trackingUrl && (
-            <a href={order.shipment.trackingUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block underline">
-              Track with courier
-            </a>
-          )}
+          <p className="mt-1">Estimated delivery: {order.shipment.estimatedDelivery}</p>
         </div>
       )}
 

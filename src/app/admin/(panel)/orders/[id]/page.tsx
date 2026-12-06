@@ -57,7 +57,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
         <div><p className="text-[12px] text-muted">Total</p><p className="mt-0.5 text-[18px] font-semibold tabular-nums">{formatPKR(o.total)}</p></div>
         <div>
           <p className="text-[12px] text-muted">Delivery</p>
-          <p className="mt-0.5 text-[13px] font-medium">{o.shipment?.trackingNumber ? `${o.shipment.courier ?? "Courier"} · ${o.shipment.trackingNumber}` : <span className="font-normal text-muted">Not shipped yet</span>}</p>
+          <p className="mt-0.5 text-[13px] font-medium">{o.shipment?.shippedAt ? `Shipped ${formatDateTime(o.shipment.shippedAt)}` : <span className="font-normal text-muted">Not shipped yet</span>}</p>
         </div>
         {(o.couponCode || international) && (
           <div className="flex flex-wrap gap-2 sm:col-span-2 lg:col-span-4">
@@ -110,7 +110,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
             </dl>
           </Card>
 
-          <Card title="Order status" description="Change the status here. Add tracking details when you hand the parcel to a courier.">
+          <Card title="Order status" description="Change the status here as the order is packed, shipped and delivered.">
             {canWrite && (
               <div className="mb-5 border-b border-line pb-5">
                 <OrderStatusForm
@@ -120,7 +120,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
                   paymentMethod={o.paymentMethod}
                   paymentStatus={o.paymentStatus}
                   canRefund={admin.permissions.includes(PERMISSIONS.ORDERS_REFUND)}
-                  shipment={{ courier: o.shipment?.courier ?? "", trackingNumber: o.shipment?.trackingNumber ?? "", trackingUrl: o.shipment?.trackingUrl ?? "", estimatedDelivery: o.shipment?.estimatedDelivery ?? "" }}
+                  shipment={{ estimatedDelivery: o.shipment?.estimatedDelivery ?? "" }}
                 />
               </div>
             )}

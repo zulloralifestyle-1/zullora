@@ -113,12 +113,12 @@ describe("order status changes", () => {
   it("delivering a COD order records the cash payment", async () => {
     const p = await makeProduct({ stock: 2 });
     const o = await createOrder({ input: checkoutInput(), items: [{ variantId: p.variants[0].id, quantity: 1 }], userId: null, ip: null });
-    for (const s of ["CONFIRMED", "PROCESSING", "PACKED", "SHIPPED"] as const) await updateOrderStatus(o.id, { status: s, notifyCustomer: false, shipment: s === "SHIPPED" ? { courier: "Aramex", trackingNumber: "AX123" } : undefined }, { id: null });
+    for (const s of ["CONFIRMED", "PROCESSING", "PACKED", "SHIPPED"] as const) await updateOrderStatus(o.id, { status: s, notifyCustomer: false, shipment: s === "SHIPPED" ? { estimatedDelivery: "2-3 days" } : undefined }, { id: null });
     const done = await updateOrderStatus(o.id, { status: "DELIVERED", notifyCustomer: false }, { id: null });
     expect(done.paymentStatus).toBe("PAID");
     expect(done.deliveredAt).toBeTruthy();
     const ship = await prisma.shipment.findUniqueOrThrow({ where: { orderId: o.id } });
-    expect(ship).toMatchObject({ courier: "Aramex", trackingNumber: "AX123" });
+    expect(ship).toMatchObject({ estimatedDelivery: "2-3 days" });
   });
 });
 

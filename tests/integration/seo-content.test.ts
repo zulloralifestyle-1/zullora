@@ -54,7 +54,7 @@ describe("redirects", () => {
     const p = await makeProduct({ name: "Rename Me" });
     const v = p.variants[0];
     await saveProduct(
-      { name: "Renamed", slug: `renamed-${Date.now()}`, sku: p.sku, status: "ACTIVE", regularPrice: 10000, categoryIds: [], images: [], variants: [{ id: v.id, sku: v.sku, stock: 5, lowStockThreshold: 3, isActive: true, size: null, color: null }], isFeatured: false, isBestSeller: false, isNewArrival: false, isOnSale: false, isTrending: false, isDemo: false, brandId: null, categoryId: null, shortDescription: null, material: null, careInstructions: null, videoUrl: null, seoTitle: null, seoDescription: null, seoKeywords: null },
+      { name: "Renamed", slug: `renamed-${Date.now()}`, sku: p.sku, status: "ACTIVE", regularPrice: 10000, categoryIds: [], images: [], variants: [{ id: v.id, sku: v.sku, stock: 5, lowStockThreshold: 3, isActive: true, size: null, color: null }], isFeatured: false, isBestSeller: false, isNewArrival: false, isOnSale: false, isTrending: false, isDemo: false, brandId: null, categoryId: null, shortDescription: null, material: null, careInstructions: null, productType: null, sizeInfo: null, contents: null, isCustomizable: false, customNote: null, videoUrl: null, seoTitle: null, seoDescription: null, seoKeywords: null },
       "system",
       p.id,
     );

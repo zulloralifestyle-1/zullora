@@ -262,6 +262,11 @@ export const productInputSchema = z
     material: optStr(160),
     careInstructions: optStr(500),
     weightGrams: z.coerce.number().int().min(0).max(100000).optional().nullable(),
+    productType: optStr(40),
+    sizeInfo: optStr(80),
+    contents: optStr(500),
+    isCustomizable: z.boolean().default(false),
+    customNote: optStr(300),
     videoUrl: zUrlOrPath,
     status: z.enum(["DRAFT", "ACTIVE", "INACTIVE"]).default("ACTIVE"),
     isFeatured: z.boolean().default(false),
@@ -349,9 +354,6 @@ export const orderStatusUpdateSchema = z.object({
   notifyCustomer: z.boolean().default(true),
   shipment: z
     .object({
-      courier: optStr(100),
-      trackingNumber: optStr(120),
-      trackingUrl: zUrlOrPath,
       estimatedDelivery: optStr(120),
     })
     .optional(),
@@ -359,9 +361,6 @@ export const orderStatusUpdateSchema = z.object({
   expectedStatus: z.enum(ORDER_STATUSES).optional(),
   shipmentBase: z
     .object({
-      courier: optStr(100),
-      trackingNumber: optStr(120),
-      trackingUrl: z.string().max(500).optional().nullable(),
       estimatedDelivery: optStr(120),
     })
     .optional(),

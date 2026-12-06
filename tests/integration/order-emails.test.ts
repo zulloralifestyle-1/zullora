@@ -89,7 +89,7 @@ describe("status change emails", () => {
     // same status again is rejected by the transition rules and must not email
     await expect(updateOrderStatus(o.id, { status: "CONFIRMED", notifyCustomer: true }, { id: null })).rejects.toBeTruthy();
     // a shipment-details-only save keeps the status and must not email either
-    await updateOrderStatus(o.id, { status: "CONFIRMED", notifyCustomer: true, shipment: { courier: "TCS" } }, { id: null });
+    await updateOrderStatus(o.id, { status: "CONFIRMED", notifyCustomer: true, shipment: { estimatedDelivery: "2-3 days" } }, { id: null });
     expect(smtp.sent).toHaveLength(1);
     await updateOrderStatus(o.id, { status: "PROCESSING", notifyCustomer: true }, { id: null });
     expect(smtp.sent).toHaveLength(2);

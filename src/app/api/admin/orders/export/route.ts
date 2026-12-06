@@ -12,7 +12,7 @@ export const GET = handler(async (req) => {
   const where = adminOrderWhere(new URL(req.url).searchParams);
   const orders = await prisma.order.findMany({ where, include: { items: true, shipment: true }, orderBy: { createdAt: "desc" }, take: 20000 });
   const csv = toCsv(
-    ["order_number", "date", "status", "payment_method", "payment_status", "customer", "email", "phone", "country", "emirate_or_region", "postal_code", "city", "area", "items", "subtotal_pkr", "discount_pkr", "shipping_pkr", "cod_fee_pkr", "vat_pkr", "total_pkr", "coupon", "courier", "tracking"],
+    ["order_number", "date", "status", "payment_method", "payment_status", "customer", "email", "phone", "country", "emirate_or_region", "postal_code", "city", "area", "items", "subtotal_pkr", "discount_pkr", "shipping_pkr", "cod_fee_pkr", "vat_pkr", "total_pkr", "coupon"],
     orders.map((o) => [
       o.orderNumber,
       o.createdAt,
@@ -35,8 +35,6 @@ export const GET = handler(async (req) => {
       filsToDecimalString(o.vatAmount),
       filsToDecimalString(o.total),
       o.couponCode ?? "",
-      o.shipment?.courier ?? "",
-      o.shipment?.trackingNumber ?? "",
     ]),
   );
   return csvResponse(`orders-${new Date().toISOString().slice(0, 10)}.csv`, csv);

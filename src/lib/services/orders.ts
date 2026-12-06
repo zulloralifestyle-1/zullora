@@ -246,11 +246,11 @@ export type StatusUpdate = {
   note?: string | null;
   notifyCustomer?: boolean;
   restock?: boolean;
-  shipment?: { courier?: string | null; trackingNumber?: string | null; trackingUrl?: string | null; estimatedDelivery?: string | null };
+  shipment?: { estimatedDelivery?: string | null };
   /** The status the admin was looking at. If the order has moved on since, the update is refused with 409 instead of being applied to a different state. */
   expectedStatus?: OrderStatusValue;
   /** The shipment details the admin's form was loaded with. Only fields the admin actually edited are written, and an edit is refused (409) if someone else changed that field meanwhile. */
-  shipmentBase?: { courier?: string | null; trackingNumber?: string | null; trackingUrl?: string | null; estimatedDelivery?: string | null };
+  shipmentBase?: { estimatedDelivery?: string | null };
 };
 
 /**
@@ -336,8 +336,8 @@ export async function recordStripeRefundOutcome(orderId: string, actor: { id: st
   });
 }
 
-export type ShipmentChanges = Partial<Record<"courier" | "trackingNumber" | "trackingUrl" | "estimatedDelivery", { from: string | null; to: string | null }>>;
-const SHIPMENT_FIELDS = ["courier", "trackingNumber", "trackingUrl", "estimatedDelivery"] as const;
+export type ShipmentChanges = Partial<Record<"estimatedDelivery", { from: string | null; to: string | null }>>;
+const SHIPMENT_FIELDS = ["estimatedDelivery"] as const;
 const norm = (v: string | null | undefined) => (v ?? "").trim();
 
 export async function updateOrderStatus(orderId: string, upd: StatusUpdate, actor: { id: string | null; name?: string }) {
@@ -404,7 +404,7 @@ export async function updateOrderStatusDetailed(orderId: string, upd: StatusUpda
     if (upd.status === "DELIVERED") {
       if (statusChanged) data.deliveredAt = new Date();
       if (order.paymentMethod === "COD" && order.paymentStatus !== "PAID") {
-        data.paymentStatus = "PAID"; // cash collected by courier on delivery
+        data.paymentStatus = "PAID"; // cash collected on delivery
         await tx.payment.updateMany({ where: { orderId: order.id, provider: "COD" }, data: { status: "PAID", rawStatus: "cash_collected" } });
       }
     }
@@ -414,17 +414,11 @@ export async function updateOrderStatusDetailed(orderId: string, upd: StatusUpda
         where: { orderId: order.id },
         create: {
           orderId: order.id,
-          courier: s.courier ?? null,
-          trackingNumber: s.trackingNumber ?? null,
-          trackingUrl: s.trackingUrl ?? null,
           estimatedDelivery: s.estimatedDelivery ?? null,
           shippedAt: ["SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED"].includes(upd.status) ? new Date() : null,
           deliveredAt: upd.status === "DELIVERED" ? new Date() : null,
         },
         update: {
-          ...(s.courier !== undefined ? { courier: s.courier } : {}),
-          ...(s.trackingNumber !== undefined ? { trackingNumber: s.trackingNumber } : {}),
-          ...(s.trackingUrl !== undefined ? { trackingUrl: s.trackingUrl } : {}),
           ...(s.estimatedDelivery !== undefined ? { estimatedDelivery: s.estimatedDelivery } : {}),
           ...(upd.status === "SHIPPED" && statusChanged ? { shippedAt: new Date() } : {}),
           ...(upd.status === "DELIVERED" && statusChanged ? { deliveredAt: new Date() } : {}),

@@ -23,7 +23,7 @@ export default async function DeliveryIndexPage() {
   const faqs = [
     { q: "Which cities in Pakistan does ZULLORA deliver to?", a: `ZULLORA delivers across Pakistan, including ${CITIES.map((c) => c.name).join(", ")} and many more cities and towns.` },
     { q: "How much is delivery in Pakistan?", a: `Delivery is a flat ${fee} across Pakistan. The exact charge is shown at checkout before you pay.` },
-    { q: "Is Cash on Delivery available?", a: s.codEnabled ? "Yes. Cash on Delivery is available — you pay the courier when your parcel arrives." : "Payment options are shown at checkout." },
+    { q: "Is Cash on Delivery available?", a: s.codEnabled ? "Yes. Cash on Delivery is available — you pay when your parcel arrives." : "Payment options are shown at checkout." },
     { q: "How do I track my order?", a: "Use the Track Your Order page with your order number, or follow the updates we email you when your order ships." },
   ];
   return (

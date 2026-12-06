@@ -10,9 +10,6 @@ export const GET = handler<{ params: Promise<{ number: string }> }>(async (req, 
   const { accessToken: _t, customerIp: _ip, userId: _u, shipment: sh, ...rest } = order;
   const shipment = sh
     ? {
-        courier: sh.courier,
-        trackingNumber: sh.trackingNumber,
-        trackingUrl: sh.trackingUrl,
         estimatedDelivery: sh.estimatedDelivery,
         shippedAt: sh.shippedAt,
         deliveredAt: sh.deliveredAt,

@@ -74,8 +74,8 @@ const STATUS_TONE: Record<string, string> = {
   UNCERTAIN: "bg-[#fff4e0] text-[#8a5a00]",
 };
 
-/** Wording shared by every admin page (courier booking states included). */
-const EXTRA_LABELS: Record<string, string> = { ACTIVE: "Live", INACTIVE: "Hidden", BOOKED: "Booked", REQUESTING: "Booking…", UNCERTAIN: "Outcome unknown" };
+/** Wording shared by every admin page. */
+const EXTRA_LABELS: Record<string, string> = { ACTIVE: "Live", INACTIVE: "Hidden" };
 
 export function StatusBadge({ status, label: override }: { status: string; label?: string }) {
   const label = override ?? ADMIN_ORDER_STATUS_LABELS[status as OrderStatusValue] ?? PAYMENT_STATUS_LABELS[status] ?? EXTRA_LABELS[status] ?? status.charAt(0) + status.slice(1).toLowerCase().replace(/_/g, " ");

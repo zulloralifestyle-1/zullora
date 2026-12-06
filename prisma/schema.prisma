@@ -319,6 +319,11 @@ model Product {
   material         String?           @db.VarChar(160)
   careInstructions String?           @db.VarChar(500)
   weightGrams      Int?
+  productType      String?           @db.VarChar(40) // Bouquet, Gift box, Skincare, Hair care, Wallet, Watch …
+  sizeInfo         String?           @db.VarChar(80) // size / volume, e.g. 100 ml
+  contents         String?           @db.VarChar(500) // what is included
+  isCustomizable   Boolean           @default(false)
+  customNote       String?           @db.VarChar(300)
   videoUrl         String?           @db.VarChar(500)
   status           ProductStatus     @default(ACTIVE)
   isFeatured       Boolean           @default(false)

@@ -47,7 +47,6 @@ export async function loadOrderEmailData(orderId: string): Promise<OrderEmailDat
     total: o.total,
     createdAt: o.createdAt,
     items: o.items.map((i) => ({ productName: i.productName, size: i.size, color: i.color, quantity: i.quantity, unitPrice: i.unitPrice, lineTotal: i.lineTotal, image: i.image, sku: i.sku })),
-    shipment: o.shipment ? { courier: o.shipment.courier, trackingNumber: o.shipment.trackingNumber, trackingUrl: o.shipment.trackingUrl } : null,
   };
 }
 
