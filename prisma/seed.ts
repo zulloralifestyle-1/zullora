@@ -187,7 +187,7 @@ async function main() {
     await seedSimpleCollection("bouquets", "bouquets", BOUQUETS, BOUQUET_CATEGORY_IMAGE);
     await seedSimpleCollection("cosmetics", "cosmetics", COSMETICS, undefined, true);
     await seedSimpleCollection("gifts", "gifts", GIFTS, undefined, true);
-    await seedSimpleCollection("perfumes", "perfumes", PERFUMES);
+    await seedSimpleCollection("perfumes", "perfumes", PERFUMES, undefined, true);
     await seedSimpleCollection("artificial-plants", "plants", PLANTS, PLANT_CATEGORY_IMAGE);
     await seedSimpleCollection("womens-watches", "bangles", BANGLES.map((b) => ({ ...b, ptype: "Bangle set" })));
   }
