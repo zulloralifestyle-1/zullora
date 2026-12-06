@@ -50,7 +50,6 @@ type Cfg = { limit?: number; category?: string; slugs?: string[]; labels?: Recor
 export default async function HomePage() {
   const [settings, sections, heroBanners] = await Promise.all([getSettings(), getHomepageSections(), getBanners("HERO")]);
   const hero = heroBanners[0] ?? FALLBACK_HERO;
-  let spotlightIndex = 0;
 
   const blocks = await Promise.all(
     sections.map(async (s) => {
@@ -113,7 +112,7 @@ export default async function HomePage() {
             getProductsInCategory(cfg.category, 4),
             prisma.category.findUnique({ where: { slug: cfg.category }, select: { image: true } }),
           ]);
-          const reverse = spotlightIndex++ % 2 === 1;
+          const reverse = false; // text card always on the left (the wide category covers keep their photos on the right)
           return <CategorySpotlight key={s.key} title={s.title} subtitle={s.subtitle} slug={cfg.category} image={cat?.image?.startsWith("/images/categories/") ? cat.image.replace(/\.webp$/, "-wide.webp") : (cat?.image ?? null)} products={products} reverse={reverse} />;
         }
         case "video_story":
