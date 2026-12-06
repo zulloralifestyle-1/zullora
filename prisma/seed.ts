@@ -167,8 +167,9 @@ async function main() {
     await seedSimpleCollection("gifts", "gifts", GIFTS, undefined, true);
   }
 
-  const productTypeFor = (cat: string, sub?: string) =>
-    sub === "haircare" ? "Hair care" : sub === "skincare" ? "Skincare" : cat === "bouquets" ? "Bouquet" : cat === "wallets" ? "Wallet" : cat === "gifts" ? "Gift box" : cat === "cosmetics" ? "Cosmetics" : null;
+  function productTypeFor(cat: string, sub?: string) {
+  return sub === "haircare" ? "Hair care" : sub === "skincare" ? "Skincare" : cat === "bouquets" ? "Bouquet" : cat === "wallets" ? "Wallet" : cat === "gifts" ? "Gift box" : cat === "cosmetics" ? "Cosmetics" : null;
+  }
 
   async function seedSimpleCollection(catSlug: string, dir: string, items: ((typeof WALLETS)[number] & { sub?: string; ptype?: string })[], coverImage?: string, removeSamples = false) {
     console.log(`Seeding ${catSlug}…`);
