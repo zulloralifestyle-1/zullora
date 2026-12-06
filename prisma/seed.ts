@@ -183,6 +183,9 @@ async function main() {
   if (process.env.SEED_DEMO_PRODUCTS !== "true") await seedWatchCollection(); // the e2e test database keeps its sample products
 
   if (process.env.SEED_DEMO_PRODUCTS !== "true") {
+    // Remove every remaining sample (demo) product in all categories; products added by the owner (isDemo = false) are never touched.
+    const demoRemoved = (await prisma.product.deleteMany({ where: { isDemo: true } })).count;
+    if (demoRemoved) console.log(`✔ ${demoRemoved} sample products removed (all categories)`);
     await seedSimpleCollection("wallets", "wallets", WALLETS, WALLET_CATEGORY_IMAGE);
     await seedSimpleCollection("bouquets", "bouquets", BOUQUETS, BOUQUET_CATEGORY_IMAGE);
     await seedSimpleCollection("cosmetics", "cosmetics", COSMETICS, undefined, true);
