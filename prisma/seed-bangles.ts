@@ -10,4 +10,3 @@ export const BANGLES: SeedWallet[] = [
   { name: "Maroon Crystal Bangle Set", slug: "maroon-crystal-bangle-set", sku: "ZL-BG-106", price: 1500, short: "Maroon glitter bangles with ruby crystals and gold stone bands.", desc: "Maroon glitter bangles with ruby crystal bead edges and gold stone-set bands.", material: "Metal, glass crystals, beads" },
 ];
 
-export const BANGLE_CATEGORY_IMAGE = "/images/products/bangles/teal-velvet-black-crystal-bangle-set.webp";

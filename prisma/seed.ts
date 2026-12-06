@@ -20,7 +20,7 @@ import { BOUQUETS, BOUQUET_CATEGORY_IMAGE } from "./seed-bouquets";
 import { COSMETICS } from "./seed-cosmetics";
 import { GIFTS } from "./seed-gifts";
 import { PLANTS, PLANT_CATEGORY_IMAGE } from "./seed-plants";
-import { BANGLES, BANGLE_CATEGORY_IMAGE } from "./seed-bangles";
+import { BANGLES } from "./seed-bangles";
 import { CATEGORIES as SEED_CATEGORIES, PRODUCTS as SEED_PRODUCTS, HOMEPAGE_SECTIONS, PROMO_BANNERS, CATEGORY_DISCOVER_SLUGS, OLD_DISCOVER_SLUGS } from "./seed-catalog";
 
 const url = process.env.DATABASE_URL;
@@ -89,6 +89,13 @@ async function main() {
     await prisma.productCategory.deleteMany({ where: { categoryId: oldEvent.id } });
     await prisma.category.delete({ where: { id: oldEvent.id } });
     console.log("Removed category: Event Management");
+  }
+  // Bangles are sold under Women's Watches: remove the separate Bangles category (only if it holds no products).
+  const oldBangles = await prisma.category.findUnique({ where: { slug: "bangles" }, select: { id: true, _count: { select: { products: true, children: true } } } });
+  if (oldBangles && oldBangles._count.products === 0 && oldBangles._count.children === 0) {
+    await prisma.productCategory.deleteMany({ where: { categoryId: oldBangles.id } });
+    await prisma.category.delete({ where: { id: oldBangles.id } });
+    console.log("Removed category: Bangles");
   }
   const discover = await prisma.homepageSection.findUnique({ where: { key: "categories" } });
   const dSlugs = ((discover?.config ?? {}) as { slugs?: string[] }).slugs;
@@ -180,7 +187,7 @@ async function main() {
     await seedSimpleCollection("cosmetics", "cosmetics", COSMETICS, undefined, true);
     await seedSimpleCollection("gifts", "gifts", GIFTS, undefined, true);
     await seedSimpleCollection("artificial-plants", "plants", PLANTS, PLANT_CATEGORY_IMAGE);
-    await seedSimpleCollection("bangles", "bangles", BANGLES, BANGLE_CATEGORY_IMAGE);
+    await seedSimpleCollection("womens-watches", "bangles", BANGLES.map((b) => ({ ...b, ptype: "Bangle set" })));
   }
 
   function productTypeFor(cat: string, sub?: string) {
