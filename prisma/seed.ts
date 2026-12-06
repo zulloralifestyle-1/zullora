@@ -345,6 +345,7 @@ async function main() {
     if (sec && (!cfg.video || v.old.includes(cfg.video))) await prisma.homepageSection.update({ where: { key }, data: { config: { ...(cfg as object), video: v.video } } });
   }
   // The hero video is now a WebM with the ZULLORA logo (the old MP4 file was removed).
+  await prisma.banner.updateMany({ where: { imageUrl: "/images/hero-woman-perfume.jpg" }, data: { imageUrl: "/images/hero-woman-perfume-poster.webp" } });
   await prisma.banner.updateMany({ where: { videoUrl: "/videos/hero-woman-perfume.mp4" }, data: { videoUrl: "/videos/hero-zl.webm" } });
   if ((await prisma.banner.count()) === 0) {
     await prisma.banner.createMany({

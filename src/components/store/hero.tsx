@@ -46,7 +46,8 @@ export function Hero({ hero }: { hero: HeroData }) {
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     const slow = conn?.saveData || (conn?.effectiveType && /2g/.test(conn.effectiveType));
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (slow || reduced) return;
+    const small = !window.matchMedia("(min-width: 1024px)").matches; // phones/tablets keep the still poster (faster, lighter)
+    if (slow || reduced || small) return;
     // Attach the video only when the browser is idle, after the poster (LCP) has painted.
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
     if (w.requestIdleCallback) {
@@ -65,14 +66,10 @@ export function Hero({ hero }: { hero: HeroData }) {
   const accentWords = accent ? accent.split(" ") : [];
   const ease = [0.22, 1, 0.36, 1] as const;
 
-  // Spaces sit outside the inline-block masks so browsers never collapse them.
+  // Plain text (no JS-driven fade/slide): the headline and intro are server-rendered and visible immediately, which keeps LCP fast.
   const word = (w: string, i: number, last: boolean, italic: boolean) => (
     <span key={`${italic ? "a" : "l"}${i}`}>
-      <span className="inline-block overflow-hidden pb-[0.12em] pr-[0.04em] align-bottom">
-        <motion.span className={italic ? "inline-block italic text-gold-dark" : "inline-block"} initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 1.1, delay: 0.25 + (italic ? leadWords.length + i : i) * 0.08, ease }}>
-          {w}
-        </motion.span>
-      </span>
+      <span className={italic ? "inline-block italic text-gold-dark" : "inline-block"}>{w}</span>
       {last ? null : " "}
     </span>
   );
@@ -127,9 +124,9 @@ export function Hero({ hero }: { hero: HeroData }) {
             {accentWords.map((w, i) => word(w, i, i === accentWords.length - 1, true))}
           </h1>
           {hero.subtitle && (
-            <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.75, ease }} className="mt-6 max-w-md text-[15px] leading-relaxed text-charcoal/80 sm:text-[17px]">
+            <p className="mt-6 max-w-md text-[15px] leading-relaxed text-charcoal/80 sm:text-[17px]">
               {hero.subtitle}
-            </motion.p>
+            </p>
           )}
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.95, ease }} className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
             {hero.ctaLabel && hero.ctaHref && (

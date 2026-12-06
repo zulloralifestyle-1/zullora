@@ -139,7 +139,7 @@ export function Footer({ settings, categories, pages }: { settings: SiteSettings
       </div>
 
       <div className="border-t border-charcoal/10">
-        <div className="container-luxe flex flex-col gap-4 py-6 text-[12px] text-charcoal/50 lg:flex-row lg:items-center lg:justify-between">
+        <div className="container-luxe flex flex-col gap-4 py-6 text-[12px] text-charcoal/75 lg:flex-row lg:items-center lg:justify-between">
           <p>© {new Date().getFullYear()} {settings.brandName}. All rights reserved. Prices in PKR.</p>
           {payments.length > 0 && (
             <ul className="flex flex-wrap items-center gap-2" aria-label="Payment methods">

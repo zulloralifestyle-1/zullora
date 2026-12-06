@@ -30,7 +30,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  reactStrictMode: true, experimental: { cpus: 1, workerThreads: false },
+  reactStrictMode: true, experimental: { cpus: 1, workerThreads: false, inlineCss: true },
   serverExternalPackages: ["pdfkit", "@node-rs/argon2", "sharp", "mariadb"],
   images: {
     formats: ["image/webp"],
