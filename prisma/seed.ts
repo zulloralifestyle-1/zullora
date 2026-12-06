@@ -322,11 +322,16 @@ async function main() {
       update: {},
     });
   }
-  // Beauty & Skincare homepage banner plays a short looping video (set when no video is configured yet).
-  const beautySection = await prisma.homepageSection.findUnique({ where: { key: "shawls" } });
-  const beautyCfg = (beautySection?.config ?? {}) as { video?: string };
-  if (beautySection && (!beautyCfg.video || beautyCfg.video === "/videos/beauty-skincare.webm"))
-    await prisma.homepageSection.update({ where: { key: "shawls" }, data: { config: { ...(beautyCfg as object), video: "/videos/beauty-glow.webm" } } });
+  // Homepage category banners play a short looping video (set when no video is configured yet; later admin changes are kept).
+  const BANNER_VIDEOS: Record<string, { video: string; old?: string }> = {
+    shawls: { video: "/videos/beauty-glow.webm", old: "/videos/beauty-skincare.webm" },
+    dresses: { video: "/videos/perfume-drops.webm" },
+  };
+  for (const [key, v] of Object.entries(BANNER_VIDEOS)) {
+    const sec = await prisma.homepageSection.findUnique({ where: { key } });
+    const cfg = (sec?.config ?? {}) as { video?: string };
+    if (sec && (!cfg.video || cfg.video === v.old)) await prisma.homepageSection.update({ where: { key }, data: { config: { ...(cfg as object), video: v.video } } });
+  }
   if ((await prisma.banner.count()) === 0) {
     await prisma.banner.createMany({
       data: [
