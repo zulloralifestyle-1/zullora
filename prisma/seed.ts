@@ -21,6 +21,7 @@ import { COSMETICS } from "./seed-cosmetics";
 import { GIFTS } from "./seed-gifts";
 import { PLANTS, PLANT_CATEGORY_IMAGE } from "./seed-plants";
 import { BANGLES } from "./seed-bangles";
+import { PERFUMES } from "./seed-perfumes";
 import { CATEGORIES as SEED_CATEGORIES, PRODUCTS as SEED_PRODUCTS, HOMEPAGE_SECTIONS, PROMO_BANNERS, CATEGORY_DISCOVER_SLUGS, OLD_DISCOVER_SLUGS } from "./seed-catalog";
 
 const url = process.env.DATABASE_URL;
@@ -186,6 +187,7 @@ async function main() {
     await seedSimpleCollection("bouquets", "bouquets", BOUQUETS, BOUQUET_CATEGORY_IMAGE);
     await seedSimpleCollection("cosmetics", "cosmetics", COSMETICS, undefined, true);
     await seedSimpleCollection("gifts", "gifts", GIFTS, undefined, true);
+    await seedSimpleCollection("perfumes", "perfumes", PERFUMES);
     await seedSimpleCollection("artificial-plants", "plants", PLANTS, PLANT_CATEGORY_IMAGE);
     await seedSimpleCollection("womens-watches", "bangles", BANGLES.map((b) => ({ ...b, ptype: "Bangle set" })));
   }
