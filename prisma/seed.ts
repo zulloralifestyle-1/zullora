@@ -228,7 +228,8 @@ async function main() {
           customNote: /customis|notes are added/i.test(w.desc + " " + w.short) ? (/notes are added/i.test(w.desc) ? "Notes are added by the customer. Flowers, colours and message can be customised." : "Can be customised to your own choice.") : null,
           status: "ACTIVE",
           isDemo: false,
-          createdAt: new Date(Date.now() - idx * 60_000),
+          // Bangle sets sit under Women's Watches: back-date them so the watches are listed first (newest first).
+          createdAt: new Date(Date.now() - idx * 60_000 - (catSlug === "womens-watches" ? 30 * 86_400_000 : 0)),
           isFeatured: Boolean(w.flags?.featured),
           isBestSeller: Boolean(w.flags?.best),
           isNewArrival: Boolean(w.flags?.isNew),
