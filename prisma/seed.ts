@@ -164,7 +164,7 @@ async function main() {
     await seedSimpleCollection("wallets", "wallets", WALLETS, WALLET_CATEGORY_IMAGE);
     await seedSimpleCollection("bouquets", "bouquets", BOUQUETS, BOUQUET_CATEGORY_IMAGE);
     await seedSimpleCollection("cosmetics", "cosmetics", COSMETICS, undefined, true);
-    await seedSimpleCollection("gifts", "gifts", GIFTS);
+    await seedSimpleCollection("gifts", "gifts", GIFTS, undefined, true);
   }
 
   async function seedSimpleCollection(catSlug: string, dir: string, items: ((typeof WALLETS)[number] & { sub?: string })[], coverImage?: string, removeSamples = false) {
