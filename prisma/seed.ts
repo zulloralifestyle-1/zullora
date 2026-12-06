@@ -322,6 +322,11 @@ async function main() {
       update: {},
     });
   }
+  // Beauty & Skincare homepage banner plays a short looping video (set when no video is configured yet).
+  const beautySection = await prisma.homepageSection.findUnique({ where: { key: "shawls" } });
+  const beautyCfg = (beautySection?.config ?? {}) as { video?: string };
+  if (beautySection && !beautyCfg.video)
+    await prisma.homepageSection.update({ where: { key: "shawls" }, data: { config: { ...(beautyCfg as object), video: "/videos/beauty-skincare.webm" } } });
   if ((await prisma.banner.count()) === 0) {
     await prisma.banner.createMany({
       data: [
