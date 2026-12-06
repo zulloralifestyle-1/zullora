@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "(prisma migrate deploy && (if [ x$RUN_SEED = xtrue ]; then prisma db seed; fi) && (if [ x$RESET_ADMIN = xtrue ]; then npm run admin:create; fi) || echo \"##### WARNING: DATABASE SETUP FAILED - check DATABASE_URL (host must be 127.0.0.1 on Hostinger, password URL-encoded). Build continues, but the site cannot reach its database until this is fixed. #####\") && prisma generate && next build --webpack",
+    "build": "(prisma migrate deploy; prisma generate; tsx scripts/ensure-schema.ts; true) && ((if [ x$RUN_SEED = xtrue ]; then prisma db seed; fi) && (if [ x$RESET_ADMIN = xtrue ]; then npm run admin:create; fi) || echo \"##### WARNING: DATABASE SETUP FAILED - check DATABASE_URL (host must be 127.0.0.1 on Hostinger, password URL-encoded). Build continues, but the site cannot reach its database until this is fixed. #####\") && prisma generate && next build --webpack",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
