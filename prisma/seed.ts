@@ -15,14 +15,14 @@ import { seedRoles, seedShipping } from "./seed-lib";
 import { BLOG_CATEGORIES, BLOG_POSTS, PAGES } from "./seed-content";
 import { PK_BLOG_CATEGORIES, PK_BLOG_POSTS } from "./seed-blog-pk";
 import { WATCHES, WATCH_CATEGORY_IMAGES } from "./seed-watches";
-import { WALLETS, WALLET_CATEGORY_IMAGE } from "./seed-wallets";
-import { BOUQUETS, BOUQUET_CATEGORY_IMAGE } from "./seed-bouquets";
+import { WALLETS } from "./seed-wallets";
+import { BOUQUETS } from "./seed-bouquets";
 import { COSMETICS } from "./seed-cosmetics";
 import { GIFTS } from "./seed-gifts";
-import { PLANTS, PLANT_CATEGORY_IMAGE } from "./seed-plants";
+import { PLANTS } from "./seed-plants";
 import { BANGLES } from "./seed-bangles";
 import { PERFUMES } from "./seed-perfumes";
-import { CATEGORIES as SEED_CATEGORIES, PRODUCTS as SEED_PRODUCTS, HOMEPAGE_SECTIONS, PROMO_BANNERS, CATEGORY_DISCOVER_SLUGS, OLD_DISCOVER_SLUGS } from "./seed-catalog";
+import { CATEGORIES as SEED_CATEGORIES, PRODUCTS as SEED_PRODUCTS, HOMEPAGE_SECTIONS, PROMO_BANNERS, CATEGORY_DISCOVER_SLUGS, OLD_DISCOVER_SLUGS, CATEGORY_COVERS } from "./seed-catalog";
 
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error("DATABASE_URL is not set");
@@ -102,6 +102,9 @@ async function main() {
   const dSlugs = ((discover?.config ?? {}) as { slugs?: string[] }).slugs;
   if (discover && dSlugs?.includes("event-management"))
     await prisma.homepageSection.update({ where: { key: "categories" }, data: { config: { ...((discover.config ?? {}) as object), slugs: dSlugs.map((x) => (x === "event-management" ? "artificial-plants" : x)) } } });
+
+  // Designed category covers replace the plain product photos used before (an image uploaded in the admin panel is never replaced).
+  for (const [slug, image] of Object.entries(CATEGORY_COVERS)) await prisma.category.updateMany({ where: { slug, OR: [{ image: null }, { image: { startsWith: "/images/products/" } }] }, data: { image } });
 
   // Photos for categories that were created without one (never replaces an image set in the admin panel).
   for (const c of SEED_CATEGORIES) if (c.image) await prisma.category.updateMany({ where: { slug: c.slug, image: null }, data: { image: c.image } });
@@ -186,12 +189,12 @@ async function main() {
     // Remove every remaining sample (demo) product in all categories; products added by the owner (isDemo = false) are never touched.
     const demoRemoved = (await prisma.product.deleteMany({ where: { isDemo: true } })).count;
     if (demoRemoved) console.log(`✔ ${demoRemoved} sample products removed (all categories)`);
-    await seedSimpleCollection("wallets", "wallets", WALLETS, WALLET_CATEGORY_IMAGE);
-    await seedSimpleCollection("bouquets", "bouquets", BOUQUETS, BOUQUET_CATEGORY_IMAGE);
+    await seedSimpleCollection("wallets", "wallets", WALLETS);
+    await seedSimpleCollection("bouquets", "bouquets", BOUQUETS);
     await seedSimpleCollection("cosmetics", "cosmetics", COSMETICS, undefined, true);
     await seedSimpleCollection("gifts", "gifts", GIFTS, undefined, true);
     await seedSimpleCollection("perfumes", "perfumes", PERFUMES, undefined, true);
-    await seedSimpleCollection("artificial-plants", "plants", PLANTS, PLANT_CATEGORY_IMAGE);
+    await seedSimpleCollection("artificial-plants", "plants", PLANTS);
     await seedSimpleCollection("womens-watches", "bangles", BANGLES.map((b) => ({ ...b, ptype: "Bangle set" })));
   }
 

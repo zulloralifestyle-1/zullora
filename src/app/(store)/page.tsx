@@ -114,7 +114,7 @@ export default async function HomePage() {
             prisma.category.findUnique({ where: { slug: cfg.category }, select: { image: true } }),
           ]);
           const reverse = spotlightIndex++ % 2 === 1;
-          return <CategorySpotlight key={s.key} title={s.title} subtitle={s.subtitle} slug={cfg.category} image={cat?.image ?? null} products={products} reverse={reverse} />;
+          return <CategorySpotlight key={s.key} title={s.title} subtitle={s.subtitle} slug={cfg.category} image={cat?.image?.startsWith("/images/categories/") ? cat.image.replace(/\.webp$/, "-wide.webp") : (cat?.image ?? null)} products={products} reverse={reverse} />;
         }
         case "video_story":
           return <VideoStory key={s.key} title={s.title} subtitle={s.subtitle} video={cfg.video} poster={cfg.poster} href={cfg.href} cta={cfg.cta} />;

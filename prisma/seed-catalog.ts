@@ -198,3 +198,8 @@ export const PROMO_BANNERS = [
   { placement: "PROMO" as const, eyebrow: "The Fragrance Edit", title: "Find Your Signature Scent", subtitle: "Oud, amber and florals for every mood.", imageUrl: img("perfumes", "amber-nuit"), imageAlt: "Amber Nuit perfume", ctaLabel: "Shop Perfumes", ctaHref: "/category/perfumes", sortOrder: 0 },
   { placement: "PROMO" as const, eyebrow: "Gifting", title: "Gifts That Say It Perfectly", subtitle: "Boxed sets and hampers for Eid, weddings and birthdays.", imageUrl: img("gifts", "luxury-gift-set"), imageAlt: "Luxury gift set", ctaLabel: "Shop Gifts", ctaHref: "/category/gifts", sortOrder: 1 },
 ];
+
+/** Designed cover images (arched photo collage) for categories that contain products. */
+export const CATEGORY_COVERS: Record<string, string> = Object.fromEntries(
+  ["artificial-plants", "bouquets", "cosmetics", "gift-hampers", "gifts", "haircare", "makeup", "mens-watches", "perfumes", "perfumes-for-men", "perfumes-for-women", "skincare", "unisex-perfumes", "wallets", "watches", "womens-watches"].map((s) => [s, `/images/categories/${s}.webp`]),
+);
