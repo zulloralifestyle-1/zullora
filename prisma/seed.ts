@@ -81,10 +81,22 @@ async function main() {
     }
   }
 
+  // Event Management was replaced by Artificial Plants: remove the old category (only if it has no products) and fix the homepage list.
+  const oldEvent = await prisma.category.findUnique({ where: { slug: "event-management" }, select: { id: true, _count: { select: { products: true, children: true } } } });
+  if (oldEvent && oldEvent._count.products === 0 && oldEvent._count.children === 0) {
+    await prisma.productCategory.deleteMany({ where: { categoryId: oldEvent.id } });
+    await prisma.category.delete({ where: { id: oldEvent.id } });
+    console.log("Removed category: Event Management");
+  }
+  const discover = await prisma.homepageSection.findUnique({ where: { key: "categories" } });
+  const dSlugs = ((discover?.config ?? {}) as { slugs?: string[] }).slugs;
+  if (discover && dSlugs?.includes("event-management"))
+    await prisma.homepageSection.update({ where: { key: "categories" }, data: { config: { ...((discover.config ?? {}) as object), slugs: dSlugs.map((x) => (x === "event-management" ? "artificial-plants" : x)) } } });
+
   // Photos for categories that were created without one (never replaces an image set in the admin panel).
   for (const c of SEED_CATEGORIES) if (c.image) await prisma.category.updateMany({ where: { slug: c.slug, image: null }, data: { image: c.image } });
 
-  // First run with the new categories (Attars, Wallets, Bouquets, Event Management): put them in the intended order
+  // First run with the new categories (Attars, Wallets, Bouquets, Artificial Plants): put them in the intended order
   // (Attars right after Perfumes) and add them to the homepage "Discover" list — but only if that list is still the old default.
   if (addedNewCategories) {
     for (const [i, c] of SEED_CATEGORIES.entries()) await prisma.category.updateMany({ where: { slug: c.slug, parentId: null }, data: { sortOrder: i } });

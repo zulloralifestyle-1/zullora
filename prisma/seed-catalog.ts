@@ -106,12 +106,11 @@ Gift sets, hampers and curated boxes. Read our [gift ideas for every occasion](/
     seoDescription: "Order beautiful bouquets online in Pakistan for birthdays, weddings and celebrations. Prices in PKR with delivery across Pakistan.",
   },
   {
-    name: "Event Management",
-    slug: "event-management",
-    image: catImg("event-management"),
-    description: "Styling, décor and gifting for weddings, parties and corporate events.",
-    seoTitle: "Event Management & Decor in Pakistan",
-    seoDescription: "Event styling, décor and gifting packages for weddings, birthdays and corporate events in Pakistan. Message us on WhatsApp for a quote.",
+    name: "Artificial Plants",
+    slug: "artificial-plants",
+    description: "Lifelike artificial plants and greenery for homes, offices and events.",
+    seoTitle: "Buy Artificial Plants Online in Pakistan",
+    seoDescription: "Shop lifelike artificial plants and greenery online in Pakistan. Prices in PKR with Cash on Delivery and delivery across Pakistan.",
   },
 ];
 
@@ -167,7 +166,7 @@ export const PRODUCTS: SeedProduct[] = [
 ];
 
 /** "Discover" homepage section order: Attars sits right after Perfumes. */
-export const CATEGORY_DISCOVER_SLUGS = ["perfumes", "attars", "cosmetics", "gifts", "watches", "wallets", "bouquets", "event-management"];
+export const CATEGORY_DISCOVER_SLUGS = ["perfumes", "attars", "cosmetics", "gifts", "watches", "wallets", "bouquets", "artificial-plants"];
 export const OLD_DISCOVER_SLUGS = ["perfumes", "cosmetics", "gifts", "watches"];
 
 export const HOMEPAGE_SECTIONS: { key: string; title: string; subtitle?: string; sortOrder: number; isEnabled?: boolean; config?: object }[] = [
