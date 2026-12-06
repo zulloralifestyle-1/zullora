@@ -19,6 +19,8 @@ import { WALLETS, WALLET_CATEGORY_IMAGE } from "./seed-wallets";
 import { BOUQUETS, BOUQUET_CATEGORY_IMAGE } from "./seed-bouquets";
 import { COSMETICS } from "./seed-cosmetics";
 import { GIFTS } from "./seed-gifts";
+import { PLANTS, PLANT_CATEGORY_IMAGE } from "./seed-plants";
+import { BANGLES, BANGLE_CATEGORY_IMAGE } from "./seed-bangles";
 import { CATEGORIES as SEED_CATEGORIES, PRODUCTS as SEED_PRODUCTS, HOMEPAGE_SECTIONS, PROMO_BANNERS, CATEGORY_DISCOVER_SLUGS, OLD_DISCOVER_SLUGS } from "./seed-catalog";
 
 const url = process.env.DATABASE_URL;
@@ -177,10 +179,12 @@ async function main() {
     await seedSimpleCollection("bouquets", "bouquets", BOUQUETS, BOUQUET_CATEGORY_IMAGE);
     await seedSimpleCollection("cosmetics", "cosmetics", COSMETICS, undefined, true);
     await seedSimpleCollection("gifts", "gifts", GIFTS, undefined, true);
+    await seedSimpleCollection("artificial-plants", "plants", PLANTS, PLANT_CATEGORY_IMAGE);
+    await seedSimpleCollection("bangles", "bangles", BANGLES, BANGLE_CATEGORY_IMAGE);
   }
 
   function productTypeFor(cat: string, sub?: string) {
-  return sub === "haircare" ? "Hair care" : sub === "skincare" ? "Skincare" : cat === "bouquets" ? "Bouquet" : cat === "wallets" ? "Wallet" : cat === "gifts" ? "Gift box" : cat === "cosmetics" ? "Cosmetics" : null;
+  return sub === "haircare" ? "Hair care" : sub === "skincare" ? "Skincare" : cat === "bouquets" ? "Bouquet" : cat === "wallets" ? "Wallet" : cat === "gifts" ? "Gift box" : cat === "artificial-plants" ? "Artificial plant" : cat === "bangles" ? "Bangle set" : cat === "cosmetics" ? "Cosmetics" : null;
   }
 
   async function seedSimpleCollection(catSlug: string, dir: string, items: ((typeof WALLETS)[number] & { sub?: string; ptype?: string })[], coverImage?: string, removeSamples = false) {

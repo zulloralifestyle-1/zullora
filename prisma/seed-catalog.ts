@@ -112,6 +112,13 @@ Gift sets, hampers and curated boxes. Read our [gift ideas for every occasion](/
     seoTitle: "Buy Artificial Plants Online in Pakistan",
     seoDescription: "Shop lifelike artificial plants and greenery online in Pakistan. Prices in PKR with Cash on Delivery and delivery across Pakistan.",
   },
+  {
+    name: "Bangles",
+    slug: "bangles",
+    description: "Colourful crystal, pearl and velvet bangle sets for weddings, mehndi and everyday wear.",
+    seoTitle: "Buy Bangles Online in Pakistan",
+    seoDescription: "Shop bangle sets online in Pakistan: crystal, pearl, velvet and glitter bangles for weddings and events. Prices in PKR with Cash on Delivery.",
+  },
 ];
 
 export type SeedProduct = {
@@ -166,7 +173,7 @@ export const PRODUCTS: SeedProduct[] = [
 ];
 
 /** "Discover" homepage section order: Attars sits right after Perfumes. */
-export const CATEGORY_DISCOVER_SLUGS = ["perfumes", "attars", "cosmetics", "gifts", "watches", "wallets", "bouquets", "artificial-plants"];
+export const CATEGORY_DISCOVER_SLUGS = ["perfumes", "attars", "cosmetics", "gifts", "watches", "wallets", "bouquets", "artificial-plants", "bangles"];
 export const OLD_DISCOVER_SLUGS = ["perfumes", "cosmetics", "gifts", "watches"];
 
 export const HOMEPAGE_SECTIONS: { key: string; title: string; subtitle?: string; sortOrder: number; isEnabled?: boolean; config?: object }[] = [
