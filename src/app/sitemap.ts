@@ -20,7 +20,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/best-sellers"), lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: absoluteUrl("/sale"), lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     { url: absoluteUrl("/collections"), lastModified: now, changeFrequency: "weekly", priority: 0.6 },
-    { url: absoluteUrl("/brands"), lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     { url: absoluteUrl("/blog"), lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     { url: absoluteUrl("/delivery"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     ...CITIES.map((c) => ({ url: absoluteUrl(`/delivery/${c.slug}`), lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 })),

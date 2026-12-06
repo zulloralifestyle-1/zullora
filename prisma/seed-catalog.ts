@@ -166,7 +166,7 @@ export const PRODUCTS: SeedProduct[] = [
 ];
 
 /** "Discover" homepage section order: Attars sits right after Perfumes. */
-export const CATEGORY_DISCOVER_SLUGS = ["perfumes", "attars", "cosmetics", "gifts", "watches", "wallets", "bouquets", "artificial-plants"];
+export const CATEGORY_DISCOVER_SLUGS = ["perfumes", "cosmetics", "gifts", "watches", "wallets", "bouquets", "artificial-plants"];
 export const OLD_DISCOVER_SLUGS = ["perfumes", "cosmetics", "gifts", "watches"];
 
 export const HOMEPAGE_SECTIONS: { key: string; title: string; subtitle?: string; sortOrder: number; isEnabled?: boolean; config?: object }[] = [

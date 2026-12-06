@@ -103,6 +103,17 @@ async function main() {
   if (discover && dSlugs?.includes("event-management"))
     await prisma.homepageSection.update({ where: { key: "categories" }, data: { config: { ...((discover.config ?? {}) as object), slugs: dSlugs.map((x) => (x === "event-management" ? "artificial-plants" : x)) } } });
 
+  // Categories with no products are hidden from the storefront (not deleted): re-activate them in the admin panel once they hold products.
+  if (process.env.SEED_DEMO_PRODUCTS !== "true") {
+    for (const slug of ["attars", "oud-attar", "gift-sets"]) {
+      const c = await prisma.category.findUnique({ where: { slug }, select: { id: true, isActive: true, _count: { select: { products: true } } } });
+      if (c && c.isActive && c._count.products === 0) await prisma.category.update({ where: { id: c.id }, data: { isActive: false } });
+    }
+    const disc = await prisma.homepageSection.findUnique({ where: { key: "categories" } });
+    const ds = ((disc?.config ?? {}) as { slugs?: string[] }).slugs;
+    if (disc && ds?.includes("attars")) await prisma.homepageSection.update({ where: { key: "categories" }, data: { config: { ...((disc.config ?? {}) as object), slugs: ds.filter((x) => x !== "attars") } } });
+  }
+
   // Designed category covers replace the plain product photos used before (an image uploaded in the admin panel is never replaced).
   for (const [slug, image] of Object.entries(CATEGORY_COVERS)) await prisma.category.updateMany({ where: { slug, OR: [{ image: null }, { image: { startsWith: "/images/products/" } }] }, data: { image } });
 

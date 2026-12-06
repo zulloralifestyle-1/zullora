@@ -7,7 +7,7 @@ import { BackButton } from "./back-button";
 import { cn } from "@/lib/utils";
 
 /**
- * The official ZULLORA logo, used exactly as supplied (public/brand/zullora-logo-v2.webp, lossless crop of the
+ * The official ZULLORA logo with a transparent background (public/brand/zullora-logo-cutout.webp, cut out of the
  * approved artwork - no recolouring or reshaping). It carries its own paper tone, so the header and footer use the matching tone and the
  * logo sits seamlessly on it.
  */
@@ -16,7 +16,7 @@ export function Logo({ className, priority = false, raised = false }: { light?: 
   return (
     <span className={cn("relative inline-block aspect-[1260/590] h-[50px] select-none sm:h-[62px] lg:h-[72px]", className)}>
       <Image
-        src={raised ? "/brand/zullora-logo-cutout.webp" : "/brand/zullora-logo-v2.webp"}
+        src="/brand/zullora-logo-cutout.webp"
         alt="ZULLORA Luxury Lifestyle"
         fill
         priority={priority}

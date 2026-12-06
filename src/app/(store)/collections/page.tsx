@@ -21,7 +21,6 @@ export default async function CollectionsPage() {
     { name: "New Arrivals", href: "/new-arrivals", text: "The latest pieces to land." },
     { name: "Best Sellers", href: "/best-sellers", text: "Our customers' favourites." },
     { name: "Sale", href: "/sale", text: "Selected pieces at special prices." },
-    { name: "Brands", href: "/brands", text: "Shop collections by label." },
   ];
   return (
     <div className="container-luxe pb-24 pt-8">

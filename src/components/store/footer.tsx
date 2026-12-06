@@ -115,7 +115,6 @@ export function Footer({ settings, categories, pages }: { settings: SiteSettings
             ...categories.map((c) => ({ href: `/category/${c.slug}`, label: c.name })),
             { href: "/best-sellers", label: "Best Sellers" },
             { href: "/sale", label: "Sale" },
-            { href: "/brands", label: "Brands" },
           ]}
         />
         <Column

@@ -59,7 +59,7 @@ export function renderInvoicePdf(o: InvoiceOrder, s: SiteSettings): Promise<Buff
     // Header band
     doc.rect(0, 0, doc.page.width, 110).fill("#edece7");
     // Official logo (white version); falls back to text if the file is not deployed alongside the server.
-    const logoPath = path.join(process.cwd(), "public/brand/zullora-logo-email.jpg");
+    const logoPath = path.join(process.cwd(), "public/brand/zullora-logo-email.png");
     if (fs.existsSync(logoPath)) {
       doc.image(logoPath, left, 14, { fit: [190, 82] });
     } else {

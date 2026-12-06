@@ -264,7 +264,7 @@ export function Header({ categories, brands }: { categories: MenuCategory[]; bra
       </header>
 
       {(searchUsed || searchOpen) && <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />}
-      {(mobileUsed || mobileOpen) && <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} categories={categories} brands={brands} />}
+      {(mobileUsed || mobileOpen) && <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} categories={categories} />}
     </>
   );
 }

@@ -12,11 +12,11 @@ import { useStore } from "@/components/providers/store";
 import { whatsappLink } from "@/lib/whatsapp";
 import { SocialLinks } from "./social-links";
 import { cn } from "@/lib/utils";
-import type { MenuBrand, MenuCategory } from "./header";
+import type { MenuCategory } from "./header";
 
-type Tab = "shop" | "brands" | "help";
+type Tab = "shop" | "help";
 
-export function MobileMenu({ open, onClose, categories, brands }: { open: boolean; onClose: () => void; categories: MenuCategory[]; brands: MenuBrand[] }) {
+export function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () => void; categories: MenuCategory[] }) {
   const { customer, settings } = useStore();
   const [tab, setTab] = useState<Tab>("shop");
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -47,8 +47,8 @@ export function MobileMenu({ open, onClose, categories, brands }: { open: boolea
         <ChevronRight className="h-4 w-4 text-muted" aria-hidden />
       </Link>
 
-      <div role="tablist" aria-label="Menu sections" className="grid grid-cols-3 border-b border-line bg-white text-[12px] font-semibold uppercase tracking-[0.14em]">
-        {(["shop", "brands", "help"] as Tab[]).map((t) => (
+      <div role="tablist" aria-label="Menu sections" className="grid grid-cols-2 border-b border-line bg-white text-[12px] font-semibold uppercase tracking-[0.14em]">
+        {(["shop", "help"] as Tab[]).map((t) => (
           <button key={t} role="tab" type="button" aria-selected={tab === t} onClick={() => setTab(t)} className={cn("relative py-3.5", tab === t ? "text-charcoal" : "text-muted")}>
             {t}
             {tab === t && <motion.span layoutId="mm-tab" className="absolute inset-x-6 bottom-0 h-0.5 bg-gold" />}
@@ -113,20 +113,6 @@ export function MobileMenu({ open, onClose, categories, brands }: { open: boolea
           </nav>
         )}
 
-        {tab === "brands" && (
-          <ul className="grid grid-cols-2 gap-2 p-4">
-            {brands.map((b) => (
-              <li key={b.slug}>
-                <Link href={`/brands/${b.slug}`} onClick={onClose} className="flex h-16 items-center justify-center rounded-sm border border-line px-2 text-center font-serif text-[16px]">
-                  {b.name}
-                </Link>
-              </li>
-            ))}
-            <li className="col-span-2">
-              <Link href="/brands" onClick={onClose} className="btn-outline w-full">All brands</Link>
-            </li>
-          </ul>
-        )}
 
         {tab === "help" && (
           <ul className="divide-y divide-line px-4 py-2 text-[15px]">
