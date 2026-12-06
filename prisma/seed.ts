@@ -170,7 +170,7 @@ async function main() {
   const productTypeFor = (cat: string, sub?: string) =>
     sub === "haircare" ? "Hair care" : sub === "skincare" ? "Skincare" : cat === "bouquets" ? "Bouquet" : cat === "wallets" ? "Wallet" : cat === "gifts" ? "Gift box" : cat === "cosmetics" ? "Cosmetics" : null;
 
-  async function seedSimpleCollection(catSlug: string, dir: string, items: ((typeof WALLETS)[number] & { sub?: string })[], coverImage?: string, removeSamples = false) {
+  async function seedSimpleCollection(catSlug: string, dir: string, items: ((typeof WALLETS)[number] & { sub?: string; ptype?: string })[], coverImage?: string, removeSamples = false) {
     console.log(`Seeding ${catSlug}…`);
     const cat = await prisma.category.findUnique({ where: { slug: catSlug }, select: { id: true } });
     if (!cat) return;
@@ -199,7 +199,7 @@ async function main() {
           regularPrice: regular,
           price: regular,
           material: w.material,
-          productType: productTypeFor(catSlug, w.sub),
+          productType: w.ptype ?? productTypeFor(catSlug, w.sub),
           isCustomizable: /customis|notes are added/i.test(w.desc + " " + w.short),
           customNote: /customis|notes are added/i.test(w.desc + " " + w.short) ? (/notes are added/i.test(w.desc) ? "Notes are added by the customer. Flowers, colours and message can be customised." : "Can be customised to your own choice.") : null,
           status: "ACTIVE",
