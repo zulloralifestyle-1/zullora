@@ -2,8 +2,7 @@
 import type { SeedWallet } from "./seed-wallets";
 
 export const PLANTS: SeedWallet[] = [
-  { name: "Pink Tulip Arrangement in White Pot", slug: "pink-tulip-arrangement-white-pot", sku: "ZL-AP-101", price: 1800, short: "Pink artificial tulips with greenery in a ribbed white pot with a gold rim.", desc: "Lifelike pink tulips, small purple blooms and leafy greenery arranged in a textured white ceramic pot with a gold band. Needs no watering.", material: "Artificial flowers, ceramic pot", single: true },
-  { name: "Red Rose Arrangement in White Pot", slug: "red-rose-arrangement-white-pot", sku: "ZL-AP-102", price: 1800, short: "Red artificial roses with greenery in a ribbed white pot with a gold rim.", desc: "Red rosebuds with cream blossoms and fresh-look foliage in a textured white ceramic pot with a gold band.", material: "Artificial flowers, ceramic pot", single: true },
+  { name: "Pink & Red Rose Pot Set of 2", slug: "pink-red-rose-pot-set-of-2", sku: "ZL-AP-101", price: 2200, short: "Set of 2 artificial rose arrangements in ribbed white and gold pots, one pink and one red.", desc: "Two lifelike rose arrangements in textured white ceramic pots with a gold band: one with pink roses and purple blossoms, one with red roses and cream blooms. Sold as a set of 2 pieces. Needs no watering.", material: "Artificial flowers, ceramic pot" },
   { name: "White Bud Arrangement in White Vase", slug: "white-bud-arrangement-white-vase", sku: "ZL-AP-103", price: 2500, short: "Full arrangement of white buds, ferns and greenery in a ribbed white vase.", desc: "A lush arrangement of white rosebuds, ferns and eucalyptus-style leaves in a glossy ribbed white vase with gold trim.", material: "Artificial flowers, ceramic pot", single: true },
   { name: "White Rose Arrangement in Black Vase", slug: "white-rose-arrangement-black-vase", sku: "ZL-AP-104", price: 3200, short: "White roses and blossoms with ferns in a matte black vase with a gold rim.", desc: "Large white roses, cherry blossom sprigs and ferns arranged in a matte black ribbed vase with gold accents.", material: "Artificial flowers, ceramic pot", single: true },
   { name: "Peach Tulips in White & Gold Pot", slug: "peach-tulips-white-gold-pot", sku: "ZL-AP-105", price: 1800, short: "Soft peach artificial tulips in a beaded white pot with a gold rim.", desc: "Real-touch peach tulips with fresh green leaves in a beaded white pot with a gold band. A calm accent for any table.", material: "Artificial flowers, ceramic pot", single: true },
@@ -11,4 +10,4 @@ export const PLANTS: SeedWallet[] = [
   { name: "Glitter Heart 3D Butterflies Set of 5", slug: "glitter-heart-3d-butterflies-set", sku: "ZL-AP-107", price: 450, short: "Five glitter 3D butterfly wall stickers in green, purple, pink, red and coral.", desc: "Set of five gold-cut heart-pattern 3D butterflies with glitter wings, for walls, cakes and gift decoration.", material: "Glitter card, gold paper", single: true },
 ];
 
-export const PLANT_CATEGORY_IMAGE = "/images/products/plants/pink-tulip-arrangement-white-pot.webp";
+export const PLANT_CATEGORY_IMAGE = "/images/products/plants/pink-red-rose-pot-set-of-2.webp";
