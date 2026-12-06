@@ -67,7 +67,7 @@ export function organizationLd(s: { brandName: string; contactEmail: string; con
     "@id": absoluteUrl("/#organization"),
     name: s.brandName,
     url: absoluteUrl("/"),
-    logo: absoluteUrl("/brand/logo-square.png"),
+    logo: absoluteUrl("/brand/logo-square.webp"),
     image: absoluteUrl("/brand/og-image.jpg"),
     email: s.contactEmail,
     telephone: s.contactPhone,

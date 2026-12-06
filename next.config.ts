@@ -33,7 +33,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true, experimental: { cpus: 1, workerThreads: false },
   serverExternalPackages: ["pdfkit", "@node-rs/argon2", "sharp", "mariadb"],
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
     qualities: [60, 75, 85, 90],
     deviceSizes: [360, 480, 640, 768, 1024, 1280, 1600, 1920],
     minimumCacheTTL: 60 * 60 * 24 * 30,
