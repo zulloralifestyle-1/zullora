@@ -179,7 +179,7 @@ export const HOMEPAGE_SECTIONS: { key: string; title: string; subtitle?: string;
   { key: "bags", title: "Timeless Watches", subtitle: "Craftsmanship you can wear", sortOrder: 8, config: { category: "watches" } },
   { key: "promo_banners", title: "Promotions", sortOrder: 9 },
   { key: "faq", title: "Frequently Asked Questions", subtitle: "Delivery, payment, authenticity and more.", sortOrder: 10, config: { limit: 6 } },
-  { key: "testimonials", title: "Customer Feedback", subtitle: "Real words from our customers.", sortOrder: 11, isEnabled: false },
+  { key: "testimonials", title: "Customer Feedback", subtitle: "Real words from our customers.", sortOrder: 11 },
   { key: "video_story", title: "The ZULLORA Story", sortOrder: 12, isEnabled: false },
   { key: "seasonal", title: "Seasonal Collections", sortOrder: 1, isEnabled: false },
   { key: "shop_by_price", title: "Shop by Budget", sortOrder: 31, isEnabled: false },

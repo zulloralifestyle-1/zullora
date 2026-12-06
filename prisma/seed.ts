@@ -344,6 +344,8 @@ async function main() {
     const cfg = (sec?.config ?? {}) as { video?: string };
     if (sec && (!cfg.video || v.old.includes(cfg.video))) await prisma.homepageSection.update({ where: { key }, data: { config: { ...(cfg as object), video: v.video } } });
   }
+  // Show the customer reviews section (right after the FAQ) with the "Write a review" form. Only real, moderated reviews are ever displayed.
+  await prisma.homepageSection.updateMany({ where: { key: "testimonials", isEnabled: false }, data: { isEnabled: true } });
   // The hero video is now a WebM with the ZULLORA logo (the old MP4 file was removed).
   await prisma.banner.updateMany({ where: { imageUrl: "/images/hero-woman-perfume.jpg" }, data: { imageUrl: "/images/hero-woman-perfume-poster.webp" } });
   await prisma.banner.updateMany({ where: { videoUrl: { in: ["/videos/hero-woman-perfume.mp4", "/videos/hero-zl.webm"] } }, data: { videoUrl: "/videos/hero-v2.webm" } });
