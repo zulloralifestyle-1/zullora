@@ -326,6 +326,7 @@ async function main() {
   const BANNER_VIDEOS: Record<string, { video: string; old?: string }> = {
     shawls: { video: "/videos/beauty-glow.webm", old: "/videos/beauty-skincare.webm" },
     dresses: { video: "/videos/perfume-press.webm", old: "/videos/perfume-sun.webm" },
+    bags: { video: "/videos/watch-showcase.webm", old: "/videos/watch-gold.webm" },
   };
   for (const [key, v] of Object.entries(BANNER_VIDEOS)) {
     const sec = await prisma.homepageSection.findUnique({ where: { key } });
