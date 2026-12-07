@@ -197,7 +197,7 @@ export default async function HomePage() {
                 <Reveal key={p.id} delay={(i + 1) * 0.1} className="flex flex-1">
                   <Link href={`/blog/${p.slug}`} className="group flex w-full overflow-hidden rounded-sm border border-line bg-gradient-to-br from-[#fbf7f0] to-[#efe4cf] transition-shadow hover:shadow-card">
                     <div className="relative w-2/5 min-w-[120px] overflow-hidden bg-sand">
-                      {p.coverImage && <Image src={p.coverImage} alt={p.coverAlt ?? p.title} fill sizes="(max-width: 1024px) 40vw, 18vw" className="object-cover transition-transform duration-1000 group-hover:scale-110" />}
+                      {p.coverImage && <Image src={p.coverImage.replace(/.webp$/, "-thumb.webp")} alt={p.coverAlt ?? p.title} fill sizes="(max-width: 1024px) 40vw, 18vw" className="object-cover transition-transform duration-1000 group-hover:scale-110" />}
                     </div>
                     <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
                       <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-dark">{p.category?.name}{p.publishedAt ? ` · ${formatDate(p.publishedAt)}` : ""}</p>

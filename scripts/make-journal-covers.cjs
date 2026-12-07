@@ -27,6 +27,11 @@ async function piece(src, w, h) {
     await add(files[2], 270, 520, 780, 170);
     await add(files[0], 380, 640, 410, 70);
     await sharp(bg).composite(L).webp({ quality: 80 }).toFile(`public/images/journal/${name}.webp`);
+    // Square thumbnail: one large arched hero product on the same background (clear at small sizes).
+    const T = 640, tw = 400, th = 520;
+    const tbg = Buffer.from(`<svg width="${T}" height="${T}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf7f0"/><stop offset="1" stop-color="#e3d2b5"/></linearGradient></defs><rect width="${T}" height="${T}" fill="url(#g)"/><rect x="14" y="14" width="${T - 28}" height="${T - 28}" fill="none" stroke="#b8935a" stroke-width="2" opacity=".6"/></svg>`);
+    const tx = (T - tw) / 2, ty = 70;
+    await sharp(tbg).composite([{ input: await piece(files[0], tw, th), left: tx, top: ty }, { input: stroke(tw, th, 3), left: tx - 3, top: ty - 3 }]).webp({ quality: 80 }).toFile(`public/images/journal/${name}-thumb.webp`);
     console.log(name);
   }
 })();
