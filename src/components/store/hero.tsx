@@ -45,10 +45,6 @@ export function Hero({ hero }: { hero: HeroData }) {
 
   useEffect(() => {
     if (!hero.videoUrl) return;
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    const slow = conn?.saveData || (conn?.effectiveType && /2g/.test(conn.effectiveType));
-    const small = !window.matchMedia("(min-width: 1024px)").matches; // phones/tablets keep the still poster (faster, lighter)
-    if (slow || small) return;
     // Attach the video only when the browser is idle, after the poster (LCP) has painted.
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
     if (w.requestIdleCallback) {
@@ -90,7 +86,7 @@ export function Hero({ hero }: { hero: HeroData }) {
               autoPlay
               muted
               playsInline
-              preload="metadata"
+              preload="auto"
               poster={hero.imageUrl ?? undefined}
               onCanPlay={() => setVideoReady(true)}
               onTimeUpdate={(e) => {

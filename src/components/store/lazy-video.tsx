@@ -40,7 +40,7 @@ export function useKeepPlaying(ref: React.RefObject<HTMLVideoElement | null>, ac
 
 /**
  * Looping, muted banner video that only starts downloading when it is close to the viewport
- * (and not for visitors with data-saver), so it never competes with the first paint.
+ * so it never competes with the first paint.
  */
 export function LazyVideo({ src, className }: { src: string; poster?: string | null; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -49,8 +49,6 @@ export function LazyVideo({ src, className }: { src: string; poster?: string | n
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (conn?.saveData) return;
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
