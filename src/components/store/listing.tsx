@@ -212,7 +212,7 @@ export async function ProductListing({
           </div>
         </div>
         <div>
-          <div className="mb-7 flex items-center justify-between gap-4 border-b border-line pb-4 lg:pt-0.5">
+          <div className="mb-7 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-line pb-4 lg:pt-0.5">
             <div className="flex items-center gap-3">
               <Suspense>
                 <div className="lg:hidden">
