@@ -45,18 +45,20 @@ export function PromoBanners({ banners }: { banners: Banner[] }) {
       <div className="grid gap-5 md:grid-cols-2">
         {banners.map((b, i) => (
           <Reveal key={b.id} delay={i * 0.1}>
-            <Link href={b.ctaHref || "/shop"} className="group relative flex aspect-[4/3] items-end overflow-hidden rounded-sm bg-charcoal sm:aspect-[16/11]">
-              {b.imageUrl && <Image src={b.imageUrl} alt={b.imageAlt ?? b.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover opacity-90 transition-transform duration-[1200ms] group-hover:scale-105" />}
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/25 to-transparent" aria-hidden />
-              <div className="relative p-7 text-ivory sm:p-10">
-                {b.eyebrow && <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.3em] text-gold">{b.eyebrow}</p>}
-                <h3 className="font-serif text-3xl sm:text-4xl">{b.title}</h3>
-                {b.subtitle && <p className="mt-3 max-w-sm text-[15px] text-ivory/80">{b.subtitle}</p>}
+            <Link href={b.ctaHref || "/shop"} className="group relative grid min-h-[340px] grid-cols-[1.05fr_1fr] overflow-hidden rounded-sm border border-gold/40 bg-gradient-to-br from-[#fbf7f0] to-[#e9dcc4] shadow-[0_18px_50px_-24px_rgba(90,67,38,0.45)] sm:min-h-[420px]">
+              <span className="pointer-events-none absolute inset-2 rounded-[2px] border border-gold/40" aria-hidden />
+              <div className="relative z-10 flex flex-col justify-center p-6 pl-8 text-charcoal sm:p-10 sm:pl-12">
+                {b.eyebrow && <p className="mb-3 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.3em] text-gold-dark"><span className="h-px w-8 bg-gold" aria-hidden />{b.eyebrow}</p>}
+                <h3 className="font-serif text-2xl leading-tight sm:text-4xl">{b.title}</h3>
+                {b.subtitle && <p className="mt-3 max-w-xs text-sm text-charcoal/70 sm:text-[15px]">{b.subtitle}</p>}
                 {b.ctaLabel && (
-                  <span className="mt-6 inline-flex items-center gap-2 border-b border-ivory/60 pb-1 text-[12px] font-medium uppercase tracking-[0.22em] group-hover:border-gold group-hover:text-gold">
+                  <span className="mt-6 inline-flex w-fit items-center gap-2 bg-charcoal px-5 py-3 text-[11px] font-medium uppercase tracking-[0.22em] text-ivory transition-colors group-hover:bg-gold-dark">
                     {b.ctaLabel} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                   </span>
                 )}
+              </div>
+              <div className="relative overflow-hidden">
+                {b.imageUrl && <Image src={b.imageUrl} alt={b.imageAlt ?? b.title} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover object-[50%_80%] scale-[1.22] transition-transform duration-[1200ms] group-hover:scale-[1.28]" />}
               </div>
             </Link>
           </Reveal>

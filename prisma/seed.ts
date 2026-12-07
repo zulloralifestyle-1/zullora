@@ -346,6 +346,9 @@ async function main() {
   }
   // Show the customer reviews section (right after the FAQ) with the "Write a review" form. Only real, moderated reviews are ever displayed.
   await prisma.homepageSection.updateMany({ where: { key: "testimonials", isEnabled: false }, data: { isEnabled: true } });
+  // Promo cards now use the stylish category cover collages.
+  await prisma.banner.updateMany({ where: { placement: "PROMO", imageUrl: "/images/products/perfumes/amber-nuit.webp" }, data: { imageUrl: "/images/categories/perfumes.webp" } });
+  await prisma.banner.updateMany({ where: { placement: "PROMO", imageUrl: "/images/products/gifts/luxury-gift-set.webp" }, data: { imageUrl: "/images/categories/gifts.webp" } });
   // The hero video is now a WebM with the ZULLORA logo (the old MP4 file was removed).
   await prisma.banner.updateMany({ where: { imageUrl: "/images/hero-woman-perfume.jpg" }, data: { imageUrl: "/images/hero-woman-perfume-poster.webp" } });
   await prisma.banner.updateMany({ where: { videoUrl: { in: ["/videos/hero-woman-perfume.mp4", "/videos/hero-zl.webm"] } }, data: { videoUrl: "/videos/hero-v2.webm" } });

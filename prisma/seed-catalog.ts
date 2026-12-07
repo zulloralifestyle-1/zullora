@@ -65,7 +65,7 @@ Lipsticks, foundation, eye makeup and skincare essentials. New to skincare? Read
   {
     name: "Gifts",
     slug: "gifts",
-    image: img("gifts", "luxury-gift-set"),
+    image: "/images/categories/gifts.webp",
     description: "Beautifully presented gift sets and hampers for every occasion.",
     seoTitle: "Luxury Gifts Online in Pakistan",
     seoDescription: "Buy luxury gift sets and hampers online in Pakistan for Eid, weddings, birthdays and corporate gifting.",
@@ -195,7 +195,7 @@ export const HOMEPAGE_SECTIONS: { key: string; title: string; subtitle?: string;
 ];
 
 export const PROMO_BANNERS = [
-  { placement: "PROMO" as const, eyebrow: "The Fragrance Edit", title: "Find Your Signature Scent", subtitle: "Oud, amber and florals for every mood.", imageUrl: img("perfumes", "amber-nuit"), imageAlt: "Amber Nuit perfume", ctaLabel: "Shop Perfumes", ctaHref: "/category/perfumes", sortOrder: 0 },
+  { placement: "PROMO" as const, eyebrow: "The Fragrance Edit", title: "Find Your Signature Scent", subtitle: "Oud, amber and florals for every mood.", imageUrl: "/images/categories/perfumes.webp", imageAlt: "Amber Nuit perfume", ctaLabel: "Shop Perfumes", ctaHref: "/category/perfumes", sortOrder: 0 },
   { placement: "PROMO" as const, eyebrow: "Gifting", title: "Gifts That Say It Perfectly", subtitle: "Boxed sets and hampers for Eid, weddings and birthdays.", imageUrl: img("gifts", "luxury-gift-set"), imageAlt: "Luxury gift set", ctaLabel: "Shop Gifts", ctaHref: "/category/gifts", sortOrder: 1 },
 ];
 
