@@ -349,6 +349,7 @@ async function main() {
   // Promo cards now use the stylish category cover collages.
   await prisma.banner.updateMany({ where: { placement: "PROMO", imageUrl: "/images/products/perfumes/amber-nuit.webp" }, data: { imageUrl: "/images/categories/perfumes.webp" } });
   await prisma.banner.updateMany({ where: { placement: "PROMO", imageUrl: "/images/products/gifts/luxury-gift-set.webp" }, data: { imageUrl: "/images/categories/gifts.webp" } });
+  await prisma.banner.updateMany({ where: { placement: "PROMO", ctaHref: "/category/perfumes" }, data: { eyebrow: "The Bouquet Edit", title: "Flowers That Speak for You", subtitle: "Handcrafted bouquets for birthdays, weddings and every little celebration.", imageUrl: "/images/categories/bouquets.webp", imageAlt: "ZULLORA bouquets", ctaLabel: "Shop Bouquets", ctaHref: "/category/bouquets" } });
   // The hero video is now a WebM with the ZULLORA logo (the old MP4 file was removed).
   await prisma.banner.updateMany({ where: { imageUrl: "/images/hero-woman-perfume.jpg" }, data: { imageUrl: "/images/hero-woman-perfume-poster.webp" } });
   await prisma.banner.updateMany({ where: { videoUrl: { in: ["/videos/hero-woman-perfume.mp4", "/videos/hero-zl.webm"] } }, data: { videoUrl: "/videos/hero-v2.webm" } });

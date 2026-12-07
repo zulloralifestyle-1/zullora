@@ -195,7 +195,7 @@ export const HOMEPAGE_SECTIONS: { key: string; title: string; subtitle?: string;
 ];
 
 export const PROMO_BANNERS = [
-  { placement: "PROMO" as const, eyebrow: "The Fragrance Edit", title: "Find Your Signature Scent", subtitle: "Oud, amber and florals for every mood.", imageUrl: "/images/categories/perfumes.webp", imageAlt: "Amber Nuit perfume", ctaLabel: "Shop Perfumes", ctaHref: "/category/perfumes", sortOrder: 0 },
+  { placement: "PROMO" as const, eyebrow: "The Bouquet Edit", title: "Flowers That Speak for You", subtitle: "Handcrafted bouquets for birthdays, weddings and every little celebration.", imageUrl: "/images/categories/bouquets.webp", imageAlt: "ZULLORA bouquets", ctaLabel: "Shop Bouquets", ctaHref: "/category/bouquets", sortOrder: 0 },
   { placement: "PROMO" as const, eyebrow: "Gifting", title: "Gifts That Say It Perfectly", subtitle: "Boxed sets and hampers for Eid, weddings and birthdays.", imageUrl: img("gifts", "luxury-gift-set"), imageAlt: "Luxury gift set", ctaLabel: "Shop Gifts", ctaHref: "/category/gifts", sortOrder: 1 },
 ];
 
