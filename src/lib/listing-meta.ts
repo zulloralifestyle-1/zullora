@@ -14,6 +14,7 @@ export function listingMetadata(opts: {
   path: string;
   sp: Record<string, string | string[] | undefined>;
   image?: string | null;
+  keywords?: string | null;
 }): Metadata {
   const page = Number(typeof opts.sp.page === "string" ? opts.sp.page : 1) || 1;
   const filtered = FILTER_KEYS.some((k) => opts.sp[k] !== undefined);
@@ -23,6 +24,7 @@ export function listingMetadata(opts: {
     description: opts.description,
     path,
     image: opts.image,
+    keywords: opts.keywords,
     noindex: filtered,
   });
 }

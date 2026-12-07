@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props) {
     path: `/product/${p.slug}`,
     image: p.images[0]?.url,
     imageAlt: p.images[0]?.alt,
-    keywords: p.seoKeywords,
+    keywords: p.seoKeywords || `${p.name}, buy ${p.name} online in Pakistan, ${p.name} price in Pakistan, ZULLORA`,
   });
 }
 

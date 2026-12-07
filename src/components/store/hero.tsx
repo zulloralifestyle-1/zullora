@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useKeepPlaying } from "./lazy-video";
 import { motion } from "@/lib/motion";
 import { ArrowRight } from "lucide-react";
 
@@ -40,14 +41,14 @@ const CATEGORIES = [
 export function Hero({ hero }: { hero: HeroData }) {
   const [showVideo, setShowVideo] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     if (!hero.videoUrl) return;
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     const slow = conn?.saveData || (conn?.effectiveType && /2g/.test(conn.effectiveType));
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const small = !window.matchMedia("(min-width: 1024px)").matches; // phones/tablets keep the still poster (faster, lighter)
-    if (slow || reduced || small) return;
+    if (slow || small) return;
     // Attach the video only when the browser is idle, after the poster (LCP) has painted.
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
     if (w.requestIdleCallback) {
@@ -57,6 +58,8 @@ export function Hero({ hero }: { hero: HeroData }) {
     const id = window.setTimeout(() => setShowVideo(true), 800);
     return () => window.clearTimeout(id);
   }, [hero.videoUrl]);
+
+  useKeepPlaying(videoRef, showVideo);
 
   // "Elegance, Crafted for Pakistan" → plain first clause, italic gold second clause.
   const comma = hero.title.indexOf(",");
@@ -82,6 +85,7 @@ export function Hero({ hero }: { hero: HeroData }) {
           {hero.imageUrl && <Image src={hero.imageUrl} alt={hero.imageAlt ?? ""} fill priority sizes="(max-width: 1024px) 100vw, 100vw" quality={75} className="object-cover object-[68%_center] lg:object-center" />}
           {showVideo && hero.videoUrl && (
             <video
+              ref={videoRef}
               className={`absolute inset-0 h-full w-full object-cover object-[68%_center] transition-opacity lg:object-center duration-[1600ms] ${videoReady ? "opacity-100" : "opacity-0"}`}
               autoPlay
               muted

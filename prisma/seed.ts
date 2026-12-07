@@ -417,6 +417,17 @@ async function main() {
   }
   await prisma.blogPost.updateMany({ where: { slug: { in: RETIRED_POST_SLUGS }, status: "PUBLISHED" }, data: { status: "DRAFT" } });
 
+  // On-page SEO: replace outdated attar wording and too-short descriptions on the policy pages.
+  await prisma.category.updateMany({ where: { slug: "perfumes", seoDescription: { contains: "attars" } }, data: { seoDescription: "Shop ZULLORA Eau de Parfum for men and women online in Pakistan. Prices in PKR, Cash on Delivery and nationwide delivery." } });
+  const POLICY_SEO: Record<string, string> = {
+    "privacy-policy": "How ZULLORA collects, uses and protects your personal data when you shop with us, and the choices you have over your information.",
+    "terms-and-conditions": "The terms that apply when you shop at ZULLORA: orders, pricing in PKR, Cash on Delivery, delivery, returns and your responsibilities.",
+    "returns-policy": "How to return or exchange a ZULLORA order in Pakistan: eligible items, timelines, condition requirements and how to start a request.",
+    "cancellation-policy": "How to cancel a ZULLORA order in Pakistan before it ships, what happens after dispatch, and who to contact for help.",
+    "cookie-policy": "The cookies ZULLORA uses, why we use them and how you can accept, refuse or change your cookie choices at any time.",
+  };
+  for (const [slug, desc] of Object.entries(POLICY_SEO)) await prisma.page.updateMany({ where: { slug, seoDescription: { in: ["How ZULLORA collects, uses and protects your personal data.", "The terms that apply when you shop at ZULLORA.", "How to return or exchange a ZULLORA order.", "How to cancel a ZULLORA order.", "The cookies ZULLORA uses and how to control them."] } }, data: { seoDescription: desc } });
+
   // Example coupon — created INACTIVE so no discount goes live without the owner's decision.
   await prisma.coupon.upsert({
     where: { code: "WELCOME10" },

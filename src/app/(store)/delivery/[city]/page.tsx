@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props) {
     title: `Perfume & Gift Delivery in ${c.name} – COD Available`,
     description: `Buy luxury perfumes, cosmetics, gift sets and watches online in ${c.name}, ${c.province === "Islamabad Capital Territory" ? "Islamabad" : c.province}. Flat-rate delivery to ${c.areas.slice(0, 3).join(", ")} and across ${c.name}. Cash on Delivery available.`,
     path: `/delivery/${c.slug}`,
-    keywords: `perfume shop in ${c.name}, buy perfume online ${c.name}, luxury gifts ${c.name}, attar ${c.name}, watches ${c.name}, cash on delivery ${c.name}`,
+    keywords: `perfume shop in ${c.name}, buy perfume online ${c.name}, luxury gifts ${c.name}, bouquets ${c.name}, watches ${c.name}, cash on delivery ${c.name}`,
   });
 }
 

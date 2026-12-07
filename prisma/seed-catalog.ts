@@ -22,7 +22,7 @@ export const CATEGORIES: SeedCategory[] = [
     image: img("perfumes", "oud-royale"),
     description: "Signature eau de parfum, oud and attar for men, women and everyone in between.",
     seoTitle: "Buy Perfumes Online in Pakistan",
-    seoDescription: "Shop luxury perfumes, oud and attars online in Pakistan. Prices in PKR, Cash on Delivery and nationwide delivery.",
+    seoDescription: "Shop ZULLORA Eau de Parfum for men and women online in Pakistan. Prices in PKR, Cash on Delivery and nationwide delivery.",
     content: `## Luxury perfumes for Pakistan
 
 From fresh daytime scents to deep oud and amber for evenings, explore fragrances chosen for lasting wear in warm weather. Prices are in PKR with Cash on Delivery across Pakistan.
