@@ -14,6 +14,7 @@ import { toDriverConfig } from "../src/lib/db-url";
 import { seedRoles, seedShipping } from "./seed-lib";
 import { BLOG_CATEGORIES, BLOG_POSTS, PAGES } from "./seed-content";
 import { PK_BLOG_CATEGORIES, PK_BLOG_POSTS } from "./seed-blog-pk";
+import { JOURNAL_POSTS, RETIRED_POST_SLUGS } from "./seed-journal";
 import { WATCHES, WATCH_CATEGORY_IMAGES } from "./seed-watches";
 import { WALLETS } from "./seed-wallets";
 import { BOUQUETS } from "./seed-bouquets";
@@ -408,6 +409,13 @@ async function main() {
       update: {},
     });
   }
+
+  // Journal: publish ZULLORA-specific guides and hide older posts about attars / removed products.
+  for (const b of JOURNAL_POSTS) {
+    const data = { title: b.title, excerpt: b.excerpt, content: b.content, coverImage: b.coverImage, coverAlt: b.coverAlt, tags: b.tags, seoTitle: b.seoTitle, seoDescription: b.seoDescription, categoryId: blogCats.get(b.category), status: "PUBLISHED" as const };
+    await prisma.blogPost.upsert({ where: { slug: b.slug }, create: { slug: b.slug, ...data, publishedAt: new Date(Date.now() - b.daysAgo * 86400000) }, update: {} });
+  }
+  await prisma.blogPost.updateMany({ where: { slug: { in: RETIRED_POST_SLUGS }, status: "PUBLISHED" }, data: { status: "DRAFT" } });
 
   // Example coupon — created INACTIVE so no discount goes live without the owner's decision.
   await prisma.coupon.upsert({

@@ -175,25 +175,41 @@ export default async function HomePage() {
           <Reveal>
             <SectionHeading eyebrow="The Journal" title="Style notes & guides" action={{ href: "/blog", label: "Read the journal" }} />
           </Reveal>
-          <div className="grid gap-8 md:grid-cols-3">
-            {posts.map((p, i) => (
-              <Reveal key={p.id} delay={i * 0.08}>
-                <Link href={`/blog/${p.slug}`} className="group block overflow-hidden rounded-sm border border-line bg-white transition-shadow hover:shadow-card">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-sand">
-                    {p.coverImage && <Image src={p.coverImage} alt={p.coverAlt ?? p.title} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-1000 group-hover:scale-105" />}
-                  </div>
-                  <div className="p-5">
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-muted">
-                      {p.category?.name} · {p.publishedAt ? formatDate(p.publishedAt) : ""}
-                    </p>
-                    <h3 className="mt-2 font-serif text-xl group-hover:text-gold-dark">{p.title}</h3>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em]">
-                      Read article <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden />
+          <div className="grid gap-5 lg:grid-cols-5">
+            {posts[0] && (
+              <Reveal className="h-full lg:col-span-3">
+                <Link href={`/blog/${posts[0].slug}`} className="group relative block h-full min-h-[360px] overflow-hidden rounded-sm border border-gold/40 bg-sand lg:min-h-[520px]">
+                  {posts[0].coverImage && <Image src={posts[0].coverImage} alt={posts[0].coverAlt ?? posts[0].title} fill sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover transition-transform duration-1000 group-hover:scale-105" />}
+                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/30 to-transparent" aria-hidden />
+                  <div className="absolute inset-x-0 bottom-0 p-6 text-ivory sm:p-9">
+                    <p className="mb-3 inline-block bg-gold px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.25em] text-charcoal">{posts[0].category?.name ?? "Journal"}</p>
+                    <h3 className="max-w-xl font-serif text-2xl leading-snug sm:text-4xl">{posts[0].title}</h3>
+                    {posts[0].excerpt && <p className="mt-3 line-clamp-2 max-w-xl text-sm text-ivory/80 sm:text-[15px]">{posts[0].excerpt}</p>}
+                    <span className="mt-5 inline-flex items-center gap-2 border-b border-ivory/60 pb-1 text-[11px] font-medium uppercase tracking-[0.22em] group-hover:border-gold group-hover:text-gold">
+                      Read article <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                     </span>
                   </div>
                 </Link>
               </Reveal>
-            ))}
+            )}
+            <div className="flex flex-col gap-5 lg:col-span-2">
+              {posts.slice(1).map((p, i) => (
+                <Reveal key={p.id} delay={(i + 1) * 0.1} className="flex flex-1">
+                  <Link href={`/blog/${p.slug}`} className="group flex w-full overflow-hidden rounded-sm border border-line bg-gradient-to-br from-[#fbf7f0] to-[#efe4cf] transition-shadow hover:shadow-card">
+                    <div className="relative w-2/5 min-w-[120px] overflow-hidden bg-sand">
+                      {p.coverImage && <Image src={p.coverImage} alt={p.coverAlt ?? p.title} fill sizes="(max-width: 1024px) 40vw, 18vw" className="object-cover transition-transform duration-1000 group-hover:scale-110" />}
+                    </div>
+                    <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-dark">{p.category?.name}{p.publishedAt ? ` · ${formatDate(p.publishedAt)}` : ""}</p>
+                      <h3 className="mt-2 font-serif text-lg leading-snug group-hover:text-gold-dark sm:text-xl">{p.title}</h3>
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em]">
+                        Read <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden />
+                      </span>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
       )}
