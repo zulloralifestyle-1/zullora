@@ -84,7 +84,7 @@ export default async function CityPage({ params }: Props) {
           <h2 className="font-serif text-3xl">Choosing a fragrance in {c.name}</h2>
           <p className="mt-4 text-[15px] leading-relaxed text-muted">{c.scentTip}</p>
           <p className="mt-4 text-[15px] leading-relaxed text-muted">
-            Not sure where to start? Read our guide to <Link href="/blog/choose-a-perfume-that-lasts" className="link-underline">choosing a perfume that lasts in Pakistan&apos;s heat</Link>, or message us on WhatsApp and we will suggest something for you.
+            Not sure where to start? Read our guide to <Link href="/blog/make-perfume-last-longer-pakistan-heat" className="link-underline">making perfume last longer in Pakistan&apos;s heat</Link>, or message us on WhatsApp and we will suggest something for you.
           </p>
         </section>
         <section aria-label={`Popular occasions in ${c.name}`}>

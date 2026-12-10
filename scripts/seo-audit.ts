@@ -79,7 +79,7 @@ async function auditPage(prodUrl: string, internalLinks: Set<string>) {
       const data = JSON.parse(m[1]);
       const type = Array.isArray(data) ? "array" : String(data["@type"]);
       ldTypes.set(type, (ldTypes.get(type) ?? 0) + 1);
-      if (!data["@context"]) issues.push({ url: prodUrl, level: "error", message: `JSON-LD ${type} missing @context` });
+      if (!(Array.isArray(data) ? data : [data]).every((d) => d["@context"])) issues.push({ url: prodUrl, level: "error", message: `JSON-LD ${type} missing @context` });
       if (type === "Product") {
         if (!data.offers) issues.push({ url: prodUrl, level: "error", message: "Product JSON-LD without offers" });
         if (!data.image?.length) issues.push({ url: prodUrl, level: "error", message: "Product JSON-LD without image" });

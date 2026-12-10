@@ -10,11 +10,13 @@ export function NewsletterForm({ dark = false, source = "website" }: { dark?: bo
   const [state, setState] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // Read the field itself: text typed before the page finished loading is not in state yet.
+    const typed = String(new FormData(e.currentTarget).get("email") ?? "");
     setState("loading");
     try {
-      await api("/api/newsletter", { body: { email, source } });
+      await api("/api/newsletter", { body: { email: typed, source } });
       setState("done");
       setMessage("Thank you — you're on the list.");
       setEmail("");
@@ -33,6 +35,7 @@ export function NewsletterForm({ dark = false, source = "website" }: { dark?: bo
       <div className={cn("flex border-b", dark ? "border-ivory/40 focus-within:border-gold" : "border-charcoal")}>
         <input
           id={id}
+          name="email"
           type="email"
           required
           autoComplete="email"

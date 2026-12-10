@@ -174,11 +174,11 @@ export const CITIES: City[] = [
 
 export const CITY_BY_SLUG = new Map(CITIES.map((c) => [c.slug, c]));
 
-/** Blog guides linked from city pages (slugs must exist in prisma/seed-content.ts). */
+/** Blog guides linked from city pages (slugs must exist in prisma/seed-journal.ts). */
 export const CITY_GUIDE_POSTS = [
-  { slug: "choose-a-perfume-that-lasts", title: "How to choose a perfume that lasts in Pakistan's heat" },
-  { slug: "best-perfumes-for-pakistani-summer", title: "Best perfumes for a Pakistani summer" },
-  { slug: "wedding-season-gift-guide-pakistan", title: "Wedding season gift guide for Pakistan" },
+  { slug: "make-perfume-last-longer-pakistan-heat", title: "How to make your perfume last longer in Pakistan's heat" },
+  { slug: "how-to-choose-signature-perfume", title: "How to choose a signature perfume" },
+  { slug: "wedding-gift-ideas-pakistan", title: "Wedding gift ideas for Pakistan" },
 ];
 
 export function cityFaqs(city: City, fee: string, cod: boolean) {

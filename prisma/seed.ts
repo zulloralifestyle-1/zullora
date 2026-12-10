@@ -450,6 +450,13 @@ async function main() {
   };
   for (const [slug, desc] of Object.entries(POLICY_SEO)) await prisma.page.updateMany({ where: { slug, seoDescription: { in: ["How ZULLORA collects, uses and protects your personal data.", "The terms that apply when you shop at ZULLORA.", "How to return or exchange a ZULLORA order.", "How to cancel a ZULLORA order.", "The cookies ZULLORA uses and how to control them."] } }, data: { seoDescription: desc } });
 
+  // Category texts that still link to retired journal posts now point to the current guides.
+  const MOVED_GUIDES: Record<string, string> = {"choose-a-perfume-that-lasts":"make-perfume-last-longer-pakistan-heat","best-perfumes-for-pakistani-summer":"make-perfume-last-longer-pakistan-heat","oud-and-attar-guide-pakistan":"how-to-choose-signature-perfume","how-to-buy-perfume-online-in-pakistan":"how-to-choose-signature-perfume","buy-luxury-perfume-online-karachi-lahore-islamabad":"how-to-choose-signature-perfume","wedding-season-gift-guide-pakistan":"wedding-gift-ideas-pakistan","wedding-makeup-tips-pakistan-summer":"simple-morning-night-skincare-routine","simple-everyday-skincare-routine":"simple-morning-night-skincare-routine","skincare-routine-for-pakistan-seasons":"simple-morning-night-skincare-routine","gift-ideas-for-every-occasion":"bouquet-ideas-birthdays-weddings-graduations","eid-gift-ideas-pakistan":"wedding-gift-ideas-pakistan","watches-as-gifts-pakistan":"how-to-choose-watch-bracelet-gift"};
+  for (const c of await prisma.category.findMany({ where: { content: { contains: "/blog/" } }, select: { id: true, content: true } })) {
+    const next = c.content!.replace(/\/blog\/([a-z0-9-]+)/g, (m, slug: string) => (MOVED_GUIDES[slug] ? `/blog/${MOVED_GUIDES[slug]}` : m));
+    if (next !== c.content) await prisma.category.update({ where: { id: c.id }, data: { content: next } });
+  }
+
   // Example coupon — created INACTIVE so no discount goes live without the owner's decision.
   await prisma.coupon.upsert({
     where: { code: "WELCOME10" },

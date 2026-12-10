@@ -27,7 +27,7 @@ export const CATEGORIES: SeedCategory[] = [
 
 From fresh daytime scents to deep oud and amber for evenings, explore fragrances chosen for lasting wear in warm weather. Prices are in PKR with Cash on Delivery across Pakistan.
 
-Not sure what to choose? Read our guide: [How to choose a perfume that lasts](/blog/choose-a-perfume-that-lasts).`,
+Not sure what to choose? Read our guide: [How to choose a perfume that lasts](/blog/make-perfume-last-longer-pakistan-heat).`,
     children: [
       { name: "Perfumes for Women", slug: "perfumes-for-women", image: img("perfumes", "rose-velours"), description: "Floral, fruity and warm fragrances for her." },
       { name: "Perfumes for Men", slug: "perfumes-for-men", image: img("perfumes", "noir-absolu"), description: "Woody, spicy and fresh fragrances for him." },
@@ -44,7 +44,7 @@ Not sure what to choose? Read our guide: [How to choose a perfume that lasts](/b
     seoDescription: "Shop pure attars, oud oils and concentrated perfume oils online in Pakistan. Prices in PKR with Cash on Delivery and nationwide delivery.",
     content: `## Attars & concentrated oils
 
-Alcohol-free attars with long, skin-close wear — a favourite for Pakistani weather and for gifting. Not sure how to wear one? Read [How to choose a perfume that lasts](/blog/choose-a-perfume-that-lasts).`,
+Alcohol-free attars with long, skin-close wear — a favourite for Pakistani weather and for gifting. Not sure how to wear one? Read [How to choose a perfume that lasts](/blog/make-perfume-last-longer-pakistan-heat).`,
   },
   {
     name: "Cosmetics",
@@ -55,7 +55,7 @@ Alcohol-free attars with long, skin-close wear — a favourite for Pakistani wea
     seoDescription: "Shop makeup and skincare online in Pakistan. Prices in PKR with Cash on Delivery.",
     content: `## Makeup & skincare
 
-Lipsticks, foundation, eye makeup and skincare essentials. New to skincare? Read [A simple everyday skincare routine](/blog/simple-everyday-skincare-routine).`,
+Lipsticks, foundation, eye makeup and skincare essentials. New to skincare? Read [A simple everyday skincare routine](/blog/simple-morning-night-skincare-routine).`,
     children: [
       { name: "Makeup", slug: "makeup", image: img("cosmetics", "radiance-palette"), description: "Lips, face and eyes." },
       { name: "Skincare", slug: "skincare", image: img("cosmetics", "glow-serum"), description: "Serums, creams and daily care." },
@@ -71,7 +71,7 @@ Lipsticks, foundation, eye makeup and skincare essentials. New to skincare? Read
     seoDescription: "Buy luxury gift sets and hampers online in Pakistan for Eid, weddings, birthdays and corporate gifting.",
     content: `## Gifts that feel considered
 
-Gift sets, hampers and curated boxes. Read our [gift ideas for every occasion](/blog/gift-ideas-for-every-occasion), or message us on WhatsApp for bulk and corporate gifting.`,
+Gift sets, hampers and curated boxes. Read our [gift ideas for every occasion](/blog/bouquet-ideas-birthdays-weddings-graduations), or message us on WhatsApp for bulk and corporate gifting.`,
     children: [
       { name: "Gift Sets", slug: "gift-sets", image: img("gifts", "luxury-gift-set"), description: "Ready-to-gift sets." },
       { name: "Gift Hampers", slug: "gift-hampers", image: img("gifts", "attar-oud-hamper"), description: "Larger curated hampers." },

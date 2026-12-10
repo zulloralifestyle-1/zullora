@@ -65,6 +65,19 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/home", destination: "/", permanent: true },
+      // Retired journal posts point to the closest current guide.
+      { source: "/blog/choose-a-perfume-that-lasts", destination: "/blog/make-perfume-last-longer-pakistan-heat", permanent: true },
+      { source: "/blog/best-perfumes-for-pakistani-summer", destination: "/blog/make-perfume-last-longer-pakistan-heat", permanent: true },
+      { source: "/blog/oud-and-attar-guide-pakistan", destination: "/blog/how-to-choose-signature-perfume", permanent: true },
+      { source: "/blog/how-to-buy-perfume-online-in-pakistan", destination: "/blog/how-to-choose-signature-perfume", permanent: true },
+      { source: "/blog/buy-luxury-perfume-online-karachi-lahore-islamabad", destination: "/blog/how-to-choose-signature-perfume", permanent: true },
+      { source: "/blog/wedding-season-gift-guide-pakistan", destination: "/blog/wedding-gift-ideas-pakistan", permanent: true },
+      { source: "/blog/wedding-makeup-tips-pakistan-summer", destination: "/blog/simple-morning-night-skincare-routine", permanent: true },
+      { source: "/blog/simple-everyday-skincare-routine", destination: "/blog/simple-morning-night-skincare-routine", permanent: true },
+      { source: "/blog/skincare-routine-for-pakistan-seasons", destination: "/blog/simple-morning-night-skincare-routine", permanent: true },
+      { source: "/blog/gift-ideas-for-every-occasion", destination: "/blog/bouquet-ideas-birthdays-weddings-graduations", permanent: true },
+      { source: "/blog/eid-gift-ideas-pakistan", destination: "/blog/wedding-gift-ideas-pakistan", permanent: true },
+      { source: "/blog/watches-as-gifts-pakistan", destination: "/blog/how-to-choose-watch-bracelet-gift", permanent: true },
       { source: "/brands", destination: "/shop", permanent: true },
       { source: "/brands/:slug", destination: "/shop", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
