@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "@/lib/motion";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+const noopSubscribe = () => () => {};
 
 /**
  * Accessible side drawer / modal: focus trap, Escape to close, scroll lock,
@@ -30,8 +32,7 @@ export function Drawer({
   const panelRef = useRef<HTMLDivElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
   // Render in <body> so no ancestor (transforms, sticky bars) can trap the drawer under the header / bottom nav / cookie banner.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false); // false during server render
 
   useEffect(() => {
     if (!open) return;

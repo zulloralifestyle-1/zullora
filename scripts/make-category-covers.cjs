@@ -1,6 +1,6 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Builds stylish category cover images (arched photo collage on a cream/gold background) from real product photos.
 const sharp = require("sharp");
-const fs = require("fs");
 const { execFileSync } = require("child_process");
 const W = 1200, H = 1600;
 const q = `SELECT c.slug, p.slug, (SELECT url FROM productimage i WHERE i.productId=p.id ORDER BY sortOrder LIMIT 1) FROM category c JOIN category d ON (d.id=c.id OR d.parentId=c.id) JOIN productcategory pc ON pc.categoryId=d.id JOIN product p ON p.id=pc.productId WHERE p.status='ACTIVE' AND p.isDemo=0 GROUP BY c.slug,p.id ORDER BY c.slug, p.isFeatured DESC, p.isBestSeller DESC, p.createdAt DESC`;
@@ -21,7 +21,7 @@ async function piece(url, w, h) {
   const bg = Buffer.from(`<svg width="${W}" height="${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf7f0"/><stop offset="1" stop-color="#e6d6bd"/></linearGradient><radialGradient id="r" cx="0.5" cy="0.38" r="0.6"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#g)"/><rect width="${W}" height="${H}" fill="url(#r)"/><rect x="36" y="36" width="${W - 72}" height="${H - 72}" fill="none" stroke="#b8935a" stroke-width="2" opacity=".75"/><rect x="52" y="52" width="${W - 104}" height="${H - 104}" fill="none" stroke="#b8935a" stroke-width="1" opacity=".45"/></svg>`);
   for (const [slug, urls] of Object.entries(by).filter(([s]) => !process.argv[2] || s === process.argv[2])) {
     const layers = [];
-    const add = async (url, w, h, x, y, shadow) => {
+    const add = async (url, w, h, x, y) => {
       const p = await piece(url, w, h);
       const sh = await sharp(p).ensureAlpha().extractChannel(3).blur(18).linear(0.28).toBuffer();
       const shadowImg = await sharp({ create: { width: w, height: h, channels: 3, background: "#5a4326" } }).joinChannel(sh).png().toBuffer();

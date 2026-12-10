@@ -38,7 +38,7 @@ Replace them any time via Admin → Banners → Hero (*Background video*) and Ad
 
 ## Brand assets
 
-`public/brand/logo-original.png` — the official ZULLORA brush-script logo supplied by the store owner. The header/footer logos (`logo-gold.webp`, `logo-dark.webp`, `logo-gold.png`) are trimmed from the new gold ZULLORA logo; the favicon tiles come from the owner-supplied lotus icon. Other brand files (`mark-white.png`, icons, `src/app/icon.png`, `src/app/apple-icon.png`, `src/app/favicon.ico`, `og-image.jpg`, `logo-square.png`) is generated from it with `node scripts/generate-brand-assets.mjs`. Fonts: Cormorant Garamond and Jost (SIL Open Font License, self-hosted via `next/font`).
+Logo files in `public/brand/` and the icons in `src/app/` are made from the official ZULLORA lotus logo supplied by the store owner. Fonts: Cormorant Garamond and Jost (SIL Open Font License, self-hosted via `next/font`).
 
 ### Brand card photos
 The homepage / Brands page cards use stand-in images from `public/images/demo/` (Unsplash License, above), set by migration `20261128120000_brand_images`. They are generic fashion photos, not official brand imagery. Replace each one with your own photo in **Admin → Brands → Brand photo**.

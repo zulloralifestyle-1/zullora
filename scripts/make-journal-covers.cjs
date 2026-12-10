@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Journal cover images: cream/gold background with arched real-product photos (16:10).
 const sharp = require("sharp");
 const W = 1200, H = 750;

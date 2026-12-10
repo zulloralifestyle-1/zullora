@@ -22,8 +22,8 @@ test("admin can sign in, see the dashboard, manage orders and products", async (
   await page.getByLabel("Password", { exact: true }).fill(process.env.E2E_ADMIN_PASSWORD!);
   await page.getByRole("button", { name: /sign in/i }).click();
   await expect(page).toHaveURL(/\/admin$/);
-  await expect(page.getByRole("heading", { name: /Welcome, E2E/ })).toBeVisible();
-  await expect(page.getByText("Low stock variants")).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Welcome back, E2E/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Recent orders" })).toBeVisible();
 
   // Orders list & detail
   await page.getByRole("link", { name: "Orders", exact: true }).first().click();
@@ -31,16 +31,16 @@ test("admin can sign in, see the dashboard, manage orders and products", async (
   const firstOrder = page.locator("table tbody tr a").first();
   if (await firstOrder.count()) {
     await firstOrder.click();
-    await expect(page.getByText("Update order")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Order status", exact: true })).toBeVisible();
   }
 
-  // Products: open the editor for a demo product
-  await page.goto("/admin/products?q=MT-AB-002");
-  await page.getByRole("link", { name: "Beige Embroidered Abaya" }).click();
-  await expect(page.getByLabel("Product name *")).toHaveValue("Beige Embroidered Abaya");
+  // Products: open the editor for a real product
+  await page.goto("/admin/products?q=ZL-PF-106");
+  await page.getByRole("link", { name: "Zullora Imagination Eau de Parfum 50ml" }).click();
+  await expect(page.getByLabel("Product name *")).toHaveValue("Zullora Imagination Eau de Parfum 50ml");
   await expect(page.getByLabel("Visibility")).toHaveValue("ACTIVE");
 
   // Settings page loads (super admin)
   await page.goto("/admin/settings");
-  await expect(page.getByRole("heading", { name: "Website settings" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Settings", level: 1 })).toBeVisible();
 });

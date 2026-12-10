@@ -23,9 +23,9 @@ test("homepage renders hero, sections and structured data without errors", async
 });
 
 test("canonical URLs always use the production domain", async ({ page }) => {
-  await page.goto("/category/shawls");
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://zullora.com/category/shawls");
-  await page.goto("/category/shawls?sort=price_asc");
+  await page.goto("/category/perfumes");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://zullora.com/category/perfumes");
+  await page.goto("/category/perfumes?sort=price_asc");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 });
 
@@ -33,11 +33,11 @@ test("live search shows suggestions and a results page", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Search products" }).click();
   const box = page.locator("#site-search");
-  await box.fill("abaya");
-  await expect(page.getByRole("link", { name: /abaya/i }).first()).toBeVisible();
+  await box.fill("attar");
+  await expect(page.getByRole("link", { name: /attar/i }).first()).toBeVisible();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/search\?q=abaya/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("abaya");
+  await expect(page).toHaveURL(/\/search\?q=attar/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("attar");
 });
 
 test("filters update the listing via the URL", async ({ page }) => {
@@ -46,43 +46,38 @@ test("filters update the listing via the URL", async ({ page }) => {
   const before = await count.textContent();
   await page.getByRole("combobox", { name: /sort products/i }).selectOption("price_asc");
   await expect(page).toHaveURL(/sort=price_asc/);
-  await page.getByRole("button", { name: /^56$/ }).first().click();
-  await expect(page).toHaveURL(/size=56/);
-  await expect(count).not.toHaveText(before ?? "");
+  await page.getByRole("complementary", { name: "Product filters" }).getByLabel("In stock").click();
+  await expect(page).toHaveURL(/inStock=1/);
+  await expect(count).toHaveText(before ?? "");
 });
 
 test("full COD purchase: product → bag → checkout → confirmation", async ({ page }) => {
-  await page.goto("/product/beige-embroidered-abaya");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Beige Embroidered Abaya");
-  // size required
-  await page.getByRole("button", { name: /add to bag/i }).click();
-  await expect(page.getByText("Please select a size")).toBeVisible();
-  await page.getByRole("button", { name: "54", exact: true }).click();
-  await page.getByRole("button", { name: /add to bag/i }).click();
+  await page.goto("/product/zullora-imagination");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Zullora Imagination Eau de Parfum 50ml");
+  await page.getByRole("button", { name: /add to bag/i }).first().click();
   const drawer = page.getByRole("dialog", { name: /your bag/i });
   await expect(drawer).toBeVisible();
-  await expect(drawer.getByText("Beige Embroidered Abaya")).toBeVisible();
+  await expect(drawer.getByText("Zullora Imagination Eau de Parfum 50ml")).toBeVisible();
   await drawer.getByRole("link", { name: "Checkout" }).click();
 
   await expect(page).toHaveURL(/\/checkout/);
-  const main = page.getByRole("main");
-  await main.getByRole("textbox", { name: "Email", exact: true }).fill("e2e-buyer@example.test");
-  await page.getByLabel(/Pakistan mobile number/).fill("03001234567");
-  await page.getByLabel("Full name").fill("E2E Buyer");
-  await page.getByLabel(/^Emirate/).selectOption("SINDH");
-  await page.getByLabel(/^City/).fill("Abu Dhabi");
-  await page.getByLabel(/Area \/ community/).fill("Al Reem Island");
-  await page.getByLabel(/^Street/).fill("Najmat Street");
-  await page.getByLabel(/Building \/ villa/).fill("Tower 4");
-  await expect(page.getByRole("complementary", { name: "Order summary" }).getByText("Delivery", { exact: true })).toBeVisible();
-  // totals are server-computed: 429 PKR > free threshold → free delivery
-  await expect(page.getByRole("complementary", { name: "Order summary" })).toContainText("Free");
+  await page.locator("#co-fullName").fill("E2E Buyer");
+  await page.locator("#co-phone").fill("03001234567");
+  await page.locator("#co-email").fill("e2e-buyer@example.test");
+  await page.locator("#co-emirate").selectOption("SINDH");
+  await page.locator("#co-city").fill("Karachi");
+  await page.locator("#co-area").fill("Clifton");
+  await page.locator("#co-street").fill("Street 4");
+  await page.locator("#co-building").fill("House 12");
+  const summary = page.getByRole("complementary", { name: "Order summary" });
+  // totals are server-computed: Rs. 4,500 is under the free-delivery threshold, so Rs. 250 delivery is added
+  await expect(summary).toContainText("4,750");
   await page.getByRole("checkbox", { name: /I agree/ }).check();
   await page.getByRole("button", { name: /place order/i }).click();
 
-  await expect(page).toHaveURL(/\/order\/MT-/, { timeout: 30_000 });
+  await expect(page).toHaveURL(/\/order\//, { timeout: 30_000 });
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Thank you for your order");
-  await expect(page.getByText(/Please keep PKR 429\.00 ready/)).toBeVisible();
+  await expect(page.getByText(/Please keep .*4,750.* ready/)).toBeVisible();
   // invoice is available
   const invoiceHref = await page.getByRole("link", { name: /download invoice/i }).getAttribute("href");
   const pdf = await page.request.get(invoiceHref!);
@@ -107,7 +102,7 @@ test("customer registration, account area and sign out", async ({ page }) => {
 test("guest order tracking requires the matching email", async ({ page }) => {
   await page.goto("/track-order");
   await page.getByLabel("Order number").fill("MT-000000-AAAAA");
-  await page.getByRole("main").getByLabel("Email address").fill("nobody@example.test");
+  await page.getByRole("main").getByLabel("Phone number or email").fill("nobody@example.test");
   await page.getByRole("button", { name: /track order/i }).click();
   await expect(page.getByText(/couldn't find an order/)).toBeVisible();
 });

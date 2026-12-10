@@ -41,7 +41,6 @@ Admin dashboard: `http://localhost:3000/admin` — sign in with `ADMIN_INITIAL_E
 | `npm run test:e2e` | Playwright end-to-end tests (build first; uses the test DB on port 3100) |
 | `npm run db:seed` | Idempotent seed (safe to re-run) |
 | `npm run admin:create` | Create / reset a Super Admin from `.env` |
-| `node scripts/generate-brand-assets.mjs` | Regenerate favicon, OG image and PNG logos |
 
 ## Documentation
 

@@ -40,7 +40,7 @@ public/
   brand/                 logo SVGs, favicon PNGs, OG image
   images/demo/           licensed demo photography (Unsplash) — WebP
   videos/                hero video (Pexels)
-scripts/                 create-admin.ts, generate-brand-assets.mjs
+scripts/                 create-admin.ts, ensure-schema.ts, seo-audit.ts, make-*-covers.cjs
 src/
   proxy.ts               request gate (Next 16 "proxy", formerly middleware)
   app/
