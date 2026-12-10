@@ -10,4 +10,16 @@ export const PERFUMES: (SeedWallet & { sub?: string; ptype?: string })[] = [
   { ...base, name: "Zullora Usman Eau de Parfum 50ml", slug: "zullora-usman", sku: "ZL-PF-104", price: 3500, short: "Woody, mossy and amber eau de parfum for men, 50 ml.", desc: "Usman by ZULLORA is a woody, mossy eau de parfum with amber warmth and a fresh evergreen edge. 50 ml (1.7 fl oz).", sub: "perfumes-for-men", ptype: "Perfume", flags: { isNew: true } },
   { ...base, name: "Zullora Amber Crest Eau de Parfum 50ml", slug: "zullora-amber-crest", sku: "ZL-PF-105", price: 2800, short: "Golden amber and smoky woods, 50 ml eau de parfum.", desc: "Amber Crest by ZULLORA is a golden, smoky eau de parfum built on glowing amber and woods. 50 ml (1.7 fl oz).", sub: "unisex-perfumes", ptype: "Perfume", flags: { isNew: true } },
   { ...base, name: "Zullora Imagination Eau de Parfum 50ml", slug: "zullora-imagination", sku: "ZL-PF-106", price: 4500, short: "Light golden floral eau de parfum in a clear glass bottle, 50 ml.", desc: "Imagination by ZULLORA is a light, golden eau de parfum with delicate floral notes, in a clear glass bottle with a gold cap. 50 ml.", sub: "perfumes-for-women", ptype: "Perfume", flags: { isNew: true } },
+  ...["Elite", "Noor E Musk", "Florenza", "Veltor", "Zest Noir", "Pulse", "Imperial Valley", "Oud Blanc"].map((n, i) => ({
+    ...base,
+    name: `Zullora ${n} Eau de Parfum 50ml`,
+    slug: `zullora-${n.toLowerCase().replace(/s+/g, "-")}`,
+    sku: `ZL-PF-${107 + i}`,
+    price: 2500,
+    short: `${n} by ZULLORA, 50 ml eau de parfum.`,
+    desc: `${n} by ZULLORA is an eau de parfum in our signature square bottle. 50 ml (1.7 fl oz).`,
+    sub: "unisex-perfumes",
+    ptype: "Perfume",
+    flags: { isNew: true },
+  })),
 ];
