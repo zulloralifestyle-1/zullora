@@ -170,7 +170,7 @@ export async function ProductListing({
                 <div className="grid grid-rows-2 gap-2">
                   {[second ?? lead, third ?? second ?? lead].map((src, i) => (
                     <div key={i} className="relative overflow-hidden bg-sand">
-                      <Image src={src} alt="" fill sizes="(min-width: 1024px) 24vw, 40vw" className="object-cover object-top transition-transform duration-[1600ms] hover:scale-105" />
+                      <Image src={src} alt="" fill loading="eager" sizes="(min-width: 1024px) 24vw, 40vw" className="object-cover object-top transition-transform duration-[1600ms] hover:scale-105" />
                     </div>
                   ))}
                 </div>

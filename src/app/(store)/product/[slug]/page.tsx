@@ -195,7 +195,8 @@ export default async function ProductPage({ params }: Props) {
           sku: p.sku,
           description: p.shortDescription || p.description || p.name,
           images: p.images.map((i) => i.url),
-          brand: p.brand?.name ?? null,
+          // The store's own products carry its name; other goods only get a brand when one is assigned in admin.
+          brand: p.brand?.name ?? (/^zullora\b/i.test(p.name) ? settings.brandName : null),
           category: p.category?.name ?? null,
           price: p.price,
           inStock,

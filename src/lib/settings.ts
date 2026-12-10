@@ -64,7 +64,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   stripeEnabled: true,
   announcement: "Rs. 250 delivery across Pakistan · Cash on Delivery available",
   announcementEnabled: true,
-  social: { instagram: "", facebook: "", tiktok: "", youtube: "", pinterest: "" },
+  social: { instagram: "", facebook: "https://www.facebook.com/share/1G3LePAFjo/", tiktok: "https://www.tiktok.com/@zullora4", youtube: "", pinterest: "" },
   seo: {
     defaultTitle: "ZULLORA | Luxury Perfumes, Cosmetics, Gifts & Watches in Pakistan",
     titleTemplate: "%s | ZULLORA",

@@ -60,7 +60,9 @@ export const PRIVATE_ROBOTS: Metadata["robots"] = { index: false, follow: false,
 
 // ───────────── JSON-LD ─────────────
 
-export function organizationLd(s: { brandName: string; contactEmail: string; contactPhone: string; social: Record<string, string> }) {
+export function organizationLd(s: { brandName: string; contactEmail: string; contactPhone: string; social: Record<string, string>; codEnabled: boolean; stripeEnabled: boolean }) {
+  const cards = s.stripeEnabled && Boolean(process.env.STRIPE_SECRET_KEY);
+  const payments = [...(s.codEnabled ? ["Cash on Delivery"] : []), ...(cards ? ["Credit Card"] : [])].join(", ");
   return {
     "@context": "https://schema.org",
     "@type": "OnlineStore",
@@ -78,7 +80,7 @@ export function organizationLd(s: { brandName: string; contactEmail: string; con
     address: { "@type": "PostalAddress", addressCountry: "PK" },
     knowsLanguage: ["en", "ur"],
     currenciesAccepted: "PKR",
-    paymentAccepted: "Cash, Credit Card",
+    ...(payments ? { paymentAccepted: payments } : {}),
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -165,11 +167,13 @@ export type ProductLdInput = {
 export function productLd(p: ProductLdInput) {
   const url = absoluteUrl(`/product/${p.slug}`);
   const priceValidUntil = new Date(Date.now() + 1000 * 60 * 60 * 24 * 90).toISOString().slice(0, 10);
+  // TODO(owner): add deliveryTime (handling + transit days) here once the real delivery times are confirmed.
   const shippingDetails = {
     "@type": "OfferShippingDetails",
     shippingRate: { "@type": "MonetaryAmount", value: filsToDecimalString(p.shippingFee), currency: "PKR" },
     shippingDestination: { "@type": "DefinedRegion", addressCountry: "PK" },
   };
+  // TODO(owner): add returnFees once it is confirmed who pays for return shipping.
   const returnPolicy = {
     "@type": "MerchantReturnPolicy",
     applicableCountry: "PK",

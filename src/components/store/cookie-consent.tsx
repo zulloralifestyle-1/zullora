@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Script from "next/script";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { AnimatePresence, motion } from "@/lib/motion";
 export { CookieSettingsLink } from "./cookie-settings-link";
 
 /**
@@ -28,8 +27,9 @@ function writeConsent(v: "all" | "essential") {
   listeners.forEach((l) => l());
 }
 
-export function CookieConsent({ ga4Id, gtmId }: { ga4Id: string; gtmId: string }) {
-  const consent = useSyncExternalStore(subscribe, readConsent, () => "essential" as Consent);
+export function CookieConsent({ ga4Id, gtmId, initialConsent }: { ga4Id: string; gtmId: string; initialConsent: Consent }) {
+  // The server reads the same cookie, so the banner is part of the first paint instead of popping in later.
+  const consent = useSyncExternalStore(subscribe, readConsent, () => initialConsent);
   const [forceOpen, setForceOpen] = useState(false);
 
   useEffect(() => {
@@ -62,36 +62,28 @@ export function CookieConsent({ ga4Id, gtmId }: { ga4Id: string; gtmId: string }
           </Script>
         </>
       )}
-      <AnimatePresence>
-        {visible && (
-          <motion.div
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 40, opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            role="dialog"
-            aria-label="Cookie preferences"
-            className="fixed inset-x-3 bottom-20 z-[80] lg:bottom-6 mx-auto max-w-3xl border border-line bg-white p-4 shadow-soft sm:inset-x-6 sm:bottom-6 sm:p-6"
-          >
-            <p className="font-serif text-base sm:text-lg">Your privacy</p>
-            <p className="mt-1.5 text-[12.5px] leading-snug text-muted sm:mt-2 sm:text-[14px] sm:leading-relaxed">
-              We use essential cookies to run our store (your bag and sign-in). With your permission we also use analytics cookies to understand how our site is used. See our{" "}
-              <Link href="/cookie-policy" className="underline">
-                Cookie Policy
-              </Link>
-              .
-            </p>
-            <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:flex sm:justify-end">
-              <button type="button" onClick={() => choose("essential")} className="btn-outline px-3 py-2.5 text-[11px] sm:px-5 sm:py-3">
-                Essential only
-              </button>
-              <button type="button" onClick={() => choose("all")} className="btn-primary px-3 py-2.5 text-[11px] sm:px-5 sm:py-3">
-                Accept all
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {visible && (
+        <div
+          role="dialog"
+          aria-label="Cookie preferences"
+          className="fixed inset-x-3 bottom-20 z-[80] mx-auto max-w-3xl border border-line bg-white p-3 shadow-soft sm:inset-x-6 sm:bottom-6 sm:flex sm:items-center sm:gap-6 sm:p-4"
+        >
+          <p className="text-[12px] leading-snug text-muted sm:flex-1 sm:text-[13px]">
+            We use cookies to run the store, and analytics only if you allow it.{" "}
+            <Link href="/cookie-policy" className="underline">
+              Cookie Policy
+            </Link>
+          </p>
+          <div className="mt-2.5 grid grid-cols-2 gap-2 sm:mt-0 sm:flex">
+            <button type="button" onClick={() => choose("essential")} className="btn-outline px-3 py-2.5 text-[11px] sm:px-5">
+              Essential only
+            </button>
+            <button type="button" onClick={() => choose("all")} className="btn-primary px-3 py-2.5 text-[11px] sm:px-5">
+              Accept all
+            </button>
+          </div>
+        </div>
+      )}
     </>
   );
 }

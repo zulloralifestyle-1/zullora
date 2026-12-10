@@ -181,6 +181,10 @@
 .anim-fade-up { animation: mt-fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .anim-pop { animation: mt-pop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .anim-fade-in { animation: mt-fade-in 0.5s ease-out both; }
+.hero-in { animation: mt-fade-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-in { animation: none; }
+}
 
 /* Scroll reveal (see components/ui/reveal.tsx) */
 .reveal {

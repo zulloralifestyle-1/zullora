@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
@@ -30,6 +31,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  turbopack: {}, // `next dev` uses Turbopack; the webpack tweak below is for the production build
+  webpack(config, { isServer, webpack }) {
+    if (!isServer) config.plugins.push(new webpack.NormalModuleReplacementPlugin(/polyfills[\\/]polyfill-module/, path.resolve("src/lib/polyfill-modern.js")));
+    return config;
+  },
   reactStrictMode: true, experimental: { cpus: 1, workerThreads: false, inlineCss: true },
   serverExternalPackages: ["pdfkit", "@node-rs/argon2", "sharp", "mariadb"],
   images: {

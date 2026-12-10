@@ -253,6 +253,18 @@ A low vase set works as a centrepiece — keep it low so guests can see each oth
 
 A small pot adds colour to a desk or reception area.
 
+## Choosing colours
+
+Match the flowers to what is already in the room. Pink and red roses stand out against white or beige walls. Peach and cream tones are softer and suit wooden furniture. If your room already has bold cushions or curtains, pick white blooms so the two do not compete.
+
+## Getting the size right
+
+Measure the spot before you order. A narrow shelf or windowsill suits one small pot. A wide console table can take a pair, or one taller vase set. Leave some empty space around the arrangement so it does not look crowded.
+
+## Where artificial flowers work best
+
+Choose them for places where fresh flowers struggle: rooms without sunlight, a busy entrance, an office that is closed at weekends, or a home where nobody has time to change the water.
+
 ## Care tips
 
 - Dust gently with a soft brush or a hairdryer on a cool setting.

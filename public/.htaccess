@@ -1,0 +1,11 @@
+# Hostinger serves these files directly (without the headers set in next.config.ts).
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType video/webm "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webm|webp)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>

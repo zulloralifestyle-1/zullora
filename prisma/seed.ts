@@ -457,6 +457,24 @@ async function main() {
     if (next !== c.content) await prisma.category.update({ where: { id: c.id }, data: { content: next } });
   }
 
+  // Fuller text for pages Google crawled but did not index. Only replaces the original wording, never admin edits.
+  const FULLER_TEXT = [
+    { slug: "white-cover-rice-beauty-cream", old: "White Cover Rice Beauty Cream made with natural ingredients, for everyday face care.", next: "White Cover Rice Beauty Cream is a face cream for your everyday care routine. The pack describes it as made with natural ingredients.\n\nIt comes boxed, in a cream-coloured carton with a rice grain design and the White Cover name on the front, so it is easy to recognise when it arrives.\n\n**How to use it:** start with a clean, dry face and apply a small amount. As with any new cream, try a little on your inner arm first and check the ingredient list on the pack if you have sensitive skin or allergies.\n\nOrder it online from anywhere in Pakistan and pay with Cash on Delivery. You can pair it with our other [skincare products](/category/skincare)." },
+    { slug: "silky-face-fit-me-powder", old: "Silky Face Fit Me! pressed compact powder with a soft finish. Comes with a powder puff.", next: "Silky Face Fit Me! is a pressed compact powder with a soft finish, and it comes with a powder puff.\n\nThe slim square case is black with a window that shows the powder, and it fits easily into a handbag for touch-ups during the day.\n\n**How to use it:** press the puff lightly into the powder, tap off any extra, then pat it onto your face. Use it over foundation to set your base, or on its own for a light everyday look.\n\nShades can look different from screen to screen, so message us on WhatsApp if you would like help before ordering. We deliver across Pakistan with Cash on Delivery. See more in [makeup](/category/makeup)." },
+    { slug: "pink-red-rose-pot-set-of-2", old: "Two lifelike rose arrangements in textured white ceramic pots with a gold band: one with pink roses and purple blossoms, one with red roses and cream blooms. Sold as a set of 2 pieces. Needs no watering.", next: "Two lifelike rose arrangements in textured white ceramic pots with a gold band: one with pink roses and purple blossoms, one with red roses and cream blooms. Sold as a set of 2 pieces. Needs no watering.\n\n**Where they look good:** place one at each end of a console table or TV unit for a balanced look, or split them between a dressing table and a study desk. The white and gold pots sit comfortably with both light and dark furniture.\n\n**Care:** dust the petals and leaves now and then with a soft brush, and keep them out of strong direct sunlight so the colours stay bright.\n\nThe set also works as a housewarming or wedding present. We deliver across Pakistan with Cash on Delivery. Browse more [artificial plants](/category/artificial-plants)." },
+  ];
+  for (const t of FULLER_TEXT) await prisma.product.updateMany({ where: { slug: t.slug, description: t.old }, data: { description: t.next } });
+  const flowers = JOURNAL_POSTS.find((p) => p.slug === "artificial-flowers-home-decor-ideas")!;
+  const originalFlowers = flowers.content.replace(/## Choosing colours[\s\S]*?(?=## Care tips)/, "");
+  await prisma.blogPost.updateMany({ where: { slug: flowers.slug, content: originalFlowers }, data: { content: flowers.content } });
+
+  // Social pages: if settings were already saved in admin with these left blank, fill them in.
+  const savedSocial = await prisma.websiteSetting.findUnique({ where: { key: "social" } });
+  if (savedSocial) {
+    const social = savedSocial.value as Record<string, string>;
+    await prisma.websiteSetting.update({ where: { key: "social" }, data: { value: { ...social, facebook: social.facebook || "https://www.facebook.com/share/1G3LePAFjo/", tiktok: social.tiktok || "https://www.tiktok.com/@zullora4" } } });
+  }
+
   // Example coupon — created INACTIVE so no discount goes live without the owner's decision.
   await prisma.coupon.upsert({
     where: { code: "WELCOME10" },

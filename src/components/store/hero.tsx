@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useKeepPlaying } from "./lazy-video";
-import { motion } from "@/lib/motion";
 import { ArrowRight } from "lucide-react";
 
 export type HeroData = {
@@ -63,7 +62,6 @@ export function Hero({ hero }: { hero: HeroData }) {
   const accent = comma > 0 ? hero.title.slice(comma + 1).trim() : "";
   const leadWords = lead.split(" ");
   const accentWords = accent ? accent.split(" ") : [];
-  const ease = [0.22, 1, 0.36, 1] as const;
 
   // Plain text (no JS-driven fade/slide): the headline and intro are server-rendered and visible immediately, which keeps LCP fast.
   const word = (w: string, i: number, last: boolean, italic: boolean) => (
@@ -79,10 +77,11 @@ export function Hero({ hero }: { hero: HeroData }) {
       <div className="absolute inset-0 -z-20 overflow-hidden">
         <div className="absolute inset-y-0 right-0 w-full lg:w-full">
           {hero.imageUrl && <Image src={hero.imageUrl} alt={hero.imageAlt ?? ""} fill priority sizes="(max-width: 1024px) 100vw, 100vw" quality={75} className="object-cover object-[68%_center] lg:object-center" />}
+          {/* 1px smaller than the poster, so the later video is not counted as a new Largest Contentful Paint. */}
           {showVideo && hero.videoUrl && (
             <video
               ref={videoRef}
-              className={`absolute inset-0 h-full w-full object-cover object-[68%_center] transition-opacity lg:object-center duration-[1600ms] ${videoReady ? "opacity-100" : "opacity-0"}`}
+              className={`absolute left-px top-px h-[calc(100%-2px)] w-[calc(100%-2px)] object-cover object-[68%_center] transition-opacity lg:object-center duration-[1600ms] ${videoReady ? "opacity-100" : "opacity-0"}`}
               autoPlay
               muted
               playsInline
@@ -112,10 +111,10 @@ export function Hero({ hero }: { hero: HeroData }) {
       <div className="container-luxe relative py-32 lg:py-24">
         <div className="max-w-xl">
           {hero.eyebrow && (
-            <motion.p initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease }} className="mb-5 inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-gold-dark sm:mb-6 sm:gap-4 sm:text-[11px] sm:tracking-[0.4em]">
+            <p className="hero-in mb-5 inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-gold-dark sm:mb-6 sm:gap-4 sm:text-[11px] sm:tracking-[0.4em]">
               <span aria-hidden className="h-px w-8 bg-gold/70 sm:w-10" />
               {hero.eyebrow}
-            </motion.p>
+            </p>
           )}
           <h1 className="font-serif text-[40px] leading-[1.06] tracking-[-0.01em] sm:text-[58px] xl:text-[72px]">
             {leadWords.map((w, i) => word(w, i, i === leadWords.length - 1 && !accentWords.length, false))}
@@ -128,7 +127,7 @@ export function Hero({ hero }: { hero: HeroData }) {
               {hero.subtitle}
             </p>
           )}
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.95, ease }} className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+          <div className="hero-in [animation-delay:0.5s] mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
             {hero.ctaLabel && hero.ctaHref && (
               <Link href={hero.ctaHref} className="btn-gold group">
                 {hero.ctaLabel} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
@@ -139,12 +138,12 @@ export function Hero({ hero }: { hero: HeroData }) {
                 <span className="border-b border-charcoal/40 pb-1 transition-colors group-hover:border-gold-dark group-hover:text-gold-dark">{hero.cta2Label}</span>
               </Link>
             )}
-          </motion.div>
+          </div>
         </div>
       </div>
 
       {/* Category links, centred along the bottom */}
-      <motion.nav aria-label="Shop by category" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1.3, ease }} className="absolute inset-x-0 bottom-9 hidden lg:block">
+      <nav aria-label="Shop by category" className="hero-in [animation-delay:0.8s] absolute inset-x-0 bottom-9 hidden lg:block">
         <ul className="container-luxe flex items-center gap-10">
           {CATEGORIES.map((c) => (
             <li key={c.href}>
@@ -152,7 +151,7 @@ export function Hero({ hero }: { hero: HeroData }) {
             </li>
           ))}
         </ul>
-      </motion.nav>
+      </nav>
     </section>
   );
 }

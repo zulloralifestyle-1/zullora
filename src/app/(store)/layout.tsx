@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
+import { CookieConsent } from "@/components/store/cookie-consent";
 import { getSettings, publicSettings } from "@/lib/settings";
 import { getCustomer } from "@/lib/auth/session";
 import { getMenuCategories } from "@/lib/services/catalog";
@@ -9,7 +11,7 @@ import { StoreProvider } from "@/components/providers/store";
 import { Header } from "@/components/store/header";
 import { Footer } from "@/components/store/footer";
 import { FloatingActions } from "@/components/store/floating";
-import { LazyCartDrawer, LazyCookieConsent } from "@/components/store/lazy-chrome";
+import { LazyCartDrawer } from "@/components/store/lazy-chrome";
 import { BottomNav } from "@/components/store/bottom-nav";
 import { NavTracker } from "@/components/ui/back-button";
 
@@ -23,6 +25,9 @@ export default async function StoreLayout({ children }: { children: React.ReactN
     // Footer lists every main category, including ones hidden from the navigation bar.
     prisma.category.findMany({ where: { isActive: true, parentId: null }, select: { name: true, slug: true }, orderBy: { sortOrder: "asc" } }),
   ]);
+
+  const saved = (await cookies()).get("mt_consent")?.value;
+  const consent = saved === "all" || saved === "essential" ? saved : null;
 
   return (
     <ToastProvider>
@@ -50,7 +55,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
         <FloatingActions />
         <BottomNav />
         <div className="h-16 lg:hidden" aria-hidden />
-        <LazyCookieConsent ga4Id={settings.analytics.ga4Id} gtmId={settings.analytics.gtmId} />
+        <CookieConsent ga4Id={settings.analytics.ga4Id} gtmId={settings.analytics.gtmId} initialConsent={consent} />
       </StoreProvider>
     </ToastProvider>
   );
