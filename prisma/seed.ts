@@ -23,7 +23,7 @@ import { GIFTS } from "./seed-gifts";
 import { PLANTS } from "./seed-plants";
 import { BANGLES } from "./seed-bangles";
 import { PERFUMES } from "./seed-perfumes";
-import { ATTARS, ATTAR_CATEGORY } from "./seed-attars";
+import { ATTARS, ATTARS_5ML, ATTAR_CATEGORY } from "./seed-attars";
 import { CATEGORIES as SEED_CATEGORIES, PRODUCTS as SEED_PRODUCTS, HOMEPAGE_SECTIONS, PROMO_BANNERS, CATEGORY_DISCOVER_SLUGS, OLD_DISCOVER_SLUGS, CATEGORY_COVERS } from "./seed-catalog";
 
 const url = process.env.DATABASE_URL;
@@ -216,6 +216,7 @@ async function main() {
     if (!cat) return;
     const firstTime = !(await prisma.product.findUnique({ where: { slug: ATTARS[0].slug }, select: { id: true } }));
     await seedSimpleCollection("attars", "attars", ATTARS);
+    await seedSimpleCollection("attars", "attars", ATTARS_5ML);
     if (!firstTime) return;
     await prisma.category.update({ where: { id: cat.id }, data: { ...ATTAR_CATEGORY, name: "Attar", image: "/images/categories/attars.webp", isActive: true, showInMenu: true } });
     const top = await prisma.category.findMany({ where: { parentId: null }, orderBy: { sortOrder: "asc" }, select: { id: true, slug: true } });
