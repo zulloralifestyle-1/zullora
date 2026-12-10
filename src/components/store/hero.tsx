@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { useKeepPlaying } from "./lazy-video";
 import { ArrowRight } from "lucide-react";
 
@@ -34,27 +34,13 @@ const CATEGORIES = [
  * Editorial hero: the video fills the background (anchored right on desktop so the
  * model sits on the right), copy on the left with a gold rule, and a numbered
  * category bar along the bottom.
- * The poster (a frame of the video) is the priority-loaded LCP image; the video is
- * attached after first paint unless the visitor has data-saver or reduced motion on.
+ * The poster (a frame of the video) is the priority-loaded LCP image; the video is part
+ * of the server-rendered page, so it starts playing by itself as soon as it can.
  */
 export function Hero({ hero }: { hero: HeroData }) {
-  const [showVideo, setShowVideo] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  useEffect(() => {
-    if (!hero.videoUrl) return;
-    // Attach the video only when the browser is idle, after the poster (LCP) has painted.
-    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
-    if (w.requestIdleCallback) {
-      const id = w.requestIdleCallback(() => setShowVideo(true), { timeout: 2500 });
-      return () => w.cancelIdleCallback?.(id);
-    }
-    const id = window.setTimeout(() => setShowVideo(true), 800);
-    return () => window.clearTimeout(id);
-  }, [hero.videoUrl]);
-
-  useKeepPlaying(videoRef, showVideo);
+  useKeepPlaying(videoRef, Boolean(hero.videoUrl));
 
   // "Elegance, Crafted for Pakistan" → plain first clause, italic gold second clause.
   const comma = hero.title.indexOf(",");
@@ -78,16 +64,15 @@ export function Hero({ hero }: { hero: HeroData }) {
         <div className="absolute inset-y-0 right-0 w-full lg:w-full">
           {hero.imageUrl && <Image src={hero.imageUrl} alt={hero.imageAlt ?? ""} fill priority sizes="(max-width: 1024px) 100vw, 100vw" quality={75} className="object-cover object-[68%_center] lg:object-center" />}
           {/* 1px smaller than the poster, so the later video is not counted as a new Largest Contentful Paint. */}
-          {showVideo && hero.videoUrl && (
+          {hero.videoUrl && (
             <video
               ref={videoRef}
-              className={`absolute left-px top-px h-[calc(100%-2px)] w-[calc(100%-2px)] object-cover object-[68%_center] transition-opacity lg:object-center duration-[1600ms] ${videoReady ? "opacity-100" : "opacity-0"}`}
+              className={`absolute left-px top-px h-[calc(100%-2px)] w-[calc(100%-2px)] object-cover object-[68%_center] lg:object-center`}
               autoPlay
               muted
               playsInline
               preload="auto"
               poster={hero.imageUrl ?? undefined}
-              onCanPlay={() => setVideoReady(true)}
               onTimeUpdate={(e) => {
                 // Trim the last TRIM_END seconds: jump back to the start before they play.
                 const v = e.currentTarget;

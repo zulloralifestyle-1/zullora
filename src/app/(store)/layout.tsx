@@ -13,6 +13,7 @@ import { Footer } from "@/components/store/footer";
 import { FloatingActions } from "@/components/store/floating";
 import { LazyCartDrawer } from "@/components/store/lazy-chrome";
 import { BottomNav } from "@/components/store/bottom-nav";
+import { SocialLinks } from "@/components/store/social-links";
 import { NavTracker } from "@/components/ui/back-button";
 
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
@@ -35,16 +36,20 @@ export default async function StoreLayout({ children }: { children: React.ReactN
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-charcoal focus:px-4 focus:py-3 focus:text-ivory">
           Skip to content
         </a>
-        {settings.announcementEnabled && settings.announcement && (
-          <div className="bg-sand py-2 text-center text-[11px] leading-snug tracking-[0.02em] text-charcoal/80 lg:hidden">
-            <div className="container-luxe">
-              <Link href="/shipping-policy" className="hover:text-gold">
-                {/* phones: first message only (e.g. the delivery note); desktop rotates all of them */}
+        {/* phones only: delivery note and social pages (desktop has both in the header) */}
+        <div className="bg-sand text-[11px] leading-snug tracking-[0.02em] text-charcoal/80 lg:hidden">
+          <div className="container-luxe flex min-h-9 items-center justify-between gap-3">
+            {settings.announcementEnabled && settings.announcement ? (
+              <Link href="/shipping-policy" className="py-2 hover:text-gold">
+                {/* first message only (e.g. the delivery note); desktop rotates all of them */}
                 {settings.announcement.split(/\s+[·|•]\s+/)[0]}
               </Link>
-            </div>
+            ) : (
+              <span />
+            )}
+            <SocialLinks social={settings.social} linkedOnly className="shrink-0" linkClassName="flex h-9 w-9 items-center justify-center text-charcoal" />
           </div>
-        )}
+        </div>
         <NavTracker />
         <Header categories={categories} brands={brands} />
         <main id="main" className="min-h-[60vh]">

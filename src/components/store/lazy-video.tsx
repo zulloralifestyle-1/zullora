@@ -24,6 +24,10 @@ export function useKeepPlaying(ref: React.RefObject<HTMLVideoElement | null>, ac
     el.addEventListener("stalled", play);
     el.addEventListener("error", () => setTimeout(() => { el.load(); play(); }, 1500));
     document.addEventListener("visibilitychange", onVisible);
+    // Battery-saver modes block autoplay until the visitor touches the page.
+    const onTouch = () => { if (el.paused) play(); };
+    const gestures = ["touchstart", "touchend", "click", "scroll"] as const;
+    gestures.forEach((g) => window.addEventListener(g, onTouch, { passive: true }));
     const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) play(); }, { threshold: 0.1 });
     io.observe(el);
     play();
@@ -33,6 +37,7 @@ export function useKeepPlaying(ref: React.RefObject<HTMLVideoElement | null>, ac
       el.removeEventListener("pause", onPause);
       el.removeEventListener("stalled", play);
       document.removeEventListener("visibilitychange", onVisible);
+      gestures.forEach((g) => window.removeEventListener(g, onTouch));
       io.disconnect();
     };
   }, [ref, active]);
