@@ -30,11 +30,15 @@ type NavItem =
 
 /** Builds the primary navigation from admin-managed categories. */
 export function buildNav(categories: MenuCategory[]): NavItem[] {
-  const withChildren = categories.filter((c) => c.children.length > 0);
-  const flat = categories.filter((c) => c.children.length === 0);
+  // Categories with sub-categories get their own menu entry, as does Attar; the rest are grouped under "Collections".
+  const isMain = (c: MenuCategory) => c.children.length > 0 || c.slug === "attars";
+  const flat = categories.filter((c) => !isMain(c));
   return [
     { key: "new", label: "New In", href: "/new-arrivals", kind: "link" },
-    ...withChildren.map((c) => ({ key: c.id, label: c.name.replace(/^Women's /, ""), href: `/category/${c.slug}`, kind: "category" as const, category: c })),
+    ...categories.filter(isMain).map((c): NavItem => {
+      const base = { key: c.id, label: c.name.replace(/^Women's /, ""), href: `/category/${c.slug}` };
+      return c.children.length > 0 ? { ...base, kind: "category", category: c } : { ...base, kind: "link" };
+    }),
     ...(flat.length ? [{ key: "collections", label: "Collections", href: "/collections", kind: "collections" as const, items: flat }] : []),
     { key: "sale", label: "Sale", href: "/sale", kind: "link", accent: true },
   ];

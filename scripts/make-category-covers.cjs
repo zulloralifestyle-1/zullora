@@ -19,7 +19,7 @@ async function piece(url, w, h) {
 }
 (async () => {
   const bg = Buffer.from(`<svg width="${W}" height="${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf7f0"/><stop offset="1" stop-color="#e6d6bd"/></linearGradient><radialGradient id="r" cx="0.5" cy="0.38" r="0.6"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#g)"/><rect width="${W}" height="${H}" fill="url(#r)"/><rect x="36" y="36" width="${W - 72}" height="${H - 72}" fill="none" stroke="#b8935a" stroke-width="2" opacity=".75"/><rect x="52" y="52" width="${W - 104}" height="${H - 104}" fill="none" stroke="#b8935a" stroke-width="1" opacity=".45"/></svg>`);
-  for (const [slug, urls] of Object.entries(by)) {
+  for (const [slug, urls] of Object.entries(by).filter(([s]) => !process.argv[2] || s === process.argv[2])) {
     const layers = [];
     const add = async (url, w, h, x, y, shadow) => {
       const p = await piece(url, w, h);

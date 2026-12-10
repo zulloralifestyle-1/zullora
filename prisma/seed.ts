@@ -23,6 +23,7 @@ import { GIFTS } from "./seed-gifts";
 import { PLANTS } from "./seed-plants";
 import { BANGLES } from "./seed-bangles";
 import { PERFUMES } from "./seed-perfumes";
+import { ATTARS, ATTAR_CATEGORY } from "./seed-attars";
 import { CATEGORIES as SEED_CATEGORIES, PRODUCTS as SEED_PRODUCTS, HOMEPAGE_SECTIONS, PROMO_BANNERS, CATEGORY_DISCOVER_SLUGS, OLD_DISCOVER_SLUGS, CATEGORY_COVERS } from "./seed-catalog";
 
 const url = process.env.DATABASE_URL;
@@ -106,13 +107,10 @@ async function main() {
 
   // Categories with no products are hidden from the storefront (not deleted): re-activate them in the admin panel once they hold products.
   if (process.env.SEED_DEMO_PRODUCTS !== "true") {
-    for (const slug of ["attars", "oud-attar", "gift-sets"]) {
+    for (const slug of ["oud-attar", "gift-sets"]) {
       const c = await prisma.category.findUnique({ where: { slug }, select: { id: true, isActive: true, _count: { select: { products: true } } } });
       if (c && c.isActive && c._count.products === 0) await prisma.category.update({ where: { id: c.id }, data: { isActive: false } });
     }
-    const disc = await prisma.homepageSection.findUnique({ where: { key: "categories" } });
-    const ds = ((disc?.config ?? {}) as { slugs?: string[] }).slugs;
-    if (disc && ds?.includes("attars")) await prisma.homepageSection.update({ where: { key: "categories" }, data: { config: { ...((disc.config ?? {}) as object), slugs: ds.filter((x) => x !== "attars") } } });
   }
 
   // Designed category covers replace the plain product photos used before (an image uploaded in the admin panel is never replaced).
@@ -207,7 +205,30 @@ async function main() {
     await seedSimpleCollection("gifts", "gifts", GIFTS, undefined, true);
     await seedSimpleCollection("perfumes", "perfumes", PERFUMES, undefined, true);
     await seedSimpleCollection("artificial-plants", "plants", PLANTS);
+    await seedAttarCollection();
     await seedSimpleCollection("womens-watches", "bangles", BANGLES.map((b) => ({ ...b, ptype: "Bangle set" })));
+  }
+
+  // Attars: its own category, shown right after Perfumes. Category setup runs only when the first attars are added,
+  // so later changes made in the admin panel are kept.
+  async function seedAttarCollection() {
+    const cat = await prisma.category.findUnique({ where: { slug: "attars" }, select: { id: true } });
+    if (!cat) return;
+    const firstTime = !(await prisma.product.findUnique({ where: { slug: ATTARS[0].slug }, select: { id: true } }));
+    await seedSimpleCollection("attars", "attars", ATTARS);
+    if (!firstTime) return;
+    await prisma.category.update({ where: { id: cat.id }, data: { ...ATTAR_CATEGORY, name: "Attar", image: "/images/categories/attars.webp", isActive: true, showInMenu: true } });
+    const top = await prisma.category.findMany({ where: { parentId: null }, orderBy: { sortOrder: "asc" }, select: { id: true, slug: true } });
+    const ordered = top.filter((c) => c.slug !== "attars");
+    ordered.splice(ordered.findIndex((c) => c.slug === "perfumes") + 1, 0, { id: cat.id, slug: "attars" });
+    for (const [i, c] of ordered.entries()) await prisma.category.update({ where: { id: c.id }, data: { sortOrder: i } });
+    const sec = await prisma.homepageSection.findUnique({ where: { key: "categories" } });
+    const slugs = ((sec?.config ?? {}) as { slugs?: string[] }).slugs;
+    if (sec && slugs && !slugs.includes("attars")) {
+      const next = [...slugs];
+      next.splice(next.indexOf("perfumes") + 1, 0, "attars");
+      await prisma.homepageSection.update({ where: { key: "categories" }, data: { config: { ...((sec.config ?? {}) as object), slugs: next } } });
+    }
   }
 
   function productTypeFor(cat: string, sub?: string) {
