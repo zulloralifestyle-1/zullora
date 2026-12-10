@@ -13,7 +13,7 @@ export const PERFUMES: (SeedWallet & { sub?: string; ptype?: string })[] = [
   ...["Elite", "Noor E Musk", "Florenza", "Veltor", "Zest Noir", "Pulse", "Imperial Valley", "Oud Blanc"].map((n, i) => ({
     ...base,
     name: `Zullora ${n} Eau de Parfum 50ml`,
-    slug: `zullora-${n.toLowerCase().replace(/s+/g, "-")}`,
+    slug: `zullora-${n.toLowerCase().replace(/\s+/g, "-")}`,
     sku: `ZL-PF-${107 + i}`,
     price: 2500,
     short: `${n} by ZULLORA, 50 ml eau de parfum.`,
