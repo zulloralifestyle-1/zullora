@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useRef } from "react";
-import { useKeepPlaying } from "./lazy-video";
+import { useKeepPlaying, VideoSources } from "./lazy-video";
 import { ArrowRight } from "lucide-react";
 
 export type HeroData = {
@@ -82,7 +82,7 @@ export function Hero({ hero }: { hero: HeroData }) {
               aria-hidden="true"
               tabIndex={-1}
             >
-              <source src={hero.videoUrl} type={hero.videoUrl.endsWith(".webm") ? "video/webm" : "video/mp4"} />
+              <VideoSources src={hero.videoUrl} />
             </video>
           )}
           <div className="absolute inset-y-0 left-0 hidden w-3/5 bg-gradient-to-r from-ivory via-ivory/70 to-transparent lg:block" aria-hidden />

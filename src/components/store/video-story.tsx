@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/ui/reveal";
+import { VideoSources } from "./lazy-video";
 import { ArrowRight, Pause, Play } from "lucide-react";
 
 /**
@@ -65,7 +66,7 @@ export function VideoStory({ title, subtitle, video, poster, href, cta }: { titl
           aria-hidden="true"
           tabIndex={-1}
         >
-          <source src={video} type="video/mp4" />
+          <VideoSources src={video} />
         </video>
       )}
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/95 via-ink/40 to-ink/10 md:bg-gradient-to-l md:from-ink/90 md:via-ink/40 md:to-transparent" aria-hidden />

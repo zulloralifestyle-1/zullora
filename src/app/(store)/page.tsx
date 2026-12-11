@@ -8,8 +8,8 @@ import { getBanners, getHomepageSections, getPage, getRecentPosts } from "@/lib/
 import { renderMarkdown } from "@/lib/markdown";
 import { whatsappLink } from "@/lib/whatsapp";
 import { getBrandCards, getHeroBrands, getProductsByFlag, getProductsInCategory } from "@/lib/services/catalog";
-import { buildMetadata, organizationLd, websiteLd } from "@/lib/seo";
-import { formatDate } from "@/lib/utils";
+import { buildMetadata, organizationLd, webPageLd, websiteLd } from "@/lib/seo";
+import { absoluteUrl, formatDate } from "@/lib/utils";
 import type { HeroData } from "@/components/store/hero";
 import { ProductCarousel } from "@/components/store/product-carousel";
 import { Reveal } from "@/components/ui/reveal";
@@ -26,9 +26,14 @@ import { getFeedbackStats, getPublishedFeedback } from "@/lib/services/feedback"
 
 export const dynamic = "force-dynamic";
 
+/** The picture shown beside the home page in search results and shared links (a real product, square). */
+const HOME_IMAGE = "/brand/home-share.jpg";
+
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
-  return buildMetadata({ title: s.seo.defaultTitle, absoluteTitle: true, description: s.seo.defaultDescription, path: "/", image: s.seo.ogImage });
+  // A different picture chosen in admin still wins over the built-in one.
+  const image = s.seo.ogImage === "/brand/og-image.jpg" ? HOME_IMAGE : s.seo.ogImage;
+  return buildMetadata({ title: s.seo.defaultTitle, absoluteTitle: true, description: s.seo.defaultDescription, path: "/", image, imageAlt: "ZULLORA Imagination Eau de Parfum" });
 }
 
 const FALLBACK_HERO: HeroData = {
@@ -168,6 +173,7 @@ export default async function HomePage() {
     <>
       <JsonLd data={organizationLd(settings)} />
       <JsonLd data={websiteLd(settings.brandName)} />
+      <JsonLd data={{ ...webPageLd(settings.seo.defaultTitle, "/", settings.seo.defaultDescription), primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(HOME_IMAGE), width: 1200, height: 1200 } }} />
       {!sections.some((s) => s.key === "hero") && <Hero hero={hero} />}
       {blocks}
       {posts.length > 0 && (

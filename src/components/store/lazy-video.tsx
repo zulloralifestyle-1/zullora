@@ -44,6 +44,20 @@ export function useKeepPlaying(ref: React.RefObject<HTMLVideoElement | null>, ac
 }
 
 /**
+ * MP4 first, because many phones (iPhones especially) cannot play our WebM files.
+ * Each file in /public/videos has an .mp4 copy beside it.
+ */
+export function VideoSources({ src }: { src: string }) {
+  const webm = src.endsWith(".webm");
+  return (
+    <>
+      {webm && src.startsWith("/videos/") && <source src={src.replace(/\.webm$/, ".mp4")} type="video/mp4" />}
+      <source src={src} type={webm ? "video/webm" : "video/mp4"} />
+    </>
+  );
+}
+
+/**
  * Looping, muted banner video that only starts downloading when it is close to the viewport
  * so it never competes with the first paint.
  */
@@ -67,7 +81,16 @@ export function LazyVideo({ src, className }: { src: string; poster?: string | n
     return () => io.disconnect();
   }, []);
 
+  // Sources are added late, so the element has to be told to read them.
+  useEffect(() => {
+    if (load) ref.current?.load();
+  }, [load, src]);
+
   useKeepPlaying(ref, load);
 
-  return <video ref={ref} aria-hidden className={className} src={load ? src : undefined} autoPlay muted loop playsInline preload="auto" tabIndex={-1} />;
+  return (
+    <video ref={ref} aria-hidden className={className} autoPlay muted loop playsInline preload="auto" tabIndex={-1}>
+      {load && <VideoSources src={src} />}
+    </video>
+  );
 }

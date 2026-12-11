@@ -2,10 +2,11 @@
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType video/webm "access plus 30 days"
+  ExpiresByType video/mp4 "access plus 30 days"
   ExpiresByType image/webp "access plus 30 days"
 </IfModule>
 <IfModule mod_headers.c>
-  <FilesMatch "\.(webm|webp)$">
+  <FilesMatch "\.(webm|mp4|webp)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
 </IfModule>
